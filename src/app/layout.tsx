@@ -1,38 +1,32 @@
-import type { Metadata } from "next";
-// import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import NavBar from "../../components/Navbar";
-
+import Footer from "../../components/Footer";
 import { Saira } from "next/font/google";
 
 const saira = Saira({
-    subsets: ["latin"],
-    weight: ["400", "500", "600", "700"], // pick weights you need
-    style: ["normal"],
-    display: "swap",
-})
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal"],
+  display: "swap",
+});
 
-
-
-export const metadata: Metadata = {
-    title: "TobaccoWorld",
-    description: "Tobacco product showcase website",
+export const metadata = {
+  title: "TobaccoWorld",
+  description: "Tobacco product showcase website",
 };
 
 export default function RootLayout({
-    children,
-}: Readonly<{
-    children: React.ReactNode;
-}>) {
-    return (
-        <html lang="en">
-            <body
-                className={`${saira.className} antialiased`}
-            >
-                <NavBar />
-                
-                {children}
-            </body>
-        </html>
-    );
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html lang="en">
+      <body className={`${saira.className} antialiased bg-[#121212]`}>
+        <NavBar />
+        <main>{children}</main>
+        <Footer />
+      </body>
+    </html>
+  );
 }
