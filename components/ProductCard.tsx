@@ -1,6 +1,7 @@
 import Image from 'next/image';
 
 type Product = {
+  _id: string;
   imageSrc: string;
   alt: string;
   title: string;
