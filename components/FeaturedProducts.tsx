@@ -1,16 +1,16 @@
-'use client'; 
+'use client';
 
 import { useState, useEffect } from 'react';
 import ProductCard from './ProductCard';
 
 
 type Product = {
-  _id: string; 
-  title: string;
+  _id: string;
+  name: string;
   description: string;
-  imageSrc: string; 
-  alt: string; 
-  isFeatured?: boolean; 
+  imageSrc: string;
+  alt: string;
+  isFeatured?: boolean;
 };
 
 export default function FeaturedProducts() {
@@ -33,25 +33,29 @@ export default function FeaturedProducts() {
         }
 
         const data = await response.json();
-  
-        const fetchedProducts = data.product.map((item: any) => ({
+
+        const fetchedProducts = data.product.map((item: Product) => ({
           _id: item._id,
           title: item.name,
           description: item.description,
-          imageSrc: item.imageSrc || '/images/placeholder.png', 
-          alt: item.alt || item.title,
+          imageSrc: item.imageSrc || '/images/placeholder.png',
+          alt: item.alt || item.name,
         }));
 
         setProducts(fetchedProducts);
         setLoading(false);
-      } catch (err: any) {
-        setError(err.message || 'Something went wrong');
+      } catch (err: unknown) {
+        if (err instanceof Error) {
+          setError(err.message);
+        } else {
+          setError("Something went wrong")
+        }
         setLoading(false);
       }
     };
 
     fetchProducts();
-  }, []); 
+  }, []);
 
   if (loading) {
     return <div className="text-center py-16 text-white">Loading...</div>;

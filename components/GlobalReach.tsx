@@ -32,10 +32,14 @@ export default function GlobalReach() {
           throw new Error('No stats data available');
         }
 
-        setStats(data.data[0]); 
-      } catch (err: any) {
+        setStats(data.data[0]);
+      } catch (err: unknown) {
         console.error('Fetch Error:', err);
-        setError('Something went wrong. Please try again later.');
+        if (err instanceof Error) {
+          setError(err.message);
+        } else {
+          setError("Something went wrong")
+        }
       }
     };
 
@@ -71,7 +75,7 @@ export default function GlobalReach() {
             We provide comprehensive tobacco export services to distributors and businesses worldwide, ensuring quality products reach global markets.
           </p>
         </div>
-<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
           <div className="bg-neutral-800 rounded-xl shadow-[0px_4px_20px_0px_rgba(234,179,8,0.06)] p-6 text-center">
             <div className="text-[#EAB308] text-4xl font-bold font-['Montserrat'] leading-10 mb-2">{stats.countriesServed}+</div>
             <div className="text-[#BE6B22] text-base font-semibold font-['Montserrat'] leading-tight">Countries Served</div>

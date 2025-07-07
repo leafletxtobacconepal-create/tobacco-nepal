@@ -26,7 +26,7 @@ export default function HeroSection() {
         }
 
         const data = await response.json();
-        console.log('API Response:', data); 
+        console.log('API Response:', data);
 
         if (!data.data || !Array.isArray(data.data) || data.data.length === 0) {
           throw new Error('No hero section data available');
@@ -34,16 +34,20 @@ export default function HeroSection() {
 
         const selectedHero = data.data[0];
 
-       
+
         setHeroData({
-          title: selectedHero.title, 
-          subtitle: selectedHero.subtitle, 
-          imageUrl: selectedHero.imageUrl , 
+          title: selectedHero.title,
+          subtitle: selectedHero.subtitle,
+          imageUrl: selectedHero.imageUrl,
         });
         setLoading(false);
-      } catch (err: any) {
+      } catch (err: unknown) {
         console.error('Fetch Error:', err);
-        setError(err.message || 'Something went wrong');
+        if (err instanceof Error) {
+          setError(err.message);
+        } else {
+          setError("Somethng went wrong")
+        }
         setLoading(false);
       }
     };
@@ -63,7 +67,7 @@ export default function HeroSection() {
     <section
       className="w-full bg-stone-950 shadow-md py-16 relative"
       style={{
-        backgroundImage: `url(${heroData!.imageUrl})`, 
+        backgroundImage: `url(${heroData!.imageUrl})`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
       }}

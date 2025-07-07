@@ -4,7 +4,7 @@ type Product = {
   _id: string;
   imageSrc: string;
   alt: string;
-  title: string;
+  name: string;
   description: string;
 };
 
@@ -21,7 +21,7 @@ export default function ProductCard({ product }: { product: Product }) {
         />
       </div>
       <div className="text-center">
-        <h3 className="text-[#EAB308] text-lg font-bold">{product.title}</h3>
+        <h3 className="text-[#EAB308] text-lg font-bold">{product.name}</h3>
         <p className="text-[#BE6B22] text-sm">{product.description}</p>
       </div>
     </div>
