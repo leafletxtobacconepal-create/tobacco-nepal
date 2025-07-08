@@ -38,7 +38,11 @@ export default function GlobalReach() {
         if (err instanceof Error) {
           setError(err.message);
         } else {
+<<<<<<< HEAD
           setError("Something went wrong")
+=======
+          setError('Something went wrong. Please try again later.');
+>>>>>>> testing
         }
       }
     };

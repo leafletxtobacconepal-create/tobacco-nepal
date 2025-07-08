@@ -5,7 +5,7 @@ import { useState, useEffect } from 'react';
 type HeroSectionData = {
   title: string;
   subtitle: string;
-  imageUrl: string;
+  imageUrl?: string | null;
 };
 
 export default function HeroSection() {
@@ -28,25 +28,37 @@ export default function HeroSection() {
         const data = await response.json();
         console.log('API Response:', data);
 
-        if (!data.data || !Array.isArray(data.data) || data.data.length === 0) {
+        if (!data.data || typeof data.data !== 'object') {
           throw new Error('No hero section data available');
         }
 
-        const selectedHero = data.data[0];
+        const hero = data.data;
 
+<<<<<<< HEAD
 
         setHeroData({
           title: selectedHero.title,
           subtitle: selectedHero.subtitle,
           imageUrl: selectedHero.imageUrl,
+=======
+        setHeroData({
+          title: hero.title,
+          subtitle: hero.subtitle,
+          imageUrl: hero.imageUrl || null,
+>>>>>>> testing
         });
+
         setLoading(false);
       } catch (err: unknown) {
         console.error('Fetch Error:', err);
         if (err instanceof Error) {
           setError(err.message);
         } else {
+<<<<<<< HEAD
           setError("Somethng went wrong")
+=======
+          setError('Something went wrong');
+>>>>>>> testing
         }
         setLoading(false);
       }
@@ -66,18 +78,30 @@ export default function HeroSection() {
   return (
     <section
       className="w-full bg-stone-950 shadow-md py-16 relative"
+<<<<<<< HEAD
       style={{
         backgroundImage: `url(${heroData!.imageUrl})`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
       }}
+=======
+      style={
+        heroData?.imageUrl
+          ? {
+              backgroundImage: `url(${heroData.imageUrl})`,
+              backgroundSize: 'cover',
+              backgroundPosition: 'center',
+            }
+          : {}
+      }
+>>>>>>> testing
     >
       <div className="max-w-7xl mx-auto px-4 text-center relative z-10">
         <h1 className="text-[#DF954E] text-5xl font-bold font-['Poppins'] leading-tight mb-6">
-          {heroData!.title}
+          {heroData?.title}
         </h1>
         <p className="text-[#F7E2A2] text-xl font-medium font-['Montserrat'] leading-7 mb-12 max-w-3xl mx-auto">
-          {heroData!.subtitle}
+          {heroData?.subtitle}
         </p>
         <div className="flex justify-center space-x-4 p-4">
           <button className="bg-[#EAB308] text-white text-sm font-semibold font-['Poppins'] px-6 py-3 rounded-lg shadow-[0_4px_6px_rgba(0,0,0,0.3)] hover:bg-[#C76F44] transition-colors">
