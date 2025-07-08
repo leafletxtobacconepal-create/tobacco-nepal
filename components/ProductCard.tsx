@@ -9,6 +9,7 @@ type Product = {
 };
 
 export default function ProductCard({ product }: { product: Product }) {
+  
   return (
     <div className="bg-[#2A2A2A] rounded-lg p-4 max-w-sm mx-auto shadow-[0_4px_6px_rgba(190,107,34,0.5)]">
       <div>
