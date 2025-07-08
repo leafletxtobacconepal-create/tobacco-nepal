@@ -21,7 +21,7 @@ export default function FeaturedProducts() {
   useEffect(() => {
     const fetchProducts = async () => {
       try {
-        const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/product/home`, {
+        const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/product/home/featured`, {
           method: 'GET',
           headers: {
             'Content-Type': 'application/json',
@@ -39,7 +39,7 @@ export default function FeaturedProducts() {
           title: item.name,
           description: item.description,
           imageSrc: item.imageSrc || '/images/placeholder.png', 
-          alt: item.alt || item.title,
+         
         }));
 
         setProducts(fetchedProducts);
