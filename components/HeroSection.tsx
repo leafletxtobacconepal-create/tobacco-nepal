@@ -34,18 +34,10 @@ export default function HeroSection() {
 
         const hero = data.data;
 
-<<<<<<< HEAD
-
-        setHeroData({
-          title: selectedHero.title,
-          subtitle: selectedHero.subtitle,
-          imageUrl: selectedHero.imageUrl,
-=======
         setHeroData({
           title: hero.title,
           subtitle: hero.subtitle,
           imageUrl: hero.imageUrl || null,
->>>>>>> testing
         });
 
         setLoading(false);
@@ -54,11 +46,7 @@ export default function HeroSection() {
         if (err instanceof Error) {
           setError(err.message);
         } else {
-<<<<<<< HEAD
-          setError("Somethng went wrong")
-=======
           setError('Something went wrong');
->>>>>>> testing
         }
         setLoading(false);
       }
@@ -78,13 +66,6 @@ export default function HeroSection() {
   return (
     <section
       className="w-full bg-stone-950 shadow-md py-16 relative"
-<<<<<<< HEAD
-      style={{
-        backgroundImage: `url(${heroData!.imageUrl})`,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-      }}
-=======
       style={
         heroData?.imageUrl
           ? {
@@ -94,7 +75,6 @@ export default function HeroSection() {
             }
           : {}
       }
->>>>>>> testing
     >
       <div className="max-w-7xl mx-auto px-4 text-center relative z-10">
         <h1 className="text-[#DF954E] text-5xl font-bold font-['Poppins'] leading-tight mb-6">

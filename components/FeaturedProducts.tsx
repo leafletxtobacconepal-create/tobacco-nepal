@@ -8,11 +8,7 @@ type Product = {
   name: string;
   description: string;
   imageSrc: string;
-<<<<<<< HEAD
-  alt: string;
-=======
   alt?: string;
->>>>>>> testing
   isFeatured?: boolean;
 };
 
@@ -37,40 +33,21 @@ export default function FeaturedProducts() {
           throw new Error('Failed to fetch products');
         }
 
-<<<<<<< HEAD
-        const data = await response.json();
-
-        const fetchedProducts = data.product.map((item: Product) => ({
-          _id: item._id,
-          title: item.name,
-          description: item.description,
-          imageSrc: item.imageSrc || '/images/placeholder.png',
-          alt: item.alt || item.name,
-=======
         const data: { product: Product[] } = await response.json();
 
         const fetchedProducts: Product[] = data.product.map((item) => ({
-          _id: String(item._id), 
+          _id: String(item._id),
           name: item.name || 'Untitled Product',
           description: item.description || 'No description available',
-          imageSrc: item.imageSrc ,
+          imageSrc: item.imageSrc,
           alt: item.alt || `Image of ${item.name || 'product'}`,
->>>>>>> testing
         }));
 
         setProducts(fetchedProducts);
         setLoading(false);
       } catch (err: unknown) {
-<<<<<<< HEAD
-        if (err instanceof Error) {
-          setError(err.message);
-        } else {
-          setError("Something went wrong")
-        }
-=======
         console.error('Fetch error:', err);
         setError(err instanceof Error ? err.message : 'Something went wrong');
->>>>>>> testing
         setLoading(false);
       }
     };
