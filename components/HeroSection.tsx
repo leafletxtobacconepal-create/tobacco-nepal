@@ -28,7 +28,6 @@ export default function HeroSection() {
         const data = await response.json();
         console.log('API Response:', data);
 
-      
         if (!data.data || typeof data.data !== 'object') {
           throw new Error('No hero section data available');
         }
@@ -38,13 +37,17 @@ export default function HeroSection() {
         setHeroData({
           title: hero.title,
           subtitle: hero.subtitle,
-          imageUrl: hero.imageUrl || null, 
+          imageUrl: hero.imageUrl || null,
         });
 
         setLoading(false);
-      } catch (err: any) {
+      } catch (err: unknown) {
         console.error('Fetch Error:', err);
-        setError(err.message || 'Something went wrong');
+        if (err instanceof Error) {
+          setError(err.message);
+        } else {
+          setError('Something went wrong');
+        }
         setLoading(false);
       }
     };

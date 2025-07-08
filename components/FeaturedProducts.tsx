@@ -1,17 +1,18 @@
-'use client'; 
+'use client';
 
 import { useState, useEffect } from 'react';
 import ProductCard from './ProductCard';
 
-
 type Product = {
-  _id: string; 
-  title: string;
+  _id: string;
+  name: string;
   description: string;
-  imageSrc: string; 
-  alt: string; 
-  isFeatured?: boolean; 
+  imageSrc: string;
+  alt?: string;
+  isFeatured?: boolean;
 };
+
+
 
 export default function FeaturedProducts() {
   const [products, setProducts] = useState<Product[]>([]);
@@ -32,26 +33,27 @@ export default function FeaturedProducts() {
           throw new Error('Failed to fetch products');
         }
 
-        const data = await response.json();
-  
-        const fetchedProducts = data.product.map((item: any) => ({
-          _id: item._id,
-          title: item.name,
-          description: item.description,
-          imageSrc: item.imageSrc || '/images/placeholder.png', 
-         
+        const data: { product: Product[] } = await response.json();
+
+        const fetchedProducts: Product[] = data.product.map((item) => ({
+          _id: String(item._id), 
+          name: item.name || 'Untitled Product',
+          description: item.description || 'No description available',
+          imageSrc: item.imageSrc ,
+          alt: item.alt || `Image of ${item.name || 'product'}`,
         }));
 
         setProducts(fetchedProducts);
         setLoading(false);
-      } catch (err: any) {
-        setError(err.message || 'Something went wrong');
+      } catch (err: unknown) {
+        console.error('Fetch error:', err);
+        setError(err instanceof Error ? err.message : 'Something went wrong');
         setLoading(false);
       }
     };
 
     fetchProducts();
-  }, []); 
+  }, []);
 
   if (loading) {
     return <div className="text-center py-16 text-white">Loading...</div>;
@@ -72,8 +74,8 @@ export default function FeaturedProducts() {
         </p>
         <div className="flex justify-end my-4">
           <a
-            href="#"
-            className="text-[#EBCB66] text-base font-semibold font-['Poppins'] hover:text-yellow-300"
+            href="/products"
+            className="text-[#EAB308] text-base font-semibold font-['Poppins'] hover:text-yellow-300"
           >
             View All →
           </a>
