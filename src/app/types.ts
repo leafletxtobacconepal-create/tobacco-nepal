@@ -16,3 +16,9 @@ export interface Product {
   brand: string;
   images?: string[];
 }
+
+export interface CategoryWithProducts  {
+  _id: string
+  categoryName: string
+  products: string[]
+}

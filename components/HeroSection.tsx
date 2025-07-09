@@ -56,16 +56,16 @@ export default function HeroSection() {
   }, []);
 
   if (loading) {
-    return <div className="text-center py-16 text-white">Loading...</div>;
+    return <div className="text-center py-32 text-white">Loading...</div>;
   }
 
   if (error) {
-    return <div className="text-center py-16 text-red-500">Error: {error}</div>;
+    return <div className="text-center py-32 text-red-500">Error: {error}</div>;
   }
 
   return (
     <section
-      className="w-full bg-stone-950 shadow-md py-16 relative"
+      className="w-full bg-stone-950 shadow-md py-32 relative"
       style={
         heroData?.imageUrl
           ? {
@@ -77,22 +77,22 @@ export default function HeroSection() {
       }
     >
       <div className="max-w-7xl mx-auto px-4 text-center relative z-10">
-        <h1 className="text-[#DF954E] text-5xl font-bold font-['Poppins'] leading-tight mb-6">
+        <h1 className="text-[#DF954E] text-7xl font-bold font-['Poppins'] leading-tight mb-6">
           {heroData?.title}
         </h1>
-        <p className="text-[#F7E2A2] text-xl font-medium font-['Montserrat'] leading-7 mb-12 max-w-3xl mx-auto">
+        <p className="text-[#F7E2A2] text-3xl font-medium font-['Montserrat'] leading-7 mb-12 max-w-3xl mx-auto">
           {heroData?.subtitle}
         </p>
         <div className="flex justify-center space-x-4 p-4">
-          <button className="bg-[#EAB308] text-white text-sm font-semibold font-['Poppins'] px-6 py-3 rounded-lg shadow-[0_4px_6px_rgba(0,0,0,0.3)] hover:bg-[#C76F44] transition-colors">
+          <button className="bg-[#EAB308] text-white text-base font-semibold font-['Poppins'] px-10 py-5 rounded-lg shadow-[0_4px_6px_rgba(0,0,0,0.3)] hover:bg-[#C76F44] transition-colors">
             View Products
           </button>
-          <button className="bg-black text-white text-sm font-semibold font-['Poppins'] px-6 py-3 rounded-lg border-2 border-[#BE6B22] shadow-[0_4px_6px_rgba(0,0,0,0.3)] hover:bg-gray-800 transition-colors">
+          <button className="bg-black text-white text-base font-semibold font-['Poppins'] px-10 py-5 rounded-lg border-2 border-[#BE6B22] shadow-[0_4px_6px_rgba(0,0,0,0.3)] hover:bg-gray-800 transition-colors">
             Learn More
           </button>
         </div>
       </div>
-      <div className="absolute inset-0 bg-black opacity-50 z-0"></div>
+      <div className="absolute inset-0 bg-black opacity-30 z-0"></div>
     </section>
   );
 }
