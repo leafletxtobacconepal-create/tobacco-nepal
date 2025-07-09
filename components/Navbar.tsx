@@ -12,13 +12,15 @@ export default function Navbar() {
                     <span className="text-[#eab308] font-bold text-2xl">Tobacco</span>
                     <span className="font-bold text-2xl text-[#965720]">World</span>
                 </div>
-                {/* Nav links */}
+
 
                 <nav className="text-white flex gap-5">
                     <Link href="/">Home</Link>
-                    <Link href="/">Product</Link>
+                    <Link href="/product">Product</Link>
                     <Link href="/">Blog</Link>
                     <Link href="/">About</Link>
+                    <Link href="/admin/product">Admin</Link>
+                    <Link href="/admin/category">Category</Link>
                     <Link href="/" className=" flex items-baseline-last">
                         Gallery
                         <ChevronDown size={13} />
