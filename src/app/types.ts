@@ -10,11 +10,12 @@ export interface Product {
   flavorProfile: string;
   tobaccoContent: number;
   packType: string;
-  stock: number;
   isFeatured: boolean;
   category: string;
   brand: string;
-  images?: string[];
+  images?: { publicId: string; url: string; _id: string }[];
+  createdAt?: string;
+
 }
 
 export interface CategoryWithProducts  {
