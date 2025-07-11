@@ -36,6 +36,7 @@ export default function ProductPage() {
     setLoading(true);
     setError(null);
     try {
+      
       const categoryResponse = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/category`, {
         method: "GET",
         headers: { "Content-Type": "application/json" },
@@ -48,33 +49,31 @@ export default function ProductPage() {
       const categoriesArray = Array.isArray(categoryData)
         ? categoryData
         : Array.isArray(categoryData.data)
-        ? categoryData.data
-        : [];
-
+        ? categoryData.data: [];
       const validCategories = categoriesArray.filter(
         (cat: unknown): cat is Category =>
           typeof cat === "object" && cat !== null && "_id" in cat && "categoryName" in cat
       );
       setCategories(validCategories);
 
+     
       let productUrl: string;
       const params = new URLSearchParams();
+      params.append("page", page.toString());
+      params.append("limit", ITEMS_PER_PAGE.toString());
+      params.append("sortOrder", sort); // Always include sortOrder
 
       if (search.trim()) {
         productUrl = `${process.env.NEXT_PUBLIC_API_URL}/api/product/search/name`;
         params.append("name", search.trim());
-        params.append("sortOrder", sort);
       } else if (category) {
         productUrl = `${process.env.NEXT_PUBLIC_API_URL}/api/product/category/filter`;
         params.append("categoryId", category);
-        params.append("sortOrder", sort);
       } else {
         productUrl = `${process.env.NEXT_PUBLIC_API_URL}/api/product/sort/product`;
-        params.append("sortOrder", sort);
       }
 
-      params.append("page", page.toString());
-      params.append("limit", ITEMS_PER_PAGE.toString());
+      console.log(`Fetching products from: ${productUrl}?${params.toString()}`); // Debug log
 
       const productResponse = await fetch(`${productUrl}?${params.toString()}`, {
         method: "GET",
@@ -92,6 +91,7 @@ export default function ProductPage() {
         }
       } else {
         const productData = await productResponse.json();
+        console.log("Product API response:", productData); // Debug log
 
         let productsArray: Product[] = [];
         let paginationInfo = null;
@@ -104,9 +104,7 @@ export default function ProductPage() {
         } else if (productData.products) {
           productsArray = Array.isArray(productData.products) ? productData.products : [];
           paginationInfo = productData.pagination;
-        }
-
-        if (!Array.isArray(productsArray)) {
+        } else {
           throw new Error("Products data is not an array");
         }
 
@@ -121,15 +119,17 @@ export default function ProductPage() {
           category: p.category || "",
           brand: p.brand || "",
           images: p.images || [],
+          createdAt: p.createdAt || "", // Safe with updated Product interface
         }));
 
+        console.log("Adjusted products:", adjustedProducts); // Debug log
         setProducts(adjustedProducts);
 
         if (paginationInfo) {
           setTotalPages(paginationInfo.totalPages || 1);
           setTotalProducts(paginationInfo.totalItems || paginationInfo.total || adjustedProducts.length);
         } else {
-          setTotalPages(1);
+          setTotalPages(Math.ceil(adjustedProducts.length / ITEMS_PER_PAGE));
           setTotalProducts(adjustedProducts.length);
         }
       }
@@ -153,7 +153,7 @@ export default function ProductPage() {
 
   useEffect(() => {
     if (categories.length > 0 && !selectedCategory) {
-      setSelectedCategory(categories[0]._id);
+      setSelectedCategory("");
     }
   }, [categories, selectedCategory]);
 
@@ -168,7 +168,7 @@ export default function ProductPage() {
   const handlePageChange = (page: number) => {
     if (page >= 1 && page <= totalPages) {
       setCurrentPage(page);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
   };
 
@@ -181,17 +181,17 @@ export default function ProductPage() {
   };
 
   const handleSortChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    setSortOption(e.target.value);
+    const newSortOption = e.target.value;
+    setSortOption(newSortOption);
     setCurrentPage(1);
+    console.log(`Sort option changed to: ${newSortOption}`); // Debug log
   };
 
   const handleClearSearch = () => {
     setSearchTerm("");
     setCurrentPage(1);
     setSortOption("latest");
-    if (categories.length > 0) {
-      setSelectedCategory(categories[0]._id);
-    }
+    setSelectedCategory("");
   };
 
   if (loading) {
@@ -257,7 +257,7 @@ export default function ProductPage() {
           </div>
           <p className="text-xl font-medium font-['Montserrat'] leading-8 max-w-4xl mx-auto bg-gradient-to-r from-[#D2863C] via-[#BE6B22] to-[#D2863C] bg-clip-text text-transparent mb-8">
             Discover our extensive selection of high-quality tobacco products, each expertly crafted with the finest
-            ingredients from Nepals rich soil.
+            ingredients from Nepal’s rich soil.
           </p>
           <div className="w-full h-px bg-white/30 max-w-6xl mx-auto"></div>
         </div>
@@ -323,8 +323,8 @@ export default function ProductPage() {
               onChange={handleSortChange}
               className="w-full pl-14 pr-14 py-4 bg-white/95 backdrop-blur-sm text-gray-900 rounded-2xl border-2 border-transparent focus:border-[#EAB308] focus:outline-none focus:ring-4 focus:ring-[#EAB308]/20 transition-all appearance-none cursor-pointer text-base shadow-xl hover:shadow-2xl"
             >
-              <option value="latest">Latest Products</option>
-              <option value="oldest">Oldest Products</option>
+              <option value="latest">Sort by Latest</option>
+              <option value="oldest">Sort by Oldest</option>
             </select>
             <div className="absolute inset-y-0 right-0 pr-5 flex items-center pointer-events-none">
               <svg
@@ -391,6 +391,26 @@ export default function ProductPage() {
         {/* Category Filter Buttons - Only show when not searching */}
         {!searchTerm && (
           <div className="flex flex-wrap justify-center gap-6 mb-16">
+            <button
+              onClick={() => handleCategoryChange("")}
+              className={`relative flex flex-col items-center justify-center px-10 py-4 rounded-3xl text-base font-bold transition-all duration-500 min-w-[220px] group transform hover:scale-105 ${
+                selectedCategory === ""
+                  ? "bg-gradient-to-br from-[#FEF3C7] via-[#FDE68A] to-[#F59E0B] text-[#92400E] shadow-2xl shadow-[#EAB308]/30"
+                  : "bg-gradient-to-br from-[#F9FAFB] via-[#F3F4F6] to-[#E5E7EB] text-[#4B5563] hover:from-[#F3F4F6] hover:to-[#D1D5DB] shadow-xl hover:shadow-2xl"
+              }`}
+            >
+              <Image
+                src={image3}
+                alt="All Categories"
+                width={48}
+                height={48}
+                className=""
+              />
+              <span className="relative z-10">All Categories</span>
+              {selectedCategory === "" && (
+                <div className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 w-3 h-3 bg-[#EAB308] rounded-full animate-bounce"></div>
+              )}
+            </button>
             {categories.map((category) => {
               const getCategoryImage = (categoryName: string) => {
                 switch (categoryName.toLowerCase()) {
@@ -465,10 +485,9 @@ export default function ProductPage() {
               {searchTerm ? `No Products Found for "${searchTerm}"` : "No Products Found"}
             </h3>
             <p className="text-[#D2863C] text-lg mb-6">
-              {searchTerm 
-                ? "Try adjusting your search term or browse by category" 
-                : "Try adjusting your search or filter criteria"
-              }
+              {searchTerm
+                ? "Try adjusting your search term or browse by category"
+                : "Try adjusting your search or filter criteria"}
             </p>
             {searchTerm && (
               <button

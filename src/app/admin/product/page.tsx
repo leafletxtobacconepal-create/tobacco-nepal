@@ -1,6 +1,6 @@
 "use client";
 import { useState, useEffect, useCallback } from "react";
-import { Plus, Loader2, Pencil, Trash2, Package,  Star, ChevronLeft, ChevronRight } from "lucide-react";
+import { Plus, Loader2, Pencil, Trash2, Package, Star, ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
 
 import ProductForm from "./productfrom";
@@ -18,62 +18,65 @@ export default function ProductPage() {
   const [page, setPage] = useState(1);
   const [limit, setLimit] = useState(7);
   const [totalProducts, setTotalProducts] = useState(0);
+  const [featuredTotal, setFeaturedTotal] = useState(0);
 
- const fetchData = useCallback(async () => {
-  setIsLoading(true);
-  try {
-    const [productResponse, categoryResponse] = await Promise.all([
-      fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/product?page=${page}&limit=${limit}`, { cache: "no-store" }),
-      fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/category`, { cache: "no-store" }),
-    ]);
+  const fetchData = useCallback(async () => {
+    setIsLoading(true);
+    try {
+      const [productResponse, categoryResponse] = await Promise.all([
+        fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/product?page=${page}&limit=${limit}`, { cache: "no-store" }),
+        fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/category`, { cache: "no-store" }),
+      ]);
 
-    if (!productResponse.ok) {
-      console.error("Product API Error:", await productResponse.text());
-      throw new Error(`Failed to fetch products: ${productResponse.statusText}`);
+      if (!productResponse.ok) {
+        console.error("Product API Error:", await productResponse.text());
+        throw new Error(`Failed to fetch products: ${productResponse.statusText}`);
+      }
+      if (!categoryResponse.ok) {
+        console.error("Category API Error:", await categoryResponse.text());
+        throw new Error(`Failed to fetch categories: ${categoryResponse.statusText}`);
+      }
+
+      const [productData, categoryData] = await Promise.all([productResponse.json(), categoryResponse.json()]);
+
+      const adjustedProducts = Array.isArray(productData.data)
+        ? productData.data
+        : Array.isArray(productData)
+          ? productData
+          : [];
+      setProducts(
+        adjustedProducts
+          .filter((p: Product) => p._id)
+          .map((p: Product) => ({
+            ...p,
+            images: p.images && p.images.length > 0 ? p.images : [{ publicId: "fallback", url: "/images/fallback.jpg", _id: "fallback" }],
+          })),
+      );
+      setTotalProducts(productData.pagination?.totalItems || 0);
+      setFeaturedTotal(productData.pagination?.featuredTotal || adjustedProducts.filter((p: Product) => p.isFeatured).length);
+
+      const categoriesArray = Array.isArray(categoryData)
+        ? categoryData
+        : Array.isArray(categoryData.data)
+          ? categoryData.data
+          : [];
+      setCategories(
+        categoriesArray.filter(
+          (cat: unknown): cat is Category =>
+            typeof cat === "object" && cat !== null && "_id" in cat && "categoryName" in cat,
+        ),
+      );
+    } catch (err: unknown) {
+      console.error("Fetch Data Error:", err);
+      setError(err instanceof Error ? err.message : "Failed to load data. Please try again.");
+      setProducts([]);
+      setCategories([]);
+      setTotalProducts(0);
+      setFeaturedTotal(0);
+    } finally {
+      setIsLoading(false);
     }
-    if (!categoryResponse.ok) {
-      console.error("Category API Error:", await categoryResponse.text());
-      throw new Error(`Failed to fetch categories: ${categoryResponse.statusText}`);
-    }
-
-    const [productData, categoryData] = await Promise.all([productResponse.json(), categoryResponse.json()]);
-
-    const adjustedProducts = Array.isArray(productData.data)
-      ? productData.data
-      : Array.isArray(productData)
-        ? productData
-        : [];
-    setProducts(
-      adjustedProducts
-        .filter((p: Product) => p._id)
-        .map((p: Product) => ({
-          ...p,
-          images: p.images && p.images.length > 0 ? p.images : [{ publicId: "fallback", url: "/images/fallback.jpg", _id: "fallback" }],
-        })),
-    );
-    setTotalProducts(productData.total || adjustedProducts.length);
-
-    const categoriesArray = Array.isArray(categoryData)
-      ? categoryData
-      : Array.isArray(categoryData.data)
-        ? categoryData.data
-        : [];
-    setCategories(
-      categoriesArray.filter(
-        (cat: unknown): cat is Category =>
-          typeof cat === "object" && cat !== null && "_id" in cat && "categoryName" in cat,
-      ),
-    );
-  } catch (err: unknown) {
-    console.error("Fetch Data Error:", err);
-    setError(err instanceof Error ? err.message : "Failed to load data. Please try again.");
-    setProducts([]);
-    setCategories([]);
-    setTotalProducts(0);
-  } finally {
-    setIsLoading(false);
-  }
-}, [page, limit]);
+  }, [page, limit]);
 
   useEffect(() => {
     fetchData();
@@ -120,7 +123,6 @@ export default function ProductPage() {
         formData.append("flavorProfile", product.flavorProfile || "");
         formData.append("tobaccoContent", product.tobaccoContent.toString());
         formData.append("packType", product.packType);
- 
         formData.append("isFeatured", product.isFeatured.toString());
         formData.append("category", product.category);
         formData.append("brand", product.brand || "");
@@ -142,6 +144,23 @@ export default function ProductPage() {
           throw new Error(errorData.message || `Failed to ${editingProduct ? "update" : "save"} product.`);
         }
 
+        // Update totalProducts and featuredTotal
+        if (!editingProduct) {
+          setTotalProducts((prev) => prev + 1);
+          if (product.isFeatured) {
+            setFeaturedTotal((prev) => prev + 1);
+          }
+        } else if (editingProduct && product.isFeatured !== editingProduct.isFeatured) {
+          setFeaturedTotal((prev) => (product.isFeatured ? prev + 1 : prev - 1));
+        }
+
+        // Navigate to the correct page for new products
+        const newTotalProducts = editingProduct ? totalProducts : totalProducts + 1;
+        const newPage = editingProduct ? page : Math.ceil(newTotalProducts / limit);
+        if (!editingProduct && newTotalProducts > page * limit) {
+          setPage(newPage);
+        }
+
         await fetchData();
       } catch (err: unknown) {
         setProducts((prev) =>
@@ -156,7 +175,7 @@ export default function ProductPage() {
         setEditingProduct(undefined);
       }
     },
-    [editingProduct, fetchData],
+    [editingProduct, fetchData, page, limit, totalProducts],
   );
 
   const handleDelete = useCallback(
@@ -173,6 +192,12 @@ export default function ProductPage() {
         if (!response.ok) {
           const errorData = await response.json().catch(() => ({}));
           throw new Error(errorData.message || "Failed to delete product.");
+        }
+
+        // Update totalProducts and featuredTotal
+        setTotalProducts((prev) => prev - 1);
+        if (deletedProduct?.isFeatured) {
+          setFeaturedTotal((prev) => prev - 1);
         }
 
         setDeleteConfirmId(null);
@@ -194,6 +219,7 @@ export default function ProductPage() {
 
   const handlePageChange = (newPage: number) => {
     if (newPage >= 1 && newPage <= Math.ceil(totalProducts / limit)) {
+      console.log(`Navigating to page ${newPage}, totalProducts: ${totalProducts}, limit: ${limit}`);
       setPage(newPage);
     }
   };
@@ -202,10 +228,6 @@ export default function ProductPage() {
     setLimit(newLimit);
     setPage(1); // Reset to first page when limit changes
   };
-
-  // Calculate stats
-  const featuredProducts = products.filter((p) => p.isFeatured).length;
-  
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50">
@@ -254,17 +276,13 @@ export default function ProductPage() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-gray-600 text-sm font-medium">Featured Items</p>
-                <p className="text-3xl font-bold text-gray-900 mt-1">{featuredProducts}</p>
+                <p className="text-3xl font-bold text-gray-900 mt-1">{featuredTotal}</p>
               </div>
               <div className="p-3 bg-yellow-100 rounded-xl">
                 <Star className="h-8 w-8 text-yellow-600" />
               </div>
             </div>
           </div>
-
-        
-
-          
         </div>
 
         {/* Error Message */}
@@ -330,7 +348,6 @@ export default function ProductPage() {
                   >
                     Specifications
                   </th>
-                 
                   <th
                     className="p-4 text-left text-sm font-semibold text-gray-700 min-w-[100px]"
                     scope="col"
@@ -338,7 +355,6 @@ export default function ProductPage() {
                   >
                     Featured
                   </th>
-                 
                   <th
                     className="p-4 text-left text-sm font-semibold text-gray-700 min-w-[120px]"
                     scope="col"
@@ -416,8 +432,6 @@ export default function ProductPage() {
                       </div>
                     </td>
 
-                    
-
                     <td className="p-4" role="cell">
                       <div className="flex justify-center">
                         <span
@@ -438,8 +452,6 @@ export default function ProductPage() {
                         </span>
                       </div>
                     </td>
-
-                    
 
                     <td className="p-4" role="cell">
                       <div className="flex gap-2 justify-center">
@@ -487,7 +499,7 @@ export default function ProductPage() {
             )}
           </div>
 
-          {/* Pagination Controls */}
+
           {products.length > 0 && (
             <div className="flex flex-col sm:flex-row items-center justify-between px-6 py-4 bg-gray-50 border-t border-gray-200">
               <div className="flex items-center gap-4 mb-4 sm:mb-0">

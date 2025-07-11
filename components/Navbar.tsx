@@ -20,7 +20,9 @@ export default function Navbar() {
                     <Link href="/">Blog</Link>
                     <Link href="/">About</Link>
                      <Link href="/admin/product">Admin</Link>
-                         <Link href="/admin/category">Category</Link>
+                    <Link href="/admin/category">Category</Link>
+                    <Link href="/admin/heroSection">HeroSection</Link>
+                    <Link href="/admin/globalreach">Global Reach</Link>
                     <Link href="/" className=" flex items-baseline-last">
                         Gallery
                         <ChevronDown size={13} />

@@ -17,9 +17,27 @@ export interface Product {
   createdAt?: string;
 
 }
+export interface  HeroSection {
+  _id:string;
+  title: string;
 
+  subtitle: string;
+
+  imageUrl?: string | null;
+ 
+};
 export interface CategoryWithProducts  {
   _id: string
   categoryName: string
   products: string[]
 }
+
+
+ 
+export interface  GlobalReach {
+    _id: string
+  countriesServed: number;
+  continents: number;
+  yearsOfExport: number;
+  globalPartnerships: number;
+};
