@@ -83,11 +83,13 @@ export default function HeroSection() {
         <p className="text-[#F7E2A2] text-3xl font-medium font-['Montserrat'] leading-7 mb-12 max-w-3xl mx-auto">
           {heroData?.subtitle}
         </p>
+       
+
         <div className="flex justify-center space-x-4 p-4">
-          <button className="bg-[#EAB308] text-white text-base font-semibold font-['Poppins'] px-10 py-5 rounded-lg shadow-[0_4px_6px_rgba(0,0,0,0.3)] hover:bg-[#C76F44] transition-colors">
+          <button className="bg-[#EAB308] text-white text-sm font-semibold font-['Poppins'] px-6 py-3 rounded-lg shadow-[0_4px_6px_rgba(0,0,0,0.3)] hover:bg-[#C76F44] transition-colors">
             View Products
           </button>
-          <button className="bg-black text-white text-base font-semibold font-['Poppins'] px-10 py-5 rounded-lg border-2 border-[#BE6B22] shadow-[0_4px_6px_rgba(0,0,0,0.3)] hover:bg-gray-800 transition-colors">
+          <button className="bg-black text-white text-sm font-semibold font-['Poppins'] px-6 py-3 rounded-lg border-2 border-[#BE6B22] shadow-[0_4px_6px_rgba(0,0,0,0.3)] hover:bg-gray-800 transition-colors">
             Learn More
           </button>
         </div>

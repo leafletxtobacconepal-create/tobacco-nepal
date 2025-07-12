@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -21,11 +22,6 @@ export default function Navbar() {
                     <Link href="/">About</Link>
                     <Link href="/admin/product">Admin</Link>
                     <Link href="/admin/category">Category</Link>
-<<<<<<< Updated upstream:components/Navbar.tsx
-=======
-                    <Link href="/admin/hero-section">HeroSection</Link>
-                    <Link href="/admin/global-reach">Global Reach</Link>
->>>>>>> Stashed changes:components/layout/Navbar.tsx
                     <Link href="/" className=" flex items-baseline-last">
                         Gallery
                         <ChevronDown size={13} />

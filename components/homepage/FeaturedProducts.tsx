@@ -74,12 +74,12 @@ export default function FeaturedProducts() {
                     Experience rich, smooth tobacco made using time-honored methods and sustainable practices.
                 </p>
                 <div className="flex justify-end my-4">
-                    <a
+                    <Link
                         href="/product"
                         className="text-[#EAB308] text-base font-semibold font-['Poppins'] hover:text-yellow-300"
                     >
                         View All →
-                    </a>
+                    </Link>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
                     {products.map((product) => (

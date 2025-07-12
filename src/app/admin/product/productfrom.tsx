@@ -1,28 +1,28 @@
-
-
-"use client"
-import AddProduct from "./addproduct"
-import EditProduct from "./editproduct"
-import { Product, Category } from "../../types"
+"use client";
+import AddProduct from "./addproduct";
+import EditProduct from "./editproduct";
+import { Product, Category } from "../../types";
 
 interface ProductFormProps {
-  isOpen: boolean
-  onClose: () => void
-  onSubmit: (product: Product) => Promise<void>
-  initialProduct?: Product
-  categories: Category[]
-  isLoading: boolean
+  isOpen: boolean;
+  onClose: () => void;
+  onSubmit: (product: Product & { imageFiles?: File[] }) => Promise<void>;
+  initialProduct?: Product;
+  categories: Category[];
+  isLoading: boolean;
 }
 
 export default function ProductForm({
-  isOpen,
+ 
+
+ isOpen,
   onClose,
   onSubmit,
   initialProduct,
   categories,
   isLoading,
 }: ProductFormProps) {
-  if (!isOpen) return null
+  if (!isOpen) return null;
 
   return (
     <div
@@ -51,5 +51,5 @@ export default function ProductForm({
         </div>
       </div>
     </div>
-  )
+  );
 }

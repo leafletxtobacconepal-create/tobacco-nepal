@@ -10,15 +10,34 @@ export interface Product {
   flavorProfile: string;
   tobaccoContent: number;
   packType: string;
-  stock: number;
   isFeatured: boolean;
   category: string;
   brand: string;
-  images?: string[];
-}
+  images?: { publicId: string; url: string; _id: string }[];
+  createdAt?: string;
 
+}
+export interface  HeroSection {
+  _id:string;
+  title: string;
+
+  subtitle: string;
+
+  imageUrl?: string | null;
+ 
+};
 export interface CategoryWithProducts  {
   _id: string
   categoryName: string
   products: string[]
 }
+
+
+ 
+export interface  GlobalReach {
+    _id: string
+  countriesServed: number;
+  continents: number;
+  yearsOfExport: number;
+  globalPartnerships: number;
+};

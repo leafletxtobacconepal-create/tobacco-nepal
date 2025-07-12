@@ -1,13 +1,13 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import ProductCard from './ProductCard';
+import ProductCard from './product/ProductCard';
 
 type Product = {
   _id: string;
   name: string;
   description: string;
-  imageSrc: string;
+  images?: { url: string }[];
   alt?: string;
   isFeatured?: boolean;
 };
@@ -39,7 +39,7 @@ export default function FeaturedProducts() {
           _id: String(item._id),
           name: item.name || 'Untitled Product',
           description: item.description || 'No description available',
-          imageSrc: item.imageSrc,
+          images: item.images,
           alt: item.alt || `Image of ${item.name || 'product'}`,
         }));
 
