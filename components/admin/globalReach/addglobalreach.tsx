@@ -3,8 +3,8 @@ import { useState, useCallback } from "react"
 import type React from "react"
 
 import { Loader2, Plus, X, Globe, Users, TrendingUp } from "lucide-react"
+import { GlobalReach } from "@/app/types"
 
-import type { GlobalReach } from "../../types"
 
 interface AddGlobalReachProps {
   onSubmit: (globalReach: GlobalReach) => Promise<void>
