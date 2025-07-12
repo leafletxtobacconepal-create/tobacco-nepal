@@ -2,7 +2,7 @@
 import { useState, useCallback } from "react";
 import type React from "react";
 import { Loader2, Save, X } from "lucide-react";
-import type { GlobalReach } from "../../types";
+import { GlobalReach } from "@/app/types";
 
 interface EditGlobalReachProps {
   initialGlobalReach: GlobalReach;

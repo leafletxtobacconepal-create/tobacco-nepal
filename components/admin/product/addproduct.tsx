@@ -3,7 +3,7 @@ import { useState, useEffect, useCallback } from "react";
 import type React from "react";
 import Image from "next/image";
 import { Loader2, Plus, X } from "lucide-react";
-import type { Product, Category } from "../../types";
+import { Category, Product } from "@/app/types";
 
 interface AddProductProps {
   categories: Category[];
