@@ -1,6 +1,6 @@
 import "./globals.css";
-import NavBar from "../../components/Navbar";
-import Footer from "../../components/Footer";
+import NavBar from "../../components/layout/Navbar";
+import Footer from "../../components/layout/Footer";
 import { Saira } from "next/font/google";
 
 const saira = Saira({

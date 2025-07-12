@@ -48,6 +48,7 @@ export default function EditProduct({ initialProduct, categories, onSubmit, onCl
   }, [])
 
   const validateForm = useCallback(() => {
+<<<<<<< Updated upstream
     const errors: { [key: string]: string } = {}
     if (!formData.name) errors.name = "Product name is required."
     if (!formData.description) errors.description = "Description is required."
@@ -60,6 +61,25 @@ export default function EditProduct({ initialProduct, categories, onSubmit, onCl
     if (formData.stock < 0) errors.stock = "Stock cannot be negative."
     return errors
   }, [formData, categories])
+=======
+    const errors: { [key: string]: string } = {};
+    if (!formData.name) errors.name = "Product name is required.";
+    if (!formData.description) errors.description = "Description is required.";
+    if (!formData.packType) errors.packType = "Pack type is required.";
+    if (!formData.category) errors.category = "Category is required.";
+    else if (!categories.find((cat) => cat._id === formData.category)) {
+      errors.category = "Selected category is invalid.";
+    }
+    if (formData.tobaccoContent < 0 || formData.tobaccoContent > 100) {
+      errors.tobaccoContent = "Tobacco content must be between 0 and 100.";
+    }
+
+    if ((formData.images?.length || 0) + (formData.imageFiles?.length || 0) > 5) {
+      errors.images = "Maximum 5 images allowed.";
+    }
+    return errors;
+  }, [formData, categories]);
+>>>>>>> Stashed changes
 
   const handleSubmit = useCallback(
     async (e: React.FormEvent) => {
@@ -222,6 +242,7 @@ export default function EditProduct({ initialProduct, categories, onSubmit, onCl
                 {fieldErrors.tobaccoContent && <p className="text-red-600 text-sm mt-2">{fieldErrors.tobaccoContent}</p>}
               </div>
 
+<<<<<<< Updated upstream
               <div>
                 <label htmlFor="stock" className="block text-sm font-semibold text-gray-700 mb-3">
                   Stock *
@@ -237,6 +258,9 @@ export default function EditProduct({ initialProduct, categories, onSubmit, onCl
                 />
                 {fieldErrors.stock && <p className="text-red-600 text-sm mt-2">{fieldErrors.stock}</p>}
               </div>
+=======
+
+>>>>>>> Stashed changes
             </div>
 
             <div>

@@ -1,3 +1,4 @@
+<<<<<<< Updated upstream
 "use client"
 import { useState, useEffect } from "react"
 import type React from "react"
@@ -9,6 +10,17 @@ import image3 from '../../../public/images/i.png';
 import ProductCard from "../../../components/ProductCard"
 import { Category, Product } from "../types" 
 
+=======
+"use client";
+import { useState, useEffect, useCallback } from "react";
+import Image from "next/image";
+import image1 from "../../../public/images/i-1.png";
+import image2 from "../../../public/images/i-2.png";
+import image4 from "../../../public/images/i-3.png";
+import image3 from "../../../public/images/i.png";
+import ProductCard from "../../../components/product/ProductCard";
+import { Category, Product } from "../types";
+>>>>>>> Stashed changes
 
 const ProductSkeleton = () => (
   <div className="bg-[#1A1A1A] rounded-2xl overflow-hidden animate-pulse">

@@ -1,9 +1,9 @@
-import HeroSection from "../../components/HeroSection";
-import FeaturedProducts from "../../components/FeaturedProducts";
-import OurStory from "../../components/OurStory";
-import GlobalReach from "../../components/GlobalReach";
-import GallerySection from "../../components/GallerySection";
-import GetInTouch from "../../components/GetInTouch";
+import HeroSection from "../../components/homepage/HeroSection";
+import OurStory from "../../components/homepage/OurStory";
+import GlobalReach from "../../components/homepage/GlobalReach";
+import GallerySection from "../../components/homepage/GallerySection";
+import GetInTouch from "../../components/homepage/GetInTouch";
+import FeaturedProducts from "../../components/homepage/FeaturedProducts";
 
 export default function Home() {
   return (

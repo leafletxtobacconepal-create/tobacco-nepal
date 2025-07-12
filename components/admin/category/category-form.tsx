@@ -1,7 +1,7 @@
 "use client"
-import AddCategory from "./addcategory"
+import { Category } from "@/app/types"
 import EditCategory from "./editcategory"
-import type { Category } from "../../types"
+import AddCategory from "./addcategory"
 
 interface CategoryFormProps {
   isOpen: boolean
