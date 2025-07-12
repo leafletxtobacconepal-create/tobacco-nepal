@@ -2,9 +2,9 @@
 import { useState, useEffect, useCallback } from "react"
 import { Plus, Loader2, Pencil, Globe, Users, Calendar, TrendingUp } from 'lucide-react'
 
-import GlobalReachForm from "./globalreachform"
 
 import type { GlobalReach } from "../../types"
+import GlobalReachForm from "../../../../components/admin/globalReach/globalreachform"
 
 export default function GlobalReachPage() {
   const [globalReachStats, setGlobalReachStats] = useState<GlobalReach[]>([])

@@ -1,14 +1,12 @@
-"use client"; // Important! React Leaflet uses the DOM, so it must be a Client Component
+"use client"; 
 
 import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
 
-// Fix the default marker icon issue in Next.js
 import icon from 'leaflet/dist/images/marker-icon.png';
 import iconShadow from 'leaflet/dist/images/marker-shadow.png';
 
-// Fix Leaflet’s default icon path
 const DefaultIcon = L.icon({
     iconUrl: icon.src ?? icon,
     shadowUrl: iconShadow.src ?? iconShadow,

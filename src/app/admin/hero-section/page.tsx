@@ -2,7 +2,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { Plus, Loader2, Pencil, ImageIcon } from "lucide-react";
 import Image from "next/image";
-import HeroSectionForm from "./hero-sectionform";
+import HeroSectionForm from "../../../../components/admin/herosection/hero-sectionform";
 import type { HeroSection } from "../../types";
 
 export default function HeroSectionPage() {

@@ -1,7 +1,7 @@
 "use client";
 import AddProduct from "./addproduct";
 import EditProduct from "./editproduct";
-import { Product, Category } from "../../types";
+import { Product, Category } from "../../../src/app/types";
 
 interface ProductFormProps {
   isOpen: boolean;

@@ -3,8 +3,8 @@ import { useState, useEffect, useCallback } from "react";
 import { Plus, Loader2, Pencil, Trash2, Package, Star, ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
 
-import ProductForm from "./productfrom";
-import DeleteConfirmModal from "./deleteconfrimmodal";
+import ProductForm from "../../../../components/admin/product/productfrom";
+import DeleteConfirmModal from "../../../../components/admin/product/deleteconfrimmodal";
 import type { Product, Category } from "../../types";
 
 export default function ProductPage() {
@@ -407,242 +407,14 @@ export default function ProductPage() {
 
                     <td className="p-4" role="cell">
                       <div className="space-y-3">
-=======
-    const [products, setProducts] = useState<Product[]>([]);
-    const [categories, setCategories] = useState<Category[]>([]);
-    const [isPopupOpen, setIsPopupOpen] = useState(false);
-    const [editingProduct, setEditingProduct] = useState<Product | undefined>(undefined);
-    const [error, setError] = useState<string | null>(null);
-    const [isLoading, setIsLoading] = useState(true);
-    const [deleteConfirmId, setDeleteConfirmId] = useState<string | null>(null);
-    const [page, setPage] = useState(1);
-    const [limit, setLimit] = useState(7);
-    const [totalProducts, setTotalProducts] = useState(0);
-    const [featuredTotal, setFeaturedTotal] = useState(0);
-
-    const fetchData = useCallback(async () => {
-        setIsLoading(true);
-        try {
-            const [productResponse, categoryResponse] = await Promise.all([
-                fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/product?page=${page}&limit=${limit}`, { cache: "no-store" }),
-                fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/category`, { cache: "no-store" }),
-            ]);
-
-            if (!productResponse.ok) {
-                console.error("Product API Error:", await productResponse.text());
-                throw new Error(`Failed to fetch products: ${productResponse.statusText}`);
-            }
-            if (!categoryResponse.ok) {
-                console.error("Category API Error:", await categoryResponse.text());
-                throw new Error(`Failed to fetch categories: ${categoryResponse.statusText}`);
-            }
-
-            const [productData, categoryData] = await Promise.all([productResponse.json(), categoryResponse.json()]);
-
-            const adjustedProducts = Array.isArray(productData.data)
-                ? productData.data
-                : Array.isArray(productData)
-                    ? productData
-                    : [];
-            setProducts(
-                adjustedProducts
-                    .filter((p: Product) => p._id)
-                    .map((p: Product) => ({
-                        ...p,
-                        images: p.images && p.images.length > 0 ? p.images : [{ publicId: "fallback", url: "/images/fallback.jpg", _id: "fallback" }],
-                    })),
-            );
-            setTotalProducts(productData.pagination?.totalItems || 0);
-            setFeaturedTotal(productData.pagination?.featuredTotal || adjustedProducts.filter((p: Product) => p.isFeatured).length);
-
-            const categoriesArray = Array.isArray(categoryData)
-                ? categoryData
-                : Array.isArray(categoryData.data)
-                    ? categoryData.data
-                    : [];
-            setCategories(
-                categoriesArray.filter(
-                    (cat: unknown): cat is Category =>
-                        typeof cat === "object" && cat !== null && "_id" in cat && "categoryName" in cat,
-                ),
-            );
-        } catch (err: unknown) {
-            console.error("Fetch Data Error:", err);
-            setError(err instanceof Error ? err.message : "Failed to load data. Please try again.");
-            setProducts([]);
-            setCategories([]);
-            setTotalProducts(0);
-            setFeaturedTotal(0);
-        } finally {
-            setIsLoading(false);
-        }
-    }, [page, limit]);
-
-    useEffect(() => {
-        fetchData();
-    }, [fetchData]);
-
-    useEffect(() => {
-        const handleEscape = (e: KeyboardEvent) => {
-            if (e.key === "Escape") {
-                setIsPopupOpen(false);
-                setEditingProduct(undefined);
-                setDeleteConfirmId(null);
-            }
-        };
-
-        window.addEventListener("keydown", handleEscape);
-        return () => window.removeEventListener("keydown", handleEscape);
-    }, []);
-
-    const handleSubmit = useCallback(
-        async (product: Product & { imageFiles?: File[] }) => {
-            setIsLoading(true);
-            const tempId = editingProduct ? product._id : `temp-${Date.now()}`;
-            const optimisticProduct = {
-                ...product,
-                _id: tempId,
-                images: product.images && product.images.length > 0 ? product.images : [{ publicId: "fallback", url: "/images/fallback.jpg", _id: "fallback" }],
-            };
-
-            setProducts((prev) =>
-                editingProduct
-                    ? prev.map((p) => (p._id === editingProduct._id ? optimisticProduct : p))
-                    : [...prev, optimisticProduct],
-            );
-
-            try {
-                const url = editingProduct
-                    ? `${process.env.NEXT_PUBLIC_API_URL}/api/product/${editingProduct._id}`
-                    : `${process.env.NEXT_PUBLIC_API_URL}/api/product`;
-                const method = editingProduct ? "PATCH" : "POST";
-
-                const formData = new FormData();
-                formData.append("name", product.name);
-                formData.append("description", product.description);
-                formData.append("flavorProfile", product.flavorProfile || "");
-                formData.append("tobaccoContent", product.tobaccoContent.toString());
-                formData.append("packType", product.packType);
-                formData.append("isFeatured", product.isFeatured.toString());
-                formData.append("category", product.category);
-                formData.append("brand", product.brand || "");
-                product.imageFiles?.forEach((file) => {
-                    formData.append("images", file);
-                });
-
-                if (!product.imageFiles?.length && product.images?.length) {
-                    formData.append("existingImages", JSON.stringify(product.images));
-                }
-
-                const response = await fetch(url, {
-                    method,
-                    body: formData,
-                });
-
-                if (!response.ok) {
-                    const errorData = await response.json().catch(() => ({}));
-                    throw new Error(errorData.message || `Failed to ${editingProduct ? "update" : "save"} product.`);
-                }
-
-                // Update totalProducts and featuredTotal
-                if (!editingProduct) {
-                    setTotalProducts((prev) => prev + 1);
-                    if (product.isFeatured) {
-                        setFeaturedTotal((prev) => prev + 1);
-                    }
-                } else if (editingProduct && product.isFeatured !== editingProduct.isFeatured) {
-                    setFeaturedTotal((prev) => (product.isFeatured ? prev + 1 : prev - 1));
-                }
-
-                // Navigate to the correct page for new products
-                const newTotalProducts = editingProduct ? totalProducts : totalProducts + 1;
-                const newPage = editingProduct ? page : Math.ceil(newTotalProducts / limit);
-                if (!editingProduct && newTotalProducts > page * limit) {
-                    setPage(newPage);
-                }
-
-                await fetchData();
-            } catch (err: unknown) {
-                setProducts((prev) =>
-                    editingProduct
-                        ? prev.map((p) => (p._id === editingProduct._id ? editingProduct : p))
-                        : prev.filter((p) => p._id !== tempId),
-                );
-                setError(err instanceof Error ? err.message : "Failed to save product.");
-            } finally {
-                setIsLoading(false);
-                setIsPopupOpen(false);
-                setEditingProduct(undefined);
-            }
-        },
-        [editingProduct, fetchData, page, limit, totalProducts],
-    );
-
-    const handleDelete = useCallback(
-        async (id: string) => {
-            setIsLoading(true);
-            const deletedProduct = products.find((p) => p._id === id);
-            setProducts((prev) => prev.filter((p) => p._id !== id));
-
-            try {
-                const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/product/${id}`, {
-                    method: "DELETE",
-                });
-
-                if (!response.ok) {
-                    const errorData = await response.json().catch(() => ({}));
-                    throw new Error(errorData.message || "Failed to delete product.");
-                }
-
-                // Update totalProducts and featuredTotal
-                setTotalProducts((prev) => prev - 1);
-                if (deletedProduct?.isFeatured) {
-                    setFeaturedTotal((prev) => prev - 1);
-                }
-
-                setDeleteConfirmId(null);
-                await fetchData();
-            } catch (err: unknown) {
-                setProducts((prev) => (deletedProduct ? [...prev, deletedProduct] : prev));
-                setError(err instanceof Error ? err.message : "Failed to delete product.");
-            } finally {
-                setIsLoading(false);
-            }
-        },
-        [products, fetchData],
-    );
-
-    const handleEdit = useCallback((product: Product) => {
-        setEditingProduct(product);
-        setIsPopupOpen(true);
-    }, []);
-
-    const handlePageChange = (newPage: number) => {
-        if (newPage >= 1 && newPage <= Math.ceil(totalProducts / limit)) {
-            console.log(`Navigating to page ${newPage}, totalProducts: ${totalProducts}, limit: ${limit}`);
-            setPage(newPage);
-        }
-    };
-
-    const handleLimitChange = (newLimit: number) => {
-        setLimit(newLimit);
-        setPage(1); // Reset to first page when limit changes
-    };
-
-    return (
-        <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50">
-            {/* Header Section */}
-            <div className="bg-white shadow-sm border-b border-gray-200">
-                <div className="max-w-7xl mx-auto px-6 py-8">
-                    <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
->>>>>>> Stashed changes
                         <div>
-                            <h1 className="text-4xl font-bold bg-gradient-to-r from-gray-900 via-blue-800 to-indigo-900 bg-clip-text text-transparent">
-                                Product Management
-                            </h1>
-                            <p className="text-gray-600 mt-2 text-lg">Manage your premium tobacco product inventory</p>
+                          <span className="text-xs font-medium text-gray-500 uppercase tracking-wide block mb-1">
+                            Flavor
+                          </span>
+                          <span className="text-sm text-gray-700 leading-tight max-w-[150px] break-words">
+                            {product.flavorProfile || "Not specified"}
+                          </span>
                         </div>
-<<<<<<< Updated upstream
                         <div className="grid grid-cols-2 gap-3">
                           <div>
                             <span className="text-xs font-medium text-gray-500 uppercase tracking-wide block mb-1">
@@ -664,8 +436,8 @@ export default function ProductPage() {
                       <div className="flex justify-center">
                         <span
                           className={`inline-flex items-center px-3 py-2 rounded-full text-sm font-semibold ${product.isFeatured
-                              ? "bg-yellow-100 text-yellow-800 border border-yellow-200"
-                              : "bg-gray-100 text-gray-700 border border-gray-200"
+                            ? "bg-yellow-100 text-yellow-800 border border-yellow-200"
+                            : "bg-gray-100 text-gray-700 border border-gray-200"
                             }`}
                         >
                           {product.isFeatured ? (
@@ -682,21 +454,15 @@ export default function ProductPage() {
 
                     <td className="p-4" role="cell">
                       <div className="flex gap-2 justify-center">
-=======
->>>>>>> Stashed changes
                         <button
-                            onClick={() => {
-                                setEditingProduct(undefined);
-                                setIsPopupOpen(true);
-                            }}
-                            className="flex items-center gap-3 px-6 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-xl hover:from-blue-700 hover:to-indigo-700 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105 font-semibold"
-                            disabled={isLoading}
-                            aria-label="Add new product"
+                          onClick={() => handleEdit(product)}
+                          className="p-2 text-blue-600 hover:text-blue-800 rounded-xl bg-blue-50 hover:bg-blue-100 transition-all duration-200 shadow-sm hover:shadow-md transform hover:scale-105"
+                          disabled={isLoading}
+                          title="Edit product"
+                          aria-label={`Edit ${product.name}`}
                         >
-                            <Plus className="h-5 w-5" />
-                            Add New Product
+                          <Pencil className="h-4 w-4" />
                         </button>
-<<<<<<< Updated upstream
                         <button
                           onClick={() => setDeleteConfirmId(product._id)}
                           className="p-2 text-red-600 hover:text-red-800 rounded-xl bg-red-50 hover:bg-red-100 transition-all duration-200 shadow-sm hover:shadow-md transform hover:scale-105"

@@ -1,7 +1,7 @@
 "use client"
 import AddHeroSection from "./addherosection"
 import EditHeroSection from "./editherosection"
-import type { HeroSection } from "../../types"
+import type { HeroSection } from "../../../src/app/types"
 
 interface HeroSectionFormProps {
   isOpen: boolean

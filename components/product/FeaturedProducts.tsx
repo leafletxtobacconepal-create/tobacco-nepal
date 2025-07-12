@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import ProductCard from './product/ProductCard';
+import ProductCard from './ProductCard';
 
 type Product = {
   _id: string;
