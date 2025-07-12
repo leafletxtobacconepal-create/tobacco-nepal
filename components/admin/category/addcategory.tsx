@@ -4,7 +4,7 @@ import type React from "react"
 
 import { Loader2, Plus, X } from "lucide-react"
 
-import type { Category } from "../../types"
+import type { Category } from "../../../src/app/types"
 
 interface AddCategoryProps {
   onSubmit: (category: Category) => Promise<void>

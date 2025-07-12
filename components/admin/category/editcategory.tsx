@@ -3,8 +3,8 @@ import { useState, useCallback } from "react"
 import type React from "react"
 
 import { Loader2, Save, X } from "lucide-react"
+import { Category } from "@/app/types"
 
-import type { Category } from "../../types"
 
 interface EditCategoryProps {
   initialCategory: Category

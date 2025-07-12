@@ -2,9 +2,9 @@
 import { useState, useEffect, useCallback } from "react";
 import { Plus, Loader2, Pencil, Trash2, FolderOpen } from "lucide-react";
 
-import CategoryForm from "./category-form";
-import DeleteConfirmModal from "./delete";
+import DeleteConfirmModal from "../../../../components/admin/category/delete";
 import type { Category, CategoryWithProducts } from "../../types";
+import CategoryForm from "../../../../components/admin/category/category-form";
 
 export default function CategoryPage() {
   const [categories, setCategories] = useState<CategoryWithProducts[]>([]);
@@ -114,8 +114,8 @@ export default function CategoryPage() {
         setCategories((prev) =>
           editingCategory
             ? prev.map((c) =>
-                c._id === editingCategory._id ? categories.find((orig) => orig._id === editingCategory._id) || c : c,
-              )
+              c._id === editingCategory._id ? categories.find((orig) => orig._id === editingCategory._id) || c : c,
+            )
             : prev.filter((c) => c._id !== tempId),
         );
         setError(err instanceof Error ? err.message : "Failed to save category.");
@@ -261,8 +261,8 @@ export default function CategoryPage() {
                       </div>
                     </td>
                     <td className="p-3 pr-2" style={{ textAlign: 'center' }}>
-  <p className="text-sm text-gray-500">{category._id}</p>
-</td>
+                      <p className="text-sm text-gray-500">{category._id}</p>
+                    </td>
                     <td className="p-4 pr-2">
                       <div className="flex gap-2 justify-center">
                         <button

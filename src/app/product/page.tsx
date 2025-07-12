@@ -5,8 +5,8 @@ import image1 from "../../../public/images/i-1.png";
 import image2 from "../../../public/images/i-2.png";
 import image4 from "../../../public/images/i-3.png";
 import image3 from "../../../public/images/i.png";
-import ProductCard from "../../../components/ProductCard";
 import { Category, Product } from "../types";
+import ProductCard from "../../../components/product/ProductCard";
 
 const ProductSkeleton = () => (
   <div className="bg-[#1A1A1A] rounded-2xl overflow-hidden animate-pulse">
@@ -36,7 +36,7 @@ export default function ProductPage() {
     setLoading(true);
     setError(null);
     try {
-      
+
       const categoryResponse = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/category`, {
         method: "GET",
         headers: { "Content-Type": "application/json" },
@@ -49,14 +49,14 @@ export default function ProductPage() {
       const categoriesArray = Array.isArray(categoryData)
         ? categoryData
         : Array.isArray(categoryData.data)
-        ? categoryData.data: [];
+          ? categoryData.data : [];
       const validCategories = categoriesArray.filter(
         (cat: unknown): cat is Category =>
           typeof cat === "object" && cat !== null && "_id" in cat && "categoryName" in cat
       );
       setCategories(validCategories);
 
-     
+
       let productUrl: string;
       const params = new URLSearchParams();
       params.append("page", page.toString());
@@ -393,11 +393,10 @@ export default function ProductPage() {
           <div className="flex flex-wrap justify-center gap-6 mb-16">
             <button
               onClick={() => handleCategoryChange("")}
-              className={`relative flex flex-col items-center justify-center px-10 py-4 rounded-3xl text-base font-bold transition-all duration-500 min-w-[220px] group transform hover:scale-105 ${
-                selectedCategory === ""
+              className={`relative flex flex-col items-center justify-center px-10 py-4 rounded-3xl text-base font-bold transition-all duration-500 min-w-[220px] group transform hover:scale-105 ${selectedCategory === ""
                   ? "bg-gradient-to-br from-[#FEF3C7] via-[#FDE68A] to-[#F59E0B] text-[#92400E] shadow-2xl shadow-[#EAB308]/30"
                   : "bg-gradient-to-br from-[#F9FAFB] via-[#F3F4F6] to-[#E5E7EB] text-[#4B5563] hover:from-[#F3F4F6] hover:to-[#D1D5DB] shadow-xl hover:shadow-2xl"
-              }`}
+                }`}
             >
               <Image
                 src={image3}
@@ -433,11 +432,10 @@ export default function ProductPage() {
                 <button
                   key={category._id}
                   onClick={() => handleCategoryChange(category._id)}
-                  className={`relative flex flex-col items-center justify-center px-10 py-4 rounded-3xl text-base font-bold transition-all duration-500 min-w-[220px] group transform hover:scale-105 ${
-                    isActive
+                  className={`relative flex flex-col items-center justify-center px-10 py-4 rounded-3xl text-base font-bold transition-all duration-500 min-w-[220px] group transform hover:scale-105 ${isActive
                       ? "bg-gradient-to-br from-[#FEF3C7] via-[#FDE68A] to-[#F59E0B] text-[#92400E] shadow-2xl shadow-[#EAB308]/30"
                       : "bg-gradient-to-br from-[#F9FAFB] via-[#F3F4F6] to-[#E5E7EB] text-[#4B5563] hover:from-[#F3F4F6] hover:to-[#D1D5DB] shadow-xl hover:shadow-2xl"
-                  }`}
+                    }`}
                 >
                   <Image
                     src={getCategoryImage(category.categoryName)}
@@ -529,11 +527,10 @@ export default function ProductPage() {
                 <button
                   key={pageNum}
                   onClick={() => handlePageChange(pageNum)}
-                  className={`w-12 h-12 rounded-xl font-bold text-lg transition-all duration-300 transform hover:scale-110 ${
-                    currentPage === pageNum
+                  className={`w-12 h-12 rounded-xl font-bold text-lg transition-all duration-300 transform hover:scale-110 ${currentPage === pageNum
                       ? "bg-gradient-to-r from-[#EAB308] to-[#F59E0B] text-black shadow-lg shadow-[#EAB308]/30"
                       : "bg-gradient-to-r from-[#2D2D2D] to-[#1A1A1A] text-white hover:from-[#3D3D3D] hover:to-[#2D2D2D] shadow-lg hover:shadow-xl"
-                  }`}
+                    }`}
                 >
                   {pageNum}
                 </button>

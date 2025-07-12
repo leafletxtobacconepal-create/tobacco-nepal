@@ -435,11 +435,10 @@ export default function ProductPage() {
                     <td className="p-4" role="cell">
                       <div className="flex justify-center">
                         <span
-                          className={`inline-flex items-center px-3 py-2 rounded-full text-sm font-semibold ${
-                            product.isFeatured
+                          className={`inline-flex items-center px-3 py-2 rounded-full text-sm font-semibold ${product.isFeatured
                               ? "bg-yellow-100 text-yellow-800 border border-yellow-200"
                               : "bg-gray-100 text-gray-700 border border-gray-200"
-                          }`}
+                            }`}
                         >
                           {product.isFeatured ? (
                             <>
