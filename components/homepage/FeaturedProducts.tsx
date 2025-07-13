@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from 'react';
 import ProductCard from '../product/ProductCard';
-import Link from 'next/link';
 
 type Product = {
     _id: string;
@@ -10,7 +9,13 @@ type Product = {
     description: string;
     images?: { url: string }[];
     alt?: string;
-    isFeatured?: boolean;
+    flavorProfile: string;
+    tobaccoContent: number;
+    packType: string;
+    isFeatured: boolean;
+    category: string;
+    brand: string;
+    createdAt?: string;
 };
 
 
@@ -40,8 +45,15 @@ export default function FeaturedProducts() {
                     _id: String(item._id),
                     name: item.name || 'Untitled Product',
                     description: item.description || 'No description available',
-                    images: item.images,
+                    images: item.images || [],
                     alt: item.alt || `Image of ${item.name || 'product'}`,
+                    flavorProfile: item.flavorProfile || 'Unknown',
+                    tobaccoContent: item.tobaccoContent || 0,
+                    packType: item.packType || 'Unknown',
+                    isFeatured: item.isFeatured || false,
+                    category: item.category || 'Unknown',
+                    brand: item.brand || 'Unknown',
+                    createdAt: item.createdAt || undefined,
                 }));
 
                 setProducts(fetchedProducts);
@@ -74,12 +86,12 @@ export default function FeaturedProducts() {
                     Experience rich, smooth tobacco made using time-honored methods and sustainable practices.
                 </p>
                 <div className="flex justify-end my-4">
-                    <Link
-                        href="/product"
+                    <a
+                        href="/products"
                         className="text-[#EAB308] text-base font-semibold font-['Poppins'] hover:text-yellow-300"
                     >
                         View All →
-                    </Link>
+                    </a>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
                     {products.map((product) => (
@@ -88,9 +100,7 @@ export default function FeaturedProducts() {
                 </div>
                 <div className="mt-8">
                     <button className="bg-[#DE8855] text-white text-base font-semibold font-['Poppins'] px-6 py-3 rounded-md shadow-lg hover:bg-yellow-700 transition-colors">
-                        <Link href="product">
-                            View Products
-                        </Link>
+                        View Products
                     </button>
                 </div>
             </div>
