@@ -18,8 +18,9 @@ export default function Navbar() {
                 <nav className="text-white flex gap-5 relative">
                     <Link href="/">Home</Link>
                     <Link href="/product">Product</Link>
-                    <Link href="/blog">Blog</Link>
-                    <Link href="/">About</Link>
+                    
+                    <Link href="/about">About</Link>
+                       <Link href="/brands">Brands</Link>
 
                     {/* Admin dropdown */}
                     <div className="relative">
@@ -58,6 +59,13 @@ export default function Navbar() {
                                     className="px-4 py-2 hover:bg-[#2e2c28]"
                                     onClick={() => setIsAdminOpen(false)}
                                 >Global Reach
+                                </Link>
+
+                                <Link
+                                    href="/admin/login"
+                                    className="px-4 py-2 hover:bg-[#2e2c28]"
+                                    onClick={() => setIsAdminOpen(false)}
+                                >Login
                                 </Link>
                             </div>
                         )}

@@ -1,9 +1,11 @@
-import React from 'react'
+// import Hero from "../../../components/blog/hero"
+// import FeaturedArticles from "../../../components/blog/featured"
 
-const BlogPage = () => {
-    return (
-        <div>BlogPage</div>
-    )
-}
-
-export default BlogPage
+// export default function BlogPage() {
+//   return (
+//     <main className="min-h-screen bg-black">
+//       <Hero />
+//       <FeaturedArticles />
+//     </main>
+//   )
+// }

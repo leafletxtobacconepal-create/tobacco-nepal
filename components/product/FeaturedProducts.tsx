@@ -9,7 +9,13 @@ type Product = {
   description: string;
   images?: { url: string }[];
   alt?: string;
-  isFeatured?: boolean;
+  flavorProfile: string;
+  tobaccoContent: number;
+  packType: string;
+  isFeatured: boolean;
+  category: string;
+  brand: string;
+  createdAt?: string;
 };
 
 
@@ -39,8 +45,15 @@ export default function FeaturedProducts() {
           _id: String(item._id),
           name: item.name || 'Untitled Product',
           description: item.description || 'No description available',
-          images: item.images,
+          images: item.images || [],
           alt: item.alt || `Image of ${item.name || 'product'}`,
+          flavorProfile: item.flavorProfile || 'Unknown', 
+          tobaccoContent: item.tobaccoContent || 0, 
+          packType: item.packType || 'Unknown', 
+          isFeatured: item.isFeatured || false, 
+          category: item.category || 'Unknown', 
+          brand: item.brand || 'Unknown',
+          createdAt: item.createdAt || undefined,
         }));
 
         setProducts(fetchedProducts);

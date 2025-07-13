@@ -11,8 +11,8 @@ export default function Footer() {
           <div className="flex-1 flex flex-col max-w-md">
             <div className="mb-4">
               <span className="text-2xl font-bold font-['Poppins'] tracking-wide">
-                <span style={{ color: "#FF7700" }}>UchhaHimal</span>
-                <span style={{ color: "#FFC100" }}>Product</span>
+                <span style={{ color: "#FF7700" }}>Tobacco</span>
+                <span style={{ color: "#FFC100" }}>World</span>
               </span>
             </div>
             <p className="text-sm font-light mb-4" style={{ color: "#FFECB3" }}>
