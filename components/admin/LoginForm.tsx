@@ -75,8 +75,8 @@ export default function LoginForm() {
           <div className="text-center mb-8">
             <div className="mb-6">
               <h1 className="text-2xl font-bold">
-                <span className="text-[#EAB308]">UcchaHimal</span>
-                <span className="text-white">Product</span>
+                <span className="text-[#EAB308]">Tobacco</span>
+                <span className="text-white">World</span>
               </h1>
             </div>
             <h2 className="text-2xl font-bold text-white mb-2">Admin Login</h2>
