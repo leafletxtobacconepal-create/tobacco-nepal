@@ -556,7 +556,7 @@
 
 "use client";
 import { useState, useEffect, useCallback } from "react";
-import { useSearchParams } from "next/navigation";
+// import { useSearchParams } from "next/navigation";
 import Image from "next/image";
 import image1 from "../../../public/images/i-1.png";
 import image2 from "../../../public/images/i-2.png";
@@ -576,7 +576,7 @@ const ProductSkeleton = () => (
 );
 
 export default function ProductPage() {
-  const searchParams = useSearchParams();
+  // const searchParams = useSearchParams();
   const [categories, setCategories] = useState<Category[]>([]);
   const [products, setProducts] = useState<Product[]>([]);
   const [selectedCategory, setSelectedCategory] = useState<string>("");
@@ -699,14 +699,14 @@ export default function ProductPage() {
     []
   );
 
-  useEffect(() => {
-    const categoryFromUrl = searchParams.get("category");
-    if (categoryFromUrl && categoryFromUrl !== selectedCategory) {
-      setSelectedCategory(categoryFromUrl);
-      setCurrentPage(1);
-      setSearchTerm("");
-    }
-  }, [searchParams, selectedCategory]);
+  // useEffect(() => {
+  //   const categoryFromUrl = searchParams.get("category");
+  //   if (categoryFromUrl && categoryFromUrl !== selectedCategory) {
+  //     setSelectedCategory(categoryFromUrl);
+  //     setCurrentPage(1);
+  //     setSearchTerm("");
+  //   }
+  // }, [searchParams, selectedCategory]);
 
   useEffect(() => {
     const handler = setTimeout(() => {
@@ -715,11 +715,11 @@ export default function ProductPage() {
     return () => clearTimeout(handler);
   }, [searchTerm, selectedCategory, sortOption, currentPage, fetchData]);
 
-  useEffect(() => {
-    if (categories.length > 0 && !selectedCategory && !searchParams.get("category")) {
-      setSelectedCategory("");
-    }
-  }, [categories, selectedCategory, searchParams]);
+  // useEffect(() => {
+  //   if (categories.length > 0 && !selectedCategory && !searchParams.get("category")) {
+  //     setSelectedCategory("");
+  //   }
+  // }, [categories, selectedCategory, searchParams]);
 
   const handleCategoryChange = (categoryId: string) => {
     if (categoryId !== selectedCategory) {
