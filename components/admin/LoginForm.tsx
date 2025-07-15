@@ -1,77 +1,73 @@
-"use client"
-import { useState } from "react"
-import type React from "react"
-
-import { useRouter } from "next/navigation"
-import { Eye, EyeOff, Lock, Mail, AlertCircle, Loader2 } from "lucide-react"
+"use client";
+import { useState } from "react";
+import type React from "react";
+import { useRouter } from "next/navigation";
+import { Eye, EyeOff, Lock, Mail, AlertCircle, Loader2 } from "lucide-react";
 
 export default function LoginForm() {
-  const router = useRouter()
+  const router = useRouter();
   const [formData, setFormData] = useState({
     email: "",
     password: "",
-  })
-  const [showPassword, setShowPassword] = useState(false)
-  const [loading, setLoading] = useState(false)
-  const [error, setError] = useState<string | null>(null)
+  });
+  const [showPassword, setShowPassword] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = e.target
+    const { name, value } = e.target;
     setFormData((prev) => ({
       ...prev,
       [name]: value,
-    }))
-   
-    if (error) setError(null)
-  }
+    }));
+    if (error) setError(null);
+  };
+const handleSubmit = async (e: React.FormEvent) => {
+  e.preventDefault();
+  setLoading(true);
+  setError(null);
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setLoading(true)
-    setError(null)
+  try {
+    console.log("Sending login request:", formData);
+    const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/admin/login`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(formData),
+    });
 
-    try {
-      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/admin/login`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(formData),
-      })
+    const data = await response.json();
+    console.log("API response:", data);
 
-      const data = await response.json()
-
-      if (!response.ok) {
-        throw new Error(data.message || "Login failed. Please check your credentials.")
-      }
-
-      
-      if (data.token) {
-        localStorage.setItem("adminToken", data.token)
-      }
-
-      // Redirect to admin dashboard
-      router.push("/admin/dashboard")
-    } catch (err) {
-      console.error("Login error:", err)
-      setError(err instanceof Error ? err.message : "Something went wrong. Please try again.")
-    } finally {
-      setLoading(false)
+    if (!response.ok) {
+      throw new Error(data.message || "Login failed. Please check your credentials.");
     }
-  }
 
+    if (data.admin && data.admin.token) { // Check for data.admin.token
+      console.log("Setting token in localStorage...");
+      localStorage.setItem("adminToken", data.admin.token); // Use data.admin.token
+      console.log("Redirecting to /admin/dashboard...");
+      router.push("/admin/dashboard");
+    } else {
+      throw new Error("No token received from server.");
+    }
+  } catch (err) {
+    console.error("Login error:", err);
+    setError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
+  } finally {
+    setLoading(false);
+  }
+};
   return (
     <div className="min-h-screen bg-gradient-to-br from-black via-gray-900 to-black flex items-center justify-center p-6">
-      {/* Background Effects */}
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#EAB308]/10 rounded-full blur-3xl"></div>
         <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-[#D2863C]/10 rounded-full blur-3xl"></div>
       </div>
 
       <div className="relative w-full max-w-md">
-        {/* Login Card */}
         <div className="bg-gray-900/80 backdrop-blur-xl border border-gray-700/50 rounded-2xl shadow-2xl p-8">
-          {/* Header */}
           <div className="text-center mb-8">
             <div className="mb-6">
               <h1 className="text-2xl font-bold">
@@ -83,7 +79,6 @@ export default function LoginForm() {
             <p className="text-gray-400">Sign in to access the admin dashboard</p>
           </div>
 
-          {/* Error Message */}
           {error && (
             <div className="mb-6 p-4 bg-red-900/20 border border-red-500/30 rounded-lg flex items-center gap-3">
               <AlertCircle className="w-5 h-5 text-red-400 flex-shrink-0" />
@@ -91,9 +86,7 @@ export default function LoginForm() {
             </div>
           )}
 
-          {/* Login Form */}
           <form onSubmit={handleSubmit} className="space-y-6">
-            {/* Email Field */}
             <div className="space-y-2">
               <label htmlFor="email" className="block text-sm font-medium text-gray-300">
                 Email Address
@@ -115,7 +108,6 @@ export default function LoginForm() {
               </div>
             </div>
 
-            {/* Password Field */}
             <div className="space-y-2">
               <label htmlFor="password" className="block text-sm font-medium text-gray-300">
                 Password
@@ -144,7 +136,6 @@ export default function LoginForm() {
               </div>
             </div>
 
-            {/* Submit Button */}
             <button
               type="submit"
               disabled={loading}
@@ -160,20 +151,8 @@ export default function LoginForm() {
               )}
             </button>
           </form>
-
-          {/* Footer */}
-          <div className="mt-8 text-center">
-            <p className="text-gray-400 text-sm">
-              Secure admin access for <span className="text-[#EAB308] font-medium">UcchaHimal Product</span>
-            </p>
-          </div>
-        </div>
-
-        {/* Additional Info */}
-        <div className="mt-6 text-center">
-          <p className="text-gray-500 text-xs">This is a secure area. Unauthorized access is prohibited.</p>
         </div>
       </div>
     </div>
-  )
+  );
 }

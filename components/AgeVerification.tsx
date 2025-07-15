@@ -1,0 +1,52 @@
+"use client"; 
+
+import React, { useState, useEffect } from "react";
+
+const AgeVerification = () => {
+  const [showPopup, setShowPopup] = useState(true);
+
+  useEffect(() => {
+    
+    const hasVerified = localStorage.getItem("ageVerified");
+    if (hasVerified) {
+      setShowPopup(false);
+    }
+  }, []);
+
+  const handleYes = () => {
+    localStorage.setItem("ageVerified", "true"); 
+    setShowPopup(false); 
+  };
+
+  const handleNo = () => {
+    alert("You must be 21 or older to access this site.");
+  };
+
+  if (!showPopup) return null;
+
+  return (
+    <div className="fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-50">
+      <div className="bg-gray-800 p-6 rounded-lg text-white text-center w-80">
+        <div className="text-yellow-400 text-2xl mb-4">⚠️</div>
+        <h2 className="text-xl mb-4">Age Verification</h2>
+        <p className="mb-4">You must be 21 years or older to enter TobaccoWorld. Are you of legal age?</p>
+        <div className="flex justify-center space-x-4">
+          <button
+            onClick={handleYes}
+            className="bg-yellow-400 text-black px-4 py-2 rounded hover:bg-yellow-500"
+          >
+            Yes, I am 21+
+          </button>
+          <button
+            onClick={handleNo}
+            className="bg-gray-600 px-4 py-2 rounded hover:bg-gray-700"
+          >
+            No
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default AgeVerification;

@@ -1,29 +1,52 @@
+
 "use client";
 import { useState, useEffect, useCallback } from "react";
+import { useRouter } from "next/navigation";
 import { Plus, Loader2, Pencil, ImageIcon } from "lucide-react";
 import Image from "next/image";
 import HeroSectionForm from "../../../../components/admin/herosection/hero-sectionform";
 import type { HeroSection } from "../../types";
 
 export default function HeroSectionPage() {
+  const router = useRouter();
   const [heroSections, setHeroSections] = useState<HeroSection[]>([]);
   const [isPopupOpen, setIsPopupOpen] = useState(false);
   const [editingHeroSection, setEditingHeroSection] = useState<HeroSection | undefined>(undefined);
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+
+  
+
+  const getAuthHeaders = () => ({
+    Authorization: `Bearer ${localStorage.getItem("adminToken")}`,
+  });
 
   const fetchData = useCallback(async () => {
+    if (!isAuthenticated) return;
     setIsLoading(true);
     try {
       const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/hero/section`, {
         method: "GET",
         headers: {
+          ...getAuthHeaders(),
           "Content-Type": "application/json",
         },
         cache: "no-store",
       });
 
-      if (!response.ok) throw new Error(`Failed to fetch hero sections: ${response.statusText}`);
+      if (response.status === 401) {
+        localStorage.removeItem("adminToken");
+        setIsAuthenticated(false);
+        router.push("/admin/login");
+        throw new Error("Session expired. Please log in again.");
+      }
+
+      if (!response.ok) {
+        const errorText = await response.text();
+        console.error("Hero Section API Error:", errorText);
+        throw new Error(`Failed to fetch hero sections: ${response.statusText}`);
+      }
 
       const data = await response.json();
       const sectionsArray = Array.isArray(data)
@@ -45,16 +68,29 @@ export default function HeroSectionPage() {
 
       setHeroSections(validSections);
     } catch (err: unknown) {
+      console.error("Fetch Data Error:", err);
       setError(err instanceof Error ? err.message : "Failed to load hero sections. Please try again.");
       setHeroSections([]);
     } finally {
       setIsLoading(false);
     }
-  }, []);
+  }, [isAuthenticated, router]);
 
   useEffect(() => {
-    fetchData();
-  }, [fetchData]);
+    const token = localStorage.getItem("adminToken");
+    if (!token) {
+      router.push("/admin/login");
+    } else {
+      setIsAuthenticated(true);
+      fetchData();
+    }
+  }, [router , fetchData] );
+
+  useEffect(() => {
+    if (isAuthenticated) {
+      fetchData();
+    }
+  }, [fetchData, isAuthenticated]);
 
   useEffect(() => {
     const handleEscape = (e: KeyboardEvent) => {
@@ -70,6 +106,10 @@ export default function HeroSectionPage() {
 
   const handleSubmit = useCallback(
     async (heroSection: HeroSection, imageFile?: File) => {
+      if (!isAuthenticated) {
+        router.push("/admin/login");
+        return;
+      }
       setIsLoading(true);
       const tempId = editingHeroSection ? heroSection._id : `temp-${Date.now()}`;
       const optimisticSection = { ...heroSection, _id: tempId };
@@ -86,23 +126,28 @@ export default function HeroSectionPage() {
         formData.append("subtitle", heroSection.subtitle);
         if (imageFile) formData.append("image", imageFile);
         else if (editingHeroSection && editingHeroSection.imageUrl) {
-          formData.append("imageUrl", editingHeroSection.imageUrl); 
+          formData.append("imageUrl", editingHeroSection.imageUrl);
         }
 
         const url = editingHeroSection
-          ? `${process.env.NEXT_PUBLIC_API_URL}/api/hero/section/${editingHeroSection._id}`
+          ? `${process.env.NEXT_PUBLIC_API_URL}/api/hero/section`
           : `${process.env.NEXT_PUBLIC_API_URL}/api/hero/section`;
-        const method = editingHeroSection ? "PUT" : "POST";
+        const method = editingHeroSection ? "PATCH" : "POST";
 
         const response = await fetch(url, {
           method,
+          headers: getAuthHeaders(),
           body: formData,
         });
 
-        if (!response.ok) {
-          const errorData = await response.json().catch(() => ({}));
-          throw new Error(errorData.message || `Failed to ${editingHeroSection ? "update" : "create"} hero section.`);
+        if (response.status === 401) {
+          localStorage.removeItem("adminToken");
+          setIsAuthenticated(false);
+          router.push("/admin/login");
+          throw new Error("Session expired. Please log in again.");
         }
+
+       
 
         await fetchData();
       } catch (err: unknown) {
@@ -120,13 +165,30 @@ export default function HeroSectionPage() {
         setEditingHeroSection(undefined);
       }
     },
-    [editingHeroSection, heroSections, fetchData],
+    [editingHeroSection, heroSections, fetchData, isAuthenticated, router],
   );
 
-  const handleEdit = useCallback((heroSection: HeroSection) => {
-    setEditingHeroSection(heroSection);
-    setIsPopupOpen(true);
-  }, []);
+  const handleEdit = useCallback(
+    (heroSection: HeroSection) => {
+      if (!isAuthenticated) {
+        router.push("/admin/login");
+        return;
+      }
+      setEditingHeroSection(heroSection);
+      setIsPopupOpen(true);
+    },
+    [isAuthenticated, router],
+  );
+
+  const handleLogout = () => {
+    localStorage.removeItem("adminToken");
+    setIsAuthenticated(false);
+    router.push("/admin/login");
+  };
+
+  if (!isAuthenticated) {
+    return null; // Render nothing while redirecting
+  }
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50">
@@ -139,18 +201,27 @@ export default function HeroSectionPage() {
               </h1>
               <p className="text-gray-600 mt-2 text-lg">Manage homepage hero banners and promotional content</p>
             </div>
-            <button
-              onClick={() => {
-                setEditingHeroSection(undefined);
-                setIsPopupOpen(true);
-              }}
-              className="flex items-center gap-3 px-6 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-xl hover:from-blue-700 hover:to-indigo-700 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105 font-semibold"
-              disabled={isLoading}
-              aria-label="Add new hero section"
-            >
-              <Plus className="h-5 w-5" />
-              Add Hero Section
-            </button>
+            <div className="flex gap-4">
+              <button
+                onClick={() => {
+                  setEditingHeroSection(undefined);
+                  setIsPopupOpen(true);
+                }}
+                className="flex items-center gap-3 px-6 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-xl hover:from-blue-700 hover:to-indigo-700 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105 font-semibold"
+                disabled={isLoading}
+                aria-label="Add new hero section"
+              >
+                <Plus className="h-5 w-5" />
+                Add Hero Section
+              </button>
+              <button
+                onClick={handleLogout}
+                className="px-6 py-3 bg-red-600 text-white rounded-xl hover:bg-red-700 transition-all duration-300 font-semibold"
+                aria-label="Log out"
+              >
+                Log Out
+              </button>
+            </div>
           </div>
         </div>
       </div>

@@ -6,7 +6,7 @@ import { useState, useEffect } from 'react';
 type HeroSectionData = {
     title: string;
     subtitle: string;
-    imageUrl?: string | null;
+    imageUrl: string ;
 };
 
 export default function HeroSection() {
