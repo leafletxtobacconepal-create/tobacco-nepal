@@ -180,11 +180,7 @@ export default function HeroSectionPage() {
     [isAuthenticated, router],
   );
 
-  const handleLogout = () => {
-    localStorage.removeItem("adminToken");
-    setIsAuthenticated(false);
-    router.push("/admin/login");
-  };
+  
 
   if (!isAuthenticated) {
     return null; // Render nothing while redirecting
@@ -214,13 +210,7 @@ export default function HeroSectionPage() {
                 <Plus className="h-5 w-5" />
                 Add Hero Section
               </button>
-              <button
-                onClick={handleLogout}
-                className="px-6 py-3 bg-red-600 text-white rounded-xl hover:bg-red-700 transition-all duration-300 font-semibold"
-                aria-label="Log out"
-              >
-                Log Out
-              </button>
+              
             </div>
           </div>
         </div>
