@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { ChevronDown } from "lucide-react";
-import { useState } from "react";
+// import { useState } from "react";
 
 export default function Navbar() {
-    const [isAdminOpen, setIsAdminOpen] = useState(false);
+    // const [isAdminOpen, setIsAdminOpen] = useState(false);
 
     return (
         <header className="bg-[#211f1b] relative">
@@ -23,7 +23,7 @@ export default function Navbar() {
                        <Link href="/brands">Brands</Link>
 
                     {/* Admin dropdown */}
-                    <div className="relative">
+                    {/* <div className="relative">
                         <button
                             className="flex items-center gap-1"
                             onClick={() => setIsAdminOpen(!isAdminOpen)}
@@ -69,13 +69,14 @@ export default function Navbar() {
                                 </Link>
                             </div>
                         )}
-                    </div>
+                    </div> */}
 
-                    <Link href="/" className="flex items-center gap-1">
+                    <Link href="/photogallery" className="flex items-center gap-1">
                         Gallery <ChevronDown size={13} />
                     </Link>
-                    <Link href="/">Export</Link>
+                    
                     <Link href="/contact">Contact</Link>
+                     <Link href="/login">Login</Link>
                 </nav>
 
                 <div>

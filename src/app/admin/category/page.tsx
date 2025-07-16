@@ -1,5 +1,7 @@
+
 "use client";
 import { useState, useEffect, useCallback } from "react";
+import { useRouter } from "next/navigation";
 import { Plus, Loader2, Pencil, Trash2, FolderOpen } from "lucide-react";
 
 import DeleteConfirmModal from "../../../../components/admin/category/delete";
@@ -7,14 +9,23 @@ import type { Category, CategoryWithProducts } from "../../types";
 import CategoryForm from "../../../../components/admin/category/category-form";
 
 export default function CategoryPage() {
+  const router = useRouter();
   const [categories, setCategories] = useState<CategoryWithProducts[]>([]);
   const [isPopupOpen, setIsPopupOpen] = useState(false);
   const [editingCategory, setEditingCategory] = useState<Category | undefined>(undefined);
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [deleteConfirmId, setDeleteConfirmId] = useState<string | null>(null);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+
+
+  const getAuthHeaders = () => ({
+    Authorization: `Bearer ${localStorage.getItem("adminToken")}`,
+    "Content-Type": "application/json",
+  });
 
   const fetchData = useCallback(async () => {
+    if (!isAuthenticated) return;
     setIsLoading(true);
     try {
       const apiUrl = process.env.NEXT_PUBLIC_API_URL;
@@ -23,13 +34,22 @@ export default function CategoryPage() {
       }
       const response = await fetch(`${apiUrl}/api/category`, {
         method: "GET",
-        headers: {
-          "Content-Type": "application/json",
-        },
+        headers: getAuthHeaders(),
         cache: "no-store",
       });
 
-      if (!response.ok) throw new Error(`Failed to fetch categories: ${response.statusText}`);
+      if (response.status === 401) {
+        localStorage.removeItem("adminToken");
+        setIsAuthenticated(false);
+        router.push("/admin/login");
+        throw new Error("Session expired. Please log in again.");
+      }
+
+      if (!response.ok) {
+        const errorText = await response.text();
+        console.error("Category API Error:", errorText);
+        throw new Error(`Failed to fetch categories: ${response.statusText}`);
+      }
 
       const data = await response.json();
       const categoriesArray = Array.isArray(data) ? data : Array.isArray(data.data) ? data.data : [];
@@ -46,16 +66,29 @@ export default function CategoryPage() {
 
       setCategories(validCategories);
     } catch (err: unknown) {
+      console.error("Fetch Data Error:", err);
       setError(err instanceof Error ? err.message : "Failed to load categories. Please try again.");
       setCategories([]);
     } finally {
       setIsLoading(false);
     }
-  }, []);
+  }, [isAuthenticated, router]);
+
+     useEffect(() => {
+  const token = localStorage.getItem("adminToken");
+  if (!token) {
+    router.push("/admin/login");
+  } else {
+    setIsAuthenticated(true);
+    fetchData(); 
+  }
+}, [router, fetchData]);
 
   useEffect(() => {
-    fetchData();
-  }, [fetchData]);
+    if (isAuthenticated) {
+      fetchData();
+    }
+  }, [fetchData, isAuthenticated]);
 
   useEffect(() => {
     const handleEscape = (e: KeyboardEvent) => {
@@ -66,14 +99,16 @@ export default function CategoryPage() {
       }
     };
 
-    if (typeof window !== "undefined") {
-      window.addEventListener("keydown", handleEscape);
-      return () => window.removeEventListener("keydown", handleEscape);
-    }
+    window.addEventListener("keydown", handleEscape);
+    return () => window.removeEventListener("keydown", handleEscape);
   }, []);
 
   const handleSubmit = useCallback(
     async (category: Category) => {
+      if (!isAuthenticated) {
+        router.push("/admin/login");
+        return;
+      }
       setIsLoading(true);
       const tempId = editingCategory ? category._id : `temp-${Date.now()}`;
       const optimisticCategory = {
@@ -98,11 +133,18 @@ export default function CategoryPage() {
 
         const response = await fetch(url, {
           method,
-          headers: { "Content-Type": "application/json" },
+          headers: getAuthHeaders(),
           body: JSON.stringify({
             categoryName: category.categoryName,
           }),
         });
+
+        if (response.status === 401) {
+          localStorage.removeItem("adminToken");
+          setIsAuthenticated(false);
+          router.push("/admin/login");
+          throw new Error("Session expired. Please log in again.");
+        }
 
         if (!response.ok) {
           const errorData = await response.json().catch(() => ({}));
@@ -114,8 +156,8 @@ export default function CategoryPage() {
         setCategories((prev) =>
           editingCategory
             ? prev.map((c) =>
-              c._id === editingCategory._id ? categories.find((orig) => orig._id === editingCategory._id) || c : c,
-            )
+                c._id === editingCategory._id ? categories.find((orig) => orig._id === editingCategory._id) || c : c,
+              )
             : prev.filter((c) => c._id !== tempId),
         );
         setError(err instanceof Error ? err.message : "Failed to save category.");
@@ -125,11 +167,15 @@ export default function CategoryPage() {
         setEditingCategory(undefined);
       }
     },
-    [editingCategory, categories, fetchData],
+    [editingCategory, categories, fetchData, isAuthenticated, router],
   );
 
   const handleDelete = useCallback(
     async (id: string) => {
+      if (!isAuthenticated) {
+        router.push("/admin/login");
+        return;
+      }
       setIsLoading(true);
       const deletedCategory = categories.find((c) => c._id === id);
       setCategories((prev) => prev.filter((c) => c._id !== id));
@@ -141,7 +187,15 @@ export default function CategoryPage() {
         }
         const response = await fetch(`${apiUrl}/api/category/${id}`, {
           method: "DELETE",
+          headers: getAuthHeaders(),
         });
+
+        if (response.status === 401) {
+          localStorage.removeItem("adminToken");
+          setIsAuthenticated(false);
+          router.push("/admin/login");
+          throw new Error("Session expired. Please log in again.");
+        }
 
         if (!response.ok) {
           const errorData = await response.json().catch(() => ({}));
@@ -149,6 +203,7 @@ export default function CategoryPage() {
         }
 
         setDeleteConfirmId(null);
+        await fetchData();
       } catch (err: unknown) {
         setCategories((prev) => (deletedCategory ? [...prev, deletedCategory] : prev));
         setError(err instanceof Error ? err.message : "Failed to delete category.");
@@ -156,16 +211,29 @@ export default function CategoryPage() {
         setIsLoading(false);
       }
     },
-    [categories],
+    [categories, fetchData, isAuthenticated, router],
   );
 
-  const handleEdit = useCallback((category: CategoryWithProducts) => {
-    setEditingCategory({
-      _id: category._id,
-      categoryName: category.categoryName,
-    });
-    setIsPopupOpen(true);
-  }, []);
+  const handleEdit = useCallback(
+    (category: CategoryWithProducts) => {
+      if (!isAuthenticated) {
+        router.push("/admin/login");
+        return;
+      }
+      setEditingCategory({
+        _id: category._id,
+        categoryName: category.categoryName,
+      });
+      setIsPopupOpen(true);
+    },
+    [isAuthenticated, router],
+  );
+
+  
+
+  if (!isAuthenticated) {
+    return null; // Render nothing while redirecting
+  }
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50">
@@ -179,18 +247,21 @@ export default function CategoryPage() {
               </h1>
               <p className="text-gray-600 mt-2 text-lg">Organize and manage your product categories</p>
             </div>
-            <button
-              onClick={() => {
-                setEditingCategory(undefined);
-                setIsPopupOpen(true);
-              }}
-              className="flex items-center gap-3 px-6 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-xl hover:from-blue-700 hover:to-indigo-700 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105 font-semibold"
-              disabled={isLoading}
-              aria-label="Add new category"
-            >
-              <Plus className="h-5 w-5" />
-              Add New Category
-            </button>
+            <div className="flex gap-4">
+              <button
+                onClick={() => {
+                  setEditingCategory(undefined);
+                  setIsPopupOpen(true);
+                }}
+                className="flex items-center gap-3 px-6 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-xl hover:from-blue-700 hover:to-indigo-700 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105 font-semibold"
+                disabled={isLoading}
+                aria-label="Add new category"
+              >
+                <Plus className="h-5 w-5" />
+                Add New Category
+              </button>
+              
+            </div>
           </div>
         </div>
       </div>
@@ -232,15 +303,9 @@ export default function CategoryPage() {
             <table className="w-full">
               <thead className="bg-gray-50 sticky top-0 z-10">
                 <tr>
-                  <th className="p-4 text-left text-sm font-semibold text-gray-700 ">
-                    Category Name
-                  </th>
-                  <th className="p-2 text-center text-sm font-semibold text-gray-700 ">
-                    ID
-                  </th>
-                  <th className="p-4 text-center text-sm font-semibold text-gray-700 min-w-[120px]">
-                    Actions
-                  </th>
+                  <th className="p-4 text-left text-sm font-semibold text-gray-700">Category Name</th>
+                  <th className="p-2 text-center text-sm font-semibold text-gray-700">ID</th>
+                  <th className="p-4 text-center text-sm font-semibold text-gray-700 min-w-[120px]">Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100">
@@ -260,7 +325,7 @@ export default function CategoryPage() {
                         </div>
                       </div>
                     </td>
-                    <td className="p-3 pr-2" style={{ textAlign: 'center' }}>
+                    <td className="p-3 pr-2" style={{ textAlign: "center" }}>
                       <p className="text-sm text-gray-500">{category._id}</p>
                     </td>
                     <td className="p-4 pr-2">

@@ -1,123 +1,179 @@
-"use client"
-import { useState, useEffect, useCallback } from "react"
-import { Plus, Loader2, Pencil, Globe, Users, Calendar, TrendingUp } from 'lucide-react'
 
-
-import type { GlobalReach } from "../../types"
-import GlobalReachForm from "../../../../components/admin/globalReach/globalreachform"
+"use client";
+import { useState, useEffect, useCallback } from "react";
+import { useRouter } from "next/navigation";
+import { Plus, Loader2, Pencil, Globe, Users, Calendar, TrendingUp } from "lucide-react";
+import type { GlobalReach } from "../../types";
+import GlobalReachForm from "../../../../components/admin/globalReach/globalreachform";
 
 export default function GlobalReachPage() {
-  const [globalReachStats, setGlobalReachStats] = useState<GlobalReach[]>([])
-  const [isPopupOpen, setIsPopupOpen] = useState(false)
-  const [editingGlobalReach, setEditingGlobalReach] = useState<GlobalReach | undefined>(undefined)
-  const [error, setError] = useState<string | null>(null)
-  const [isLoading, setIsLoading] = useState(true)
+  const router = useRouter();
+  const [globalReachStats, setGlobalReachStats] = useState<GlobalReach[]>([]);
+  const [isPopupOpen, setIsPopupOpen] = useState(false);
+  const [editingGlobalReach, setEditingGlobalReach] = useState<GlobalReach | undefined>(undefined);
+  const [error, setError] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+
+
+  
+
+  const getAuthHeaders = () => ({
+    Authorization: `Bearer ${localStorage.getItem("adminToken")}`,
+    "Content-Type": "application/json",
+  });
 
   const fetchData = useCallback(async () => {
-    setIsLoading(true)
+    if (!isAuthenticated) return;
+    setIsLoading(true);
     try {
       const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/global/reach/stats`, {
         method: "GET",
-        headers: {
-          "Content-Type": "application/json",
-        },
+        headers: getAuthHeaders(),
         cache: "no-store",
-      })
+      });
 
-      if (!response.ok) throw new Error(`Failed to fetch global reach stats: ${response.statusText}`)
+      if (response.status === 401) {
+        localStorage.removeItem("adminToken");
+        setIsAuthenticated(false);
+        router.push("/admin/login");
+        throw new Error("Session expired. Please log in again.");
+      }
 
-      const data = await response.json()
-      const statsArray = Array.isArray(data) ? data : Array.isArray(data.data) ? data.data : []
+      if (!response.ok) {
+        const errorText = await response.text();
+        console.error("Global Reach API Error:", errorText);
+        throw new Error(`Failed to fetch global reach stats: ${response.statusText}`);
+      }
+
+      const data = await response.json();
+      const statsArray = Array.isArray(data) ? data : Array.isArray(data.data) ? data.data : [];
 
       const validStats = statsArray.filter(
         (stat: unknown): stat is GlobalReach =>
           typeof stat === "object" && stat !== null && "_id" in stat && "countriesServed" in stat,
-      )
+      );
 
-      setGlobalReachStats(validStats)
+      setGlobalReachStats(validStats);
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : "Failed to load global reach statistics. Please try again.")
-      setGlobalReachStats([])
+      console.error("Fetch Data Error:", err);
+      setError(err instanceof Error ? err.message : "Failed to load global reach statistics. Please try again.");
+      setGlobalReachStats([]);
     } finally {
-      setIsLoading(false)
+      setIsLoading(false);
     }
-  }, [])
+  }, [isAuthenticated, router]);
 
   useEffect(() => {
-    fetchData()
-  }, [fetchData])
+    const token = localStorage.getItem("adminToken");
+    if (!token) {
+      router.push("/admin/login");
+    } else {
+      setIsAuthenticated(true);
+      fetchData();
+    }
+  }, [router , fetchData]);
+
+  useEffect(() => {
+    if (isAuthenticated) {
+      fetchData();
+    }
+  }, [fetchData, isAuthenticated]);
 
   useEffect(() => {
     const handleEscape = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        setIsPopupOpen(false)
-        setEditingGlobalReach(undefined)
+        setIsPopupOpen(false);
+        setEditingGlobalReach(undefined);
       }
-    }
+    };
 
-    window.addEventListener("keydown", handleEscape)
-    return () => window.removeEventListener("keydown", handleEscape)
-  }, [])
+    window.addEventListener("keydown", handleEscape);
+    return () => window.removeEventListener("keydown", handleEscape);
+  }, []);
 
   const handleSubmit = useCallback(
     async (globalReach: GlobalReach) => {
-      setIsLoading(true)
-      const tempId = editingGlobalReach ? globalReach._id : `temp-${Date.now()}`
-      const optimisticGlobalReach = { ...globalReach, _id: tempId }
+      if (!isAuthenticated) {
+        router.push("/admin/login");
+        return;
+      }
+      setIsLoading(true);
+      const tempId = editingGlobalReach ? globalReach._id : `temp-${Date.now()}`;
+      const optimisticGlobalReach = { ...globalReach, _id: tempId };
 
       setGlobalReachStats((prev) =>
         editingGlobalReach
           ? prev.map((g) => (g._id === editingGlobalReach._id ? optimisticGlobalReach : g))
           : [...prev, optimisticGlobalReach],
-      )
+      );
 
       try {
         const url = editingGlobalReach
-          ? `${process.env.NEXT_PUBLIC_API_URL}/api/global/reach/stats/${editingGlobalReach._id}`
-          : `${process.env.NEXT_PUBLIC_API_URL}/api/global/reach/stats`
-        const method = editingGlobalReach ? "PUT" : "POST"
+          ? `${process.env.NEXT_PUBLIC_API_URL}/api/global/reach/stats`
+          : `${process.env.NEXT_PUBLIC_API_URL}/api/global/reach/stats`;
+        const method = editingGlobalReach ? "POST" : "POST";
 
         const response = await fetch(url, {
           method,
-          headers: { "Content-Type": "application/json" },
+          headers: getAuthHeaders(),
           body: JSON.stringify({
             countriesServed: globalReach.countriesServed,
             continents: globalReach.continents,
             yearsOfExport: globalReach.yearsOfExport,
             globalPartnerships: globalReach.globalPartnerships,
           }),
-        })
+        });
 
-        if (!response.ok) {
-          const errorData = await response.json().catch(() => ({}))
-          throw new Error(errorData.message || `Failed to ${editingGlobalReach ? "update" : "create"} global reach statistics.`)
+        if (response.status === 401) {
+          localStorage.removeItem("adminToken");
+          setIsAuthenticated(false);
+          router.push("/admin/login");
+          throw new Error("Session expired. Please log in again.");
         }
 
-        await fetchData()
+        if (!response.ok) {
+          const errorData = await response.json().catch(() => ({}));
+          throw new Error(errorData.message || `Failed to ${editingGlobalReach ? "update" : "create"} global reach statistics.`);
+        }
+
+        await fetchData();
       } catch (err: unknown) {
         setGlobalReachStats((prev) =>
           editingGlobalReach
             ? prev.map((g) => (g._id === editingGlobalReach._id ? editingGlobalReach : g))
             : prev.filter((g) => g._id !== tempId),
-        )
-        setError(err instanceof Error ? err.message : "Failed to save global reach statistics.")
+        );
+        setError(err instanceof Error ? err.message : "Failed to save global reach statistics.");
       } finally {
-        setIsLoading(false)
-        setIsPopupOpen(false)
-        setEditingGlobalReach(undefined)
+        setIsLoading(false);
+        setIsPopupOpen(false);
+        setEditingGlobalReach(undefined);
       }
     },
-    [editingGlobalReach, fetchData],
-  )
+    [editingGlobalReach, fetchData, isAuthenticated, router],
+  );
 
-  const handleEdit = useCallback((globalReach: GlobalReach) => {
-    setEditingGlobalReach(globalReach)
-    setIsPopupOpen(true)
-  }, [])
+  const handleEdit = useCallback(
+    (globalReach: GlobalReach) => {
+      if (!isAuthenticated) {
+        router.push("/admin/login");
+        return;
+      }
+      setEditingGlobalReach(globalReach);
+      setIsPopupOpen(true);
+    },
+    [isAuthenticated, router],
+  );
+
+  
+
+  if (!isAuthenticated) {
+    return null; // Render nothing while redirecting
+  }
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50">
-      {/* Header Section */}
       <div className="bg-white shadow-sm border-b border-gray-200">
         <div className="max-w-7xl mx-auto px-6 py-8">
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
@@ -127,24 +183,26 @@ export default function GlobalReachPage() {
               </h1>
               <p className="text-gray-600 mt-2 text-lg">Track and manage your international presence and partnerships</p>
             </div>
-            <button
-              onClick={() => {
-                setEditingGlobalReach(undefined)
-                setIsPopupOpen(true)
-              }}
-              className="flex items-center gap-3 px-6 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-xl hover:from-blue-700 hover:to-indigo-700 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105 font-semibold"
-              disabled={isLoading}
-              aria-label="Add new global reach statistics"
-            >
-              <Plus className="h-5 w-5" />
-              Add New Statistics
-            </button>
+            <div className="flex gap-4">
+              <button
+                onClick={() => {
+                  setEditingGlobalReach(undefined);
+                  setIsPopupOpen(true);
+                }}
+                className="flex items-center gap-3 px-6 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-xl hover:from-blue-700 hover:to-indigo-700 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105 font-semibold"
+                disabled={isLoading}
+                aria-label="Add new global reach statistics"
+              >
+                <Plus className="h-5 w-5" />
+                Add New Statistics
+              </button>
+              
+            </div>
           </div>
         </div>
       </div>
 
       <div className="max-w-7xl mx-auto px-6 py-8">
-        {/* Error Message */}
         {error && (
           <div className="bg-red-50 border border-red-200 text-red-700 p-4 rounded-xl mb-6 flex items-center shadow-sm">
             <svg className="h-5 w-5 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -159,7 +217,6 @@ export default function GlobalReachPage() {
           </div>
         )}
 
-        {/* Loading Indicator */}
         {isLoading && (
           <div className="flex justify-center mb-6">
             <div className="flex items-center gap-3 px-6 py-3 bg-white rounded-xl shadow-lg">
@@ -169,7 +226,6 @@ export default function GlobalReachPage() {
           </div>
         )}
 
-        {/* Global Reach Table */}
         <div className="bg-white rounded-2xl shadow-xl border border-gray-200 overflow-hidden">
           <div className="px-6 py-4 bg-gradient-to-r from-gray-50 to-blue-50 border-b border-gray-200">
             <h2 className="text-xl font-bold text-gray-900">Global Reach Statistics</h2>
@@ -267,8 +323,8 @@ export default function GlobalReachPage() {
                 <p className="text-gray-500 mb-6">Get started by adding your first global reach statistics.</p>
                 <button
                   onClick={() => {
-                    setEditingGlobalReach(undefined)
-                    setIsPopupOpen(true)
+                    setEditingGlobalReach(undefined);
+                    setIsPopupOpen(true);
                   }}
                   className="inline-flex items-center gap-2 px-6 py-3 bg-blue-600 text-white rounded-xl hover:bg-blue-700 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105 font-semibold"
                 >
@@ -281,15 +337,14 @@ export default function GlobalReachPage() {
         </div>
       </div>
 
-      
       {isPopupOpen && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
           <div className="bg-white rounded-2xl shadow-2xl max-w-2xl w-full mx-4 p-8 max-h-[90vh] overflow-y-auto">
             <GlobalReachForm
               isOpen={isPopupOpen}
               onClose={() => {
-                setIsPopupOpen(false)
-                setEditingGlobalReach(undefined)
+                setIsPopupOpen(false);
+                setEditingGlobalReach(undefined);
               }}
               onSubmit={handleSubmit}
               initialGlobalReach={editingGlobalReach}
@@ -299,5 +354,5 @@ export default function GlobalReachPage() {
         </div>
       )}
     </div>
-  )
+  );
 }

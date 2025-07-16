@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect, useCallback } from "react";
+import { useRouter } from "next/navigation";
 import { Plus, Loader2, Pencil, Trash2, Package, Star, ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
 
@@ -8,6 +9,7 @@ import DeleteConfirmModal from "../../../../components/admin/product/deleteconfr
 import type { Product, Category } from "../../types";
 
 export default function ProductPage() {
+  const router = useRouter();
   const [products, setProducts] = useState<Product[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
   const [isPopupOpen, setIsPopupOpen] = useState(false);
@@ -19,14 +21,36 @@ export default function ProductPage() {
   const [limit, setLimit] = useState(7);
   const [totalProducts, setTotalProducts] = useState(0);
   const [featuredTotal, setFeaturedTotal] = useState(0);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+
+  
+
+  const getAuthHeaders = () => ({
+    Authorization: `Bearer ${localStorage.getItem("adminToken")}`,
+    "Content-Type": "application/json",
+  });
 
   const fetchData = useCallback(async () => {
+    if (!isAuthenticated) return;
     setIsLoading(true);
     try {
       const [productResponse, categoryResponse] = await Promise.all([
-        fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/product?page=${page}&limit=${limit}`, { cache: "no-store" }),
-        fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/category`, { cache: "no-store" }),
+        fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/product?page=${page}&limit=${limit}`, {
+          headers: getAuthHeaders(),
+          cache: "no-store",
+        }),
+        fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/category`, {
+          headers: getAuthHeaders(),
+          cache: "no-store",
+        }),
       ]);
+
+      if (productResponse.status === 401 || categoryResponse.status === 401) {
+        localStorage.removeItem("adminToken");
+        setIsAuthenticated(false);
+        router.push("/admin/login");
+        throw new Error("Session expired. Please log in again.");
+      }
 
       if (!productResponse.ok) {
         console.error("Product API Error:", await productResponse.text());
@@ -76,11 +100,22 @@ export default function ProductPage() {
     } finally {
       setIsLoading(false);
     }
-  }, [page, limit]);
+  }, [page, limit, isAuthenticated, router]);
 
   useEffect(() => {
-    fetchData();
-  }, [fetchData]);
+  const token = localStorage.getItem("adminToken");
+  if (!token) {
+    router.push("/admin/login");
+  } else {
+    setIsAuthenticated(true);
+    fetchData(); 
+  }
+}, [router, fetchData]);
+  useEffect(() => {
+    if (isAuthenticated) {
+      fetchData();
+    }
+  }, [fetchData, isAuthenticated]);
 
   useEffect(() => {
     const handleEscape = (e: KeyboardEvent) => {
@@ -97,6 +132,10 @@ export default function ProductPage() {
 
   const handleSubmit = useCallback(
     async (product: Product & { imageFiles?: File[] }) => {
+      if (!isAuthenticated) {
+        router.push("/admin/login");
+        return;
+      }
       setIsLoading(true);
       const tempId = editingProduct ? product._id : `temp-${Date.now()}`;
       const optimisticProduct = {
@@ -136,8 +175,18 @@ export default function ProductPage() {
 
         const response = await fetch(url, {
           method,
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem("adminToken")}`,
+          },
           body: formData,
         });
+
+        if (response.status === 401) {
+          localStorage.removeItem("adminToken");
+          setIsAuthenticated(false);
+          router.push("/admin/login");
+          throw new Error("Session expired. Please log in again.");
+        }
 
         if (!response.ok) {
           const errorData = await response.json().catch(() => ({}));
@@ -175,11 +224,15 @@ export default function ProductPage() {
         setEditingProduct(undefined);
       }
     },
-    [editingProduct, fetchData, page, limit, totalProducts],
+    [editingProduct, fetchData, page, limit, totalProducts, isAuthenticated, router],
   );
 
   const handleDelete = useCallback(
     async (id: string) => {
+      if (!isAuthenticated) {
+        router.push("/admin/login");
+        return;
+      }
       setIsLoading(true);
       const deletedProduct = products.find((p) => p._id === id);
       setProducts((prev) => prev.filter((p) => p._id !== id));
@@ -187,7 +240,15 @@ export default function ProductPage() {
       try {
         const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/product/${id}`, {
           method: "DELETE",
+          headers: getAuthHeaders(),
         });
+
+        if (response.status === 401) {
+          localStorage.removeItem("adminToken");
+          setIsAuthenticated(false);
+          router.push("/admin/login");
+          throw new Error("Session expired. Please log in again.");
+        }
 
         if (!response.ok) {
           const errorData = await response.json().catch(() => ({}));
@@ -209,13 +270,17 @@ export default function ProductPage() {
         setIsLoading(false);
       }
     },
-    [products, fetchData],
+    [products, fetchData, isAuthenticated, router],
   );
 
   const handleEdit = useCallback((product: Product) => {
+    if (!isAuthenticated) {
+      router.push("/admin/login");
+      return;
+    }
     setEditingProduct(product);
     setIsPopupOpen(true);
-  }, []);
+  }, [isAuthenticated, router]);
 
   const handlePageChange = (newPage: number) => {
     if (newPage >= 1 && newPage <= Math.ceil(totalProducts / limit)) {
@@ -229,6 +294,12 @@ export default function ProductPage() {
     setPage(1); // Reset to first page when limit changes
   };
 
+  
+
+  if (!isAuthenticated) {
+    return null; // Render nothing while redirecting
+  }
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50">
       {/* Header Section */}
@@ -241,22 +312,26 @@ export default function ProductPage() {
               </h1>
               <p className="text-gray-600 mt-2 text-lg">Manage your premium tobacco product inventory</p>
             </div>
-            <button
-              onClick={() => {
-                setEditingProduct(undefined);
-                setIsPopupOpen(true);
-              }}
-              className="flex items-center gap-3 px-6 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-xl hover:from-blue-700 hover:to-indigo-700 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105 font-semibold"
-              disabled={isLoading}
-              aria-label="Add new product"
-            >
-              <Plus className="h-5 w-5" />
-              Add New Product
-            </button>
+            <div className="flex gap-4">
+              <button
+                onClick={() => {
+                  setEditingProduct(undefined);
+                  setIsPopupOpen(true);
+                }}
+                className="flex items-center gap-3 px-6 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-xl hover:from-blue-700 hover:to-indigo-700 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105 font-semibold"
+                disabled={isLoading}
+                aria-label="Add new product"
+              >
+                <Plus className="h-5 w-5" />
+                Add New Product
+              </button>
+             
+            </div>
           </div>
         </div>
       </div>
 
+    
       <div className="max-w-7xl mx-auto px-6 py-8">
         {/* Stats Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
@@ -497,7 +572,6 @@ export default function ProductPage() {
               </div>
             )}
           </div>
-
 
           {products.length > 0 && (
             <div className="flex flex-col sm:flex-row items-center justify-between px-6 py-4 bg-gray-50 border-t border-gray-200">
