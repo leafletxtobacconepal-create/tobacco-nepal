@@ -2,13 +2,11 @@ import BlogPostHero from "../../../../components/blog/bloghero"
 import BlogContentSection from "../../../../components/blog/blogcontent"
 import RelatedArticles from "../../../../components/blog/relatedarticle"
 
-// Define the expected props type for a Next.js dynamic route
 type PageProps = {
   params: Promise<{ id: string }>
 }
 
 export default async function IndividualBlogPage({ params }: PageProps) {
-  // Await the params to resolve the Promise
   const { id } = await params
 
   const article = {
