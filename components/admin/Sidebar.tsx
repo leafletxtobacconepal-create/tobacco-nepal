@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
-import { Menu, X, FolderOpen, Globe, ImageIcon, LayoutDashboard, LogOut } from "lucide-react";
+import { Menu, X, FolderOpen, Globe, ImageIcon, LayoutDashboard, LogOut ,ImageDown  } from "lucide-react";
 import Link from "next/link";
 
 export default function Sidebar() {
@@ -39,6 +39,11 @@ export default function Sidebar() {
       href: "/admin/global-reach",
       label: "Global Reach",
       icon: <Globe className="h-5 w-5" />,
+    },
+    {
+      href: "/admin/imagegallery",
+      label: "Photo Gallery ",
+      icon: <ImageDown  className="h-5 w-5" />,
     },
   ];
 

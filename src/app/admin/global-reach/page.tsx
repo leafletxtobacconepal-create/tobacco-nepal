@@ -169,7 +169,7 @@ export default function GlobalReachPage() {
   
 
   if (!isAuthenticated) {
-    return null; // Render nothing while redirecting
+    return null; 
   }
 
   return (

@@ -23,58 +23,63 @@ export default function HeroSectionPage() {
   });
 
   const fetchData = useCallback(async () => {
-    if (!isAuthenticated) return;
-    setIsLoading(true);
-    try {
-      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/hero/section`, {
-        method: "GET",
-        headers: {
-          ...getAuthHeaders(),
-          "Content-Type": "application/json",
-        },
-        cache: "no-store",
-      });
+  if (!isAuthenticated) return;
+  setIsLoading(true);
+  try {
+    const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/hero/section`, {
+      method: "GET",
+      headers: {
+        ...getAuthHeaders(),
+        "Content-Type": "application/json",
+      },
+      cache: "no-store",
+    });
 
-      if (response.status === 401) {
-        localStorage.removeItem("adminToken");
-        setIsAuthenticated(false);
-        router.push("/admin/login");
-        throw new Error("Session expired. Please log in again.");
-      }
+    if (response.status === 401) {
+      localStorage.removeItem("adminToken");
+      setIsAuthenticated(false);
+      router.push("/admin/login");
+      throw new Error("Session expired. Please log in again.");
+    }
 
-      if (!response.ok) {
-        const errorText = await response.text();
-        console.error("Hero Section API Error:", errorText);
-        throw new Error(`Failed to fetch hero sections: ${response.statusText}`);
-      }
+    if (!response.ok) {
+      const errorText = await response.text();
+      console.error("Hero Section API Error:", errorText);
+      throw new Error(`Failed to fetch hero sections: ${response.statusText}`);
+    }
 
-      const data = await response.json();
-      const sectionsArray = Array.isArray(data)
-        ? data
-        : Array.isArray(data.data)
-        ? data.data
-        : data.data && typeof data.data === "object" && !Array.isArray(data.data)
-        ? [data.data]
-        : [];
+    const data = await response.json();
+    const sectionsArray = Array.isArray(data)
+      ? data
+      : Array.isArray(data.data)
+      ? data.data
+      : data.data && typeof data.data === "object" && !Array.isArray(data.data)
+      ? [data.data]
+      : [];
 
-      const validSections = sectionsArray.filter(
+    const validSections = sectionsArray
+      .filter(
         (section: unknown): section is HeroSection =>
           typeof section === "object" &&
           section !== null &&
           "_id" in section &&
           "title" in section &&
           "subtitle" in section,
-      );
+      )
+      .map((section: HeroSection) => ({
+        ...section,
+        imageUrl: section.image?.secureUrl || section.imageUrl || "/placeholder.svg", // Fallback to placeholder
+      }));
 
-      setHeroSections(validSections);
-    } catch (err: unknown) {
-      console.error("Fetch Data Error:", err);
-      setError(err instanceof Error ? err.message : "Failed to load hero sections. Please try again.");
-      setHeroSections([]);
-    } finally {
-      setIsLoading(false);
-    }
-  }, [isAuthenticated, router]);
+    setHeroSections(validSections);
+  } catch (err: unknown) {
+    console.error("Fetch Data Error:", err);
+    setError(err instanceof Error ? err.message : "Failed to load hero sections. Please try again.");
+    setHeroSections([]);
+  } finally {
+    setIsLoading(false);
+  }
+}, [isAuthenticated, router]);
 
   useEffect(() => {
     const token = localStorage.getItem("adminToken");
