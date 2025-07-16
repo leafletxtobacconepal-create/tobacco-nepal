@@ -2,11 +2,18 @@ import BlogPostHero from "../../../../components/blog/bloghero"
 import BlogContentSection from "../../../../components/blog/blogcontent"
 import RelatedArticles from "../../../../components/blog/relatedarticle"
 
-export default function IndividualBlogPage({ params }: { params: { id: string } }) {
+// Define the expected props type for a Next.js dynamic route
+type PageProps = {
+  params: Promise<{ id: string }>
+}
+
+export default async function IndividualBlogPage({ params }: PageProps) {
+  // Await the params to resolve the Promise
+  const { id } = await params
 
   const article = {
-    id: params.id,
-    heroImage: "/images/blogHome.png", 
+    id,
+    heroImage: "/images/blogHome.png",
     title: "The Art Of Cigar Making",
     description:
       "Experience the journey from farm to finished product through captivating visuals of our photography, practices, and production.",
@@ -21,7 +28,7 @@ export default function IndividualBlogPage({ params }: { params: { id: string } 
           "For generations, tobacco farmers have relied on time-tested methods passed down through families. Air curing, the most traditional method, involves hanging tobacco leaves in well-ventilated barns where natural air circulation slowly removes moisture over 4-8 weeks.",
           "The curing, another traditional approach, uses controlled smoke and heat from smoldering hardwood fires. This method imports distinctive smoky flavors and is particularly popular for certain tobacco varieties used in specialty products.",
         ],
-        image: "/images/blog1.png", 
+        image: "/images/blog1.png",
         imagePosition: "right",
       },
       {
@@ -30,8 +37,8 @@ export default function IndividualBlogPage({ params }: { params: { id: string } 
           "Today's tobacco industry has embraced technology to improve consistency and efficiency. Climate-controlled curing facilities now allow precise management of temperature, humidity, and airflow. These systems can replicate ideal natural conditions regardless of external weather, ensuring consistent quality year-round.",
           "Advanced monitoring systems track moisture levels, temperature variations, and air circulation patterns in real-time. This data-driven approach helps optimize the curing process and reduce losses due to over-drying or mold development. These systems can replicate ideal natural conditions regardless of external weather, ensuring consistent quality year-round.",
         ],
-        image: "/images/blog2.png", 
-        imagePosition: "right", 
+        image: "/images/blog2.png",
+        imagePosition: "right",
       },
     ],
   }
@@ -47,7 +54,7 @@ export default function IndividualBlogPage({ params }: { params: { id: string } 
         tag={article.tag}
       />
 
-      <div className="container mx-auto  max-w-7xl">
+      <div className="container mx-auto max-w-7xl">
         {article.contentSections.map((section, index) => (
           <BlogContentSection
             key={index}
