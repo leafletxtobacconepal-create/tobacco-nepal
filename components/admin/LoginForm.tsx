@@ -44,9 +44,9 @@ const handleSubmit = async (e: React.FormEvent) => {
       throw new Error(data.message || "Login failed. Please check your credentials.");
     }
 
-    if (data.admin && data.admin.token) { // Check for data.admin.token
+    if (data.admin && data.admin.token) { 
       console.log("Setting token in localStorage...");
-      localStorage.setItem("adminToken", data.admin.token); // Use data.admin.token
+      localStorage.setItem("adminToken", data.admin.token); 
       console.log("Redirecting to /admin/dashboard...");
       router.push("/admin/dashboard");
     } else {

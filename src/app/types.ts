@@ -20,12 +20,12 @@ export interface Product {
 export interface HeroSection {
   _id: string;
   title: string;
-
   subtitle: string;
-
-  imageUrl?: string | null;
-
-};
+  imageUrl?: string | null; 
+  image?: {
+    secureUrl?: string; 
+  };
+}
 export interface CategoryWithProducts {
   _id: string
   categoryName: string
