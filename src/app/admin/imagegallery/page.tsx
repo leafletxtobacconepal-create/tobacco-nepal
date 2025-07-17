@@ -1,5 +1,4 @@
 "use client";
-
 import { useState, useEffect, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
@@ -18,13 +17,28 @@ export default function ImageGalleryPage() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
 
   const getAuthHeaders = () => ({
-    Authorization: `Bearer ${localStorage.getItem("adminToken")}`,
+    "Content-Type": "application/json",
   });
 
-  // Function to fetch categories
   const fetchCategories = useCallback(async () => {
+    if (!isAuthenticated) return;
     try {
-      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/category`);
+      const apiUrl = process.env.NEXT_PUBLIC_API_URL;
+      if (!apiUrl) {
+        throw new Error("API URL is not defined");
+      }
+      const response = await fetch(`${apiUrl}/api/category`, {
+        method: "GET",
+        headers: getAuthHeaders(),
+        credentials: "include",
+      });
+
+      if (response.status === 401) {
+        setIsAuthenticated(false);
+        router.push("/login");
+        throw new Error("Session expired. Please log in again.");
+      }
+
       if (!response.ok) {
         throw new Error(`Failed to fetch categories: ${response.statusText}`);
       }
@@ -33,23 +47,27 @@ export default function ImageGalleryPage() {
     } catch (err: unknown) {
       console.error("Error fetching categories:", err);
     }
-  }, []);
+  }, [isAuthenticated, router]);
 
   const fetchData = useCallback(async () => {
     if (!isAuthenticated) return;
     setIsLoading(true);
     setError(null);
     try {
-      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/image-gallery`, {
+      const apiUrl = process.env.NEXT_PUBLIC_API_URL;
+      if (!apiUrl) {
+        throw new Error("API URL is not defined");
+      }
+      const response = await fetch(`${apiUrl}/api/image-gallery`, {
         method: "GET",
         headers: getAuthHeaders(),
         cache: "no-store",
+        credentials: "include",
       });
 
       if (response.status === 401) {
-        localStorage.removeItem("adminToken");
         setIsAuthenticated(false);
-        router.push("/admin/login");
+        router.push("/login");
         throw new Error("Session expired. Please log in again.");
       }
 
@@ -76,20 +94,18 @@ export default function ImageGalleryPage() {
   }, [isAuthenticated, router]);
 
   useEffect(() => {
-    const token = localStorage.getItem("adminToken");
-    if (!token) {
-      router.push("/admin/login");
-    } else {
-      setIsAuthenticated(true);
-      fetchCategories();
-    }
-  }, [router, fetchCategories]);
+    // Set authenticated to true (assuming authentication is handled elsewhere)
+    setIsAuthenticated(true);
+    fetchCategories();
+    fetchData();
+  }, [router, fetchCategories, fetchData]);
 
   useEffect(() => {
     if (isAuthenticated) {
+      fetchCategories();
       fetchData();
     }
-  }, [fetchData, isAuthenticated]);
+  }, [fetchCategories, fetchData, isAuthenticated]);
 
   useEffect(() => {
     const handleEscape = (e: KeyboardEvent) => {
@@ -106,38 +122,32 @@ export default function ImageGalleryPage() {
   const handleSubmit = useCallback(
     async (formData: FormData) => {
       if (!isAuthenticated) {
-        router.push("/admin/login");
+        router.push("/login");
         return;
       }
       setIsLoading(true);
       setError(null);
 
       try {
+        const apiUrl = process.env.NEXT_PUBLIC_API_URL;
+        if (!apiUrl) {
+          throw new Error("API URL is not defined");
+        }
         const isEditing = !!editingImage;
         const url = isEditing
-          ? `${process.env.NEXT_PUBLIC_API_URL}/api/image-gallery/${editingImage?._id}`
-          : `${process.env.NEXT_PUBLIC_API_URL}/api/image-gallery`;
+          ? `${apiUrl}/api/image-gallery/${editingImage?._id}`
+          : `${apiUrl}/api/image-gallery`;
         const method = isEditing ? "PUT" : "POST";
-
-        const headers: { [key: string]: string } = {
-          Authorization: getAuthHeaders().Authorization,
-        };
-
-        // Only include Content-Type for POST, as PUT with multipart/form-data doesn't require it explicitly
-        if (!isEditing) {
-          // Content-Type is automatically set by the browser for FormData
-        }
 
         const response = await fetch(url, {
           method,
-          headers,
           body: formData,
+          credentials: "include",
         });
 
         if (response.status === 401) {
-          localStorage.removeItem("adminToken");
           setIsAuthenticated(false);
-          router.push("/admin/login");
+          router.push("/login");
           throw new Error("Session expired. Please log in again.");
         }
 
@@ -167,7 +177,7 @@ export default function ImageGalleryPage() {
   const handleEdit = useCallback(
     (imageItem: ImageItem) => {
       if (!isAuthenticated) {
-        router.push("/admin/login");
+        router.push("/login");
         return;
       }
       setEditingImage(imageItem);
@@ -179,7 +189,7 @@ export default function ImageGalleryPage() {
   const handleDelete = useCallback(
     async (id: string) => {
       if (!isAuthenticated) {
-        router.push("/admin/login");
+        router.push("/login");
         return;
       }
       if (!confirm("Are you sure you want to delete this image? This action cannot be undone.")) {
@@ -189,15 +199,19 @@ export default function ImageGalleryPage() {
       setError(null);
 
       try {
-        const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/image-gallery/${id}`, {
+        const apiUrl = process.env.NEXT_PUBLIC_API_URL;
+        if (!apiUrl) {
+          throw new Error("API URL is not defined");
+        }
+        const response = await fetch(`${apiUrl}/api/image-gallery/${id}`, {
           method: "DELETE",
           headers: getAuthHeaders(),
+          credentials: "include",
         });
 
         if (response.status === 401) {
-          localStorage.removeItem("adminToken");
           setIsAuthenticated(false);
-          router.push("/admin/login");
+          router.push("/login");
           throw new Error("Session expired. Please log in again.");
         }
 

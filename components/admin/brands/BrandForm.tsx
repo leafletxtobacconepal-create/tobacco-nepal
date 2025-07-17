@@ -1,0 +1,203 @@
+"use client"
+
+import { useState, useCallback, useEffect } from "react"
+import type React from "react"
+import { Loader2, Plus, X } from "lucide-react"
+
+interface Brand {
+  _id: string
+  title: string
+  brandImage: {
+    public_id: string
+    secure_url: string
+  }
+  createdAt: string
+  updatedAt: string
+}
+
+interface BrandFormProps {
+  isOpen: boolean
+  initialBrand?: Brand
+  onSubmit: (formData: FormData) => Promise<void>
+  onClose: () => void
+  isLoading: boolean
+}
+
+export default function BrandForm({ isOpen, initialBrand, onSubmit, onClose, isLoading }: BrandFormProps) {
+  const [imageFile, setImageFile] = useState<File | null>(null)
+  const [title, setTitle] = useState(initialBrand?.title || "")
+  const [error, setError] = useState<string | null>(null)
+  const [fieldErrors, setFieldErrors] = useState<{ [key: string]: string }>({})
+
+  useEffect(() => {
+    if (isOpen) {
+      setImageFile(null)
+      setTitle(initialBrand?.title || "")
+      setError(null)
+      setFieldErrors({})
+    }
+  }, [isOpen, initialBrand])
+
+  const handleFileChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files && e.target.files[0]) {
+      setImageFile(e.target.files[0])
+      setFieldErrors((prev) => ({ ...prev, image: "" }))
+    }
+  }, [])
+
+  const handleTitleChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
+    setTitle(e.target.value)
+    setFieldErrors((prev) => ({ ...prev, title: "" }))
+  }, [])
+
+  const validateForm = useCallback(() => {
+    const errors: { [key: string]: string } = {}
+    if (!initialBrand && !imageFile) {
+      errors.image = "Image file is required for new brands."
+    }
+    if (!title.trim()) {
+      errors.title = "Title is required."
+    }
+    return errors
+  }, [imageFile, title, initialBrand])
+
+  const handleSubmit = useCallback(
+    async (e: React.FormEvent) => {
+      e.preventDefault()
+      const errors = validateForm()
+      if (Object.keys(errors).length > 0) {
+        setFieldErrors(errors)
+        return
+      }
+      setError(null)
+      const formData = new FormData()
+      if (imageFile) {
+        formData.append("brandImage", imageFile)
+      }
+      formData.append("title", title)
+
+      try {
+        await onSubmit(formData)
+      } catch (err: unknown) {
+        const errorMessage = err instanceof Error ? err.message : "Failed to save brand."
+        console.error("Form submission error:", err)
+        setError(errorMessage)
+      }
+    },
+    [imageFile, title, onSubmit, validateForm],
+  )
+
+  if (!isOpen) return null
+
+  return (
+    <div className="flex flex-col h-full">
+      <div className="flex items-center justify-between mb-8 pb-6 border-b border-gray-200">
+        <div>
+          <h2 className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
+            {initialBrand ? "Edit Brand" : "Add New Brand"}
+          </h2>
+          <p className="text-gray-600 mt-2">
+            {initialBrand ? "Update brand details" : "Add a new brand to the system"}
+          </p>
+        </div>
+        <button
+          onClick={onClose}
+          className="p-2 text-gray-400 hover:text-gray-600 rounded-xl hover:bg-gray-100 transition-all duration-200"
+          aria-label="Close form"
+        >
+          <X className="h-6 w-6" />
+        </button>
+      </div>
+      <form onSubmit={handleSubmit} className="space-y-8 flex-grow">
+        {error && (
+          <div className="bg-red-50 border border-red-200 text-red-700 p-4 rounded-xl flex items-center">
+            <svg className="h-5 w-5 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="2"
+                d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+              />
+            </svg>
+            <span className="font-medium">{error}</span>
+          </div>
+        )}
+        <div className="grid grid-cols-1 gap-6">
+          <div className="space-y-4">
+            <div>
+              <label htmlFor="image" className="block text-sm font-semibold text-gray-700 mb-3">
+                Brand Image
+              </label>
+              <input
+                id="image"
+                name="brandImage"
+                type="file"
+                accept="image/*"
+                onChange={handleFileChange}
+                className="w-full p-4  rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all bg-white shadow-sm text-lg file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100"
+                required={!initialBrand}
+              />
+              {fieldErrors.image && <p className="text-red-600 text-sm mt-2">{fieldErrors.image}</p>}
+              {initialBrand && (
+                <p className="text-sm text-gray-500 mt-2">
+                  Current image:{" "}
+                  <a
+                    href={initialBrand.brandImage.secure_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-blue-600 hover:underline"
+                  >
+                    View Image
+                  </a>
+                </p>
+              )}
+            </div>
+            <div>
+              <label htmlFor="title" className="block text-sm font-semibold text-gray-700 mb-3">
+                Brand Title *
+              </label>
+              <input
+                id="title"
+                name="title"
+                type="text"
+                value={title}
+                onChange={handleTitleChange}
+                className="w-full p-4 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all bg-white shadow-sm text-lg"
+                placeholder="Enter brand title"
+                required
+              />
+              {fieldErrors.title && <p className="text-red-600 text-sm mt-2">{fieldErrors.title}</p>}
+            </div>
+          </div>
+        </div>
+        <div className="flex justify-end gap-4 pt-6 border-t border-gray-200">
+          <button
+            type="button"
+            onClick={onClose}
+            className="px-8 py-3 bg-gray-100 text-gray-700 rounded-xl hover:bg-gray-200 transition-all duration-200 font-semibold shadow-sm"
+            disabled={isLoading}
+          >
+            Cancel
+          </button>
+          <button
+            type="submit"
+            className="px-8 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-xl hover:from-blue-700 hover:to-indigo-700 transition-all duration-200 font-semibold shadow-lg hover:shadow-xl transform hover:scale-105 flex items-center gap-2"
+            disabled={isLoading}
+          >
+            {isLoading ? (
+              <>
+                <Loader2 className="h-5 w-5 animate-spin" />
+                {initialBrand ? "Updating..." : "Adding..."}
+              </>
+            ) : (
+              <>
+                <Plus className="h-5 w-5" />
+                {initialBrand ? "Update Brand" : "Add Brand"}
+              </>
+            )}
+          </button>
+        </div>
+      </form>
+    </div>
+  )
+}

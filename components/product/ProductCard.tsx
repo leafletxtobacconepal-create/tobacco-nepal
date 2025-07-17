@@ -1,21 +1,8 @@
 import Image from "next/image"
 import Link from "next/link"
-
+import type { Product } from "../../types"
 type ProductCardProps = {
-  product: {
-    _id: string
-    images?: { url: string }[]
-    alt?: string
-    name: string
-    description: string
-    flavorProfile: string
-    tobaccoContent: number
-    packType: string
-    isFeatured: boolean
-    category: string
-    brand: string
-    createdAt?: string
-  }
+ product: Product;
 }
 
 export default function ProductCard({ product }: ProductCardProps) {
@@ -30,7 +17,7 @@ export default function ProductCard({ product }: ProductCardProps) {
         <div className="bg-white p-4 h-48 flex items-center justify-center">
           <Image
             src={imageUrl || "/placeholder.svg"}
-            alt={product.alt || `Image of ${product.name}`}
+            alt={product.name|| `Image of ${product.name}`}
             width={200}
             height={160}
             className="w-full h-full object-contain rounded-lg group-hover:scale-105 transition-transform duration-300"

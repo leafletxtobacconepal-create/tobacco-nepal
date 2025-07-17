@@ -1,4 +1,3 @@
-
 "use client";
 import { useState, useEffect, useCallback } from "react";
 import { useRouter } from "next/navigation";
@@ -16,80 +15,75 @@ export default function HeroSectionPage() {
   const [isLoading, setIsLoading] = useState(true);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
 
-  
-
   const getAuthHeaders = () => ({
-    Authorization: `Bearer ${localStorage.getItem("adminToken")}`,
+    "Content-Type": "application/json",
   });
 
   const fetchData = useCallback(async () => {
-  if (!isAuthenticated) return;
-  setIsLoading(true);
-  try {
-    const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/hero/section`, {
-      method: "GET",
-      headers: {
-        ...getAuthHeaders(),
-        "Content-Type": "application/json",
-      },
-      cache: "no-store",
-    });
+    if (!isAuthenticated) return;
+    setIsLoading(true);
+    try {
+      const apiUrl = process.env.NEXT_PUBLIC_API_URL;
+      if (!apiUrl) {
+        throw new Error("API URL is not defined");
+      }
+      const response = await fetch(`${apiUrl}/api/hero/section`, {
+        method: "GET",
+        headers: getAuthHeaders(),
+        cache: "no-store",
+        credentials: "include",
+      });
 
-    if (response.status === 401) {
-      localStorage.removeItem("adminToken");
-      setIsAuthenticated(false);
-      router.push("/admin/login");
-      throw new Error("Session expired. Please log in again.");
+      if (response.status === 401) {
+        setIsAuthenticated(false);
+        router.push("/login");
+        throw new Error("Session expired. Please log in again.");
+      }
+
+      if (!response.ok) {
+        const errorText = await response.text();
+        console.error("Hero Section API Error:", errorText);
+        throw new Error(`Failed to fetch hero sections: ${response.statusText}`);
+      }
+
+      const data = await response.json();
+      const sectionsArray = Array.isArray(data)
+        ? data
+        : Array.isArray(data.data)
+        ? data.data
+        : data.data && typeof data.data === "object" && !Array.isArray(data.data)
+        ? [data.data]
+        : [];
+
+      const validSections = sectionsArray
+        .filter(
+          (section: unknown): section is HeroSection =>
+            typeof section === "object" &&
+            section !== null &&
+            "_id" in section &&
+            "title" in section &&
+            "subtitle" in section,
+        )
+        .map((section: HeroSection) => ({
+          ...section,
+          imageUrl: section.image?.secureUrl || section.imageUrl || "/placeholder.svg",
+        }));
+
+      setHeroSections(validSections);
+    } catch (err: unknown) {
+      console.error("Fetch Data Error:", err);
+      setError(err instanceof Error ? err.message : "Failed to load hero sections. Please try again.");
+      setHeroSections([]);
+    } finally {
+      setIsLoading(false);
     }
-
-    if (!response.ok) {
-      const errorText = await response.text();
-      console.error("Hero Section API Error:", errorText);
-      throw new Error(`Failed to fetch hero sections: ${response.statusText}`);
-    }
-
-    const data = await response.json();
-    const sectionsArray = Array.isArray(data)
-      ? data
-      : Array.isArray(data.data)
-      ? data.data
-      : data.data && typeof data.data === "object" && !Array.isArray(data.data)
-      ? [data.data]
-      : [];
-
-    const validSections = sectionsArray
-      .filter(
-        (section: unknown): section is HeroSection =>
-          typeof section === "object" &&
-          section !== null &&
-          "_id" in section &&
-          "title" in section &&
-          "subtitle" in section,
-      )
-      .map((section: HeroSection) => ({
-        ...section,
-        imageUrl: section.image?.secureUrl || section.imageUrl || "/placeholder.svg", // Fallback to placeholder
-      }));
-
-    setHeroSections(validSections);
-  } catch (err: unknown) {
-    console.error("Fetch Data Error:", err);
-    setError(err instanceof Error ? err.message : "Failed to load hero sections. Please try again.");
-    setHeroSections([]);
-  } finally {
-    setIsLoading(false);
-  }
-}, [isAuthenticated, router]);
+  }, [isAuthenticated, router]);
 
   useEffect(() => {
-    const token = localStorage.getItem("adminToken");
-    if (!token) {
-      router.push("/admin/login");
-    } else {
-      setIsAuthenticated(true);
-      fetchData();
-    }
-  }, [router , fetchData] );
+    
+    setIsAuthenticated(true);
+    fetchData();
+  }, [router, fetchData]);
 
   useEffect(() => {
     if (isAuthenticated) {
@@ -112,7 +106,7 @@ export default function HeroSectionPage() {
   const handleSubmit = useCallback(
     async (heroSection: HeroSection, imageFile?: File) => {
       if (!isAuthenticated) {
-        router.push("/admin/login");
+        router.push("/login");
         return;
       }
       setIsLoading(true);
@@ -126,6 +120,11 @@ export default function HeroSectionPage() {
       );
 
       try {
+        const apiUrl = process.env.NEXT_PUBLIC_API_URL;
+        if (!apiUrl) {
+          throw new Error("API URL is not defined");
+        }
+        
         const formData = new FormData();
         formData.append("title", heroSection.title);
         formData.append("subtitle", heroSection.subtitle);
@@ -135,24 +134,26 @@ export default function HeroSectionPage() {
         }
 
         const url = editingHeroSection
-          ? `${process.env.NEXT_PUBLIC_API_URL}/api/hero/section`
-          : `${process.env.NEXT_PUBLIC_API_URL}/api/hero/section`;
+          ? `${apiUrl}/api/hero/section`
+          : `${apiUrl}/api/hero/section`;
         const method = editingHeroSection ? "PATCH" : "POST";
 
         const response = await fetch(url, {
           method,
-          headers: getAuthHeaders(),
           body: formData,
+          credentials: "include",
         });
 
         if (response.status === 401) {
-          localStorage.removeItem("adminToken");
           setIsAuthenticated(false);
-          router.push("/admin/login");
+          router.push("/login");
           throw new Error("Session expired. Please log in again.");
         }
 
-       
+        if (!response.ok) {
+          const errorData = await response.json().catch(() => ({}));
+          throw new Error(errorData.message || `Failed to ${editingHeroSection ? "update" : "create"} hero section.`);
+        }
 
         await fetchData();
       } catch (err: unknown) {
@@ -176,7 +177,7 @@ export default function HeroSectionPage() {
   const handleEdit = useCallback(
     (heroSection: HeroSection) => {
       if (!isAuthenticated) {
-        router.push("/admin/login");
+        router.push("/login");
         return;
       }
       setEditingHeroSection(heroSection);
@@ -185,10 +186,8 @@ export default function HeroSectionPage() {
     [isAuthenticated, router],
   );
 
-  
-
   if (!isAuthenticated) {
-    return null; // Render nothing while redirecting
+    return null;
   }
 
   return (
@@ -215,7 +214,6 @@ export default function HeroSectionPage() {
                 <Plus className="h-5 w-5" />
                 Add Hero Section
               </button>
-              
             </div>
           </div>
         </div>
@@ -263,7 +261,7 @@ export default function HeroSectionPage() {
               <tbody className="divide-y divide-gray-100">
                 {heroSections.map((section, index) => (
                   <tr
-                    key={section._id || `temp-${Date.now()}`}
+                    key={section._id || `temp-${Date.now()}-${index}`}
                     className="hover:bg-blue-50/50 transition-all duration-200 group"
                     style={{ animationDelay: `${index * 50}ms` }}
                   >

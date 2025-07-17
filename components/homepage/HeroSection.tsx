@@ -41,7 +41,7 @@ export default function HeroSection() {
         setHeroData({
           title: hero.title,
           subtitle: hero.subtitle,
-          imageUrl: hero.image?.secureUrl || null, // Use image.secureUrl instead of imageUrl
+          imageUrl: hero.image?.secureUrl || null, 
         });
 
         setLoading(false);

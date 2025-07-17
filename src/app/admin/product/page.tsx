@@ -23,10 +23,7 @@ export default function ProductPage() {
   const [featuredTotal, setFeaturedTotal] = useState(0);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
 
-  
-
   const getAuthHeaders = () => ({
-    Authorization: `Bearer ${localStorage.getItem("adminToken")}`,
     "Content-Type": "application/json",
   });
 
@@ -38,17 +35,18 @@ export default function ProductPage() {
         fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/product?page=${page}&limit=${limit}`, {
           headers: getAuthHeaders(),
           cache: "no-store",
+          credentials: "include",
         }),
         fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/category`, {
           headers: getAuthHeaders(),
           cache: "no-store",
+          credentials: "include",
         }),
       ]);
 
       if (productResponse.status === 401 || categoryResponse.status === 401) {
-        localStorage.removeItem("adminToken");
         setIsAuthenticated(false);
-        router.push("/admin/login");
+        router.push("/login");
         throw new Error("Session expired. Please log in again.");
       }
 
@@ -103,14 +101,10 @@ export default function ProductPage() {
   }, [page, limit, isAuthenticated, router]);
 
   useEffect(() => {
-  const token = localStorage.getItem("adminToken");
-  if (!token) {
-    router.push("/admin/login");
-  } else {
     setIsAuthenticated(true);
-    fetchData(); 
-  }
-}, [router, fetchData]);
+    fetchData();
+  }, [router, fetchData]);
+
   useEffect(() => {
     if (isAuthenticated) {
       fetchData();
@@ -133,7 +127,7 @@ export default function ProductPage() {
   const handleSubmit = useCallback(
     async (product: Product & { imageFiles?: File[] }) => {
       if (!isAuthenticated) {
-        router.push("/admin/login");
+        router.push("/login");
         return;
       }
       setIsLoading(true);
@@ -175,16 +169,13 @@ export default function ProductPage() {
 
         const response = await fetch(url, {
           method,
-          headers: {
-            Authorization: `Bearer ${localStorage.getItem("adminToken")}`,
-          },
           body: formData,
+          credentials: "include",
         });
 
         if (response.status === 401) {
-          localStorage.removeItem("adminToken");
           setIsAuthenticated(false);
-          router.push("/admin/login");
+          router.push("/login");
           throw new Error("Session expired. Please log in again.");
         }
 
@@ -193,7 +184,6 @@ export default function ProductPage() {
           throw new Error(errorData.message || `Failed to ${editingProduct ? "update" : "save"} product.`);
         }
 
-        // Update totalProducts and featuredTotal
         if (!editingProduct) {
           setTotalProducts((prev) => prev + 1);
           if (product.isFeatured) {
@@ -203,7 +193,6 @@ export default function ProductPage() {
           setFeaturedTotal((prev) => (product.isFeatured ? prev + 1 : prev - 1));
         }
 
-        // Navigate to the correct page for new products
         const newTotalProducts = editingProduct ? totalProducts : totalProducts + 1;
         const newPage = editingProduct ? page : Math.ceil(newTotalProducts / limit);
         if (!editingProduct && newTotalProducts > page * limit) {
@@ -230,7 +219,7 @@ export default function ProductPage() {
   const handleDelete = useCallback(
     async (id: string) => {
       if (!isAuthenticated) {
-        router.push("/admin/login");
+        router.push("/login");
         return;
       }
       setIsLoading(true);
@@ -241,12 +230,12 @@ export default function ProductPage() {
         const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/product/${id}`, {
           method: "DELETE",
           headers: getAuthHeaders(),
+          credentials: "include",
         });
 
         if (response.status === 401) {
-          localStorage.removeItem("adminToken");
           setIsAuthenticated(false);
-          router.push("/admin/login");
+          router.push("/login");
           throw new Error("Session expired. Please log in again.");
         }
 
@@ -255,7 +244,6 @@ export default function ProductPage() {
           throw new Error(errorData.message || "Failed to delete product.");
         }
 
-        // Update totalProducts and featuredTotal
         setTotalProducts((prev) => prev - 1);
         if (deletedProduct?.isFeatured) {
           setFeaturedTotal((prev) => prev - 1);
@@ -275,7 +263,7 @@ export default function ProductPage() {
 
   const handleEdit = useCallback((product: Product) => {
     if (!isAuthenticated) {
-      router.push("/admin/login");
+      router.push("/login");
       return;
     }
     setEditingProduct(product);
@@ -284,22 +272,18 @@ export default function ProductPage() {
 
   const handlePageChange = (newPage: number) => {
     if (newPage >= 1 && newPage <= Math.ceil(totalProducts / limit)) {
-      console.log(`Navigating to page ${newPage}, totalProducts: ${totalProducts}, limit: ${limit}`);
       setPage(newPage);
     }
   };
 
   const handleLimitChange = (newLimit: number) => {
     setLimit(newLimit);
-    setPage(1); // Reset to first page when limit changes
+    setPage(1);
   };
 
-  
-
   if (!isAuthenticated) {
-    return null; // Render nothing while redirecting
+    return null;
   }
-
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50">
       {/* Header Section */}

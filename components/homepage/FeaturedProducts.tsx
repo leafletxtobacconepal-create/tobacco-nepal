@@ -3,20 +3,8 @@
 import { useState, useEffect } from 'react';
 import ProductCard from '../product/ProductCard';
 
-type Product = {
-  _id: string;
-  name: string;
-  description: string;
-  images?: { url: string }[];
-  alt?: string;
-  flavorProfile: string;
-  tobaccoContent: number;
-  packType: string;
-  isFeatured: boolean;
-  category: string;
-  brand: string;
-  createdAt?: string;
-};
+import type { Product } from "../../types"
+
 
 
 
@@ -46,7 +34,7 @@ export default function FeaturedProducts() {
           name: item.name || 'Untitled Product',
           description: item.description || 'No description available',
           images: item.images || [],
-          alt: item.alt || `Image of ${item.name || 'product'}`,
+          alt: item.name || `Image of ${item.name || 'product'}`,
           flavorProfile: item.flavorProfile || 'Unknown', 
           tobaccoContent: item.tobaccoContent || 0, 
           packType: item.packType || 'Unknown', 

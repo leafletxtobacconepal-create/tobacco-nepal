@@ -170,7 +170,7 @@ export default function ImageGalleryForm({
           <div className="space-y-4">
             <div>
               <label htmlFor="image" className="block text-sm font-semibold text-gray-700 mb-3">
-                Image File {initialImageGalleryItem ? "(Optional)" : "*"}
+                Image File 
               </label>
               <input
                 id="image"
@@ -194,9 +194,7 @@ export default function ImageGalleryForm({
                     View Image
                   </a>
                   <br />
-                  <span className="text-orange-600 font-medium">
-                    Note: Upload a new image to replace the current one, or leave blank to keep existing image.
-                  </span>
+                
                 </p>
               )}
             </div>

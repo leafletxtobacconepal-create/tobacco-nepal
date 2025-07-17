@@ -1,4 +1,3 @@
-
 "use client";
 import { useState, useEffect, useCallback } from "react";
 import { useRouter } from "next/navigation";
@@ -18,10 +17,9 @@ export default function CategoryPage() {
   const [deleteConfirmId, setDeleteConfirmId] = useState<string | null>(null);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
 
-
   const getAuthHeaders = () => ({
-    Authorization: `Bearer ${localStorage.getItem("adminToken")}`,
     "Content-Type": "application/json",
+    
   });
 
   const fetchData = useCallback(async () => {
@@ -36,12 +34,12 @@ export default function CategoryPage() {
         method: "GET",
         headers: getAuthHeaders(),
         cache: "no-store",
+        credentials: "include", 
       });
 
       if (response.status === 401) {
-        localStorage.removeItem("adminToken");
         setIsAuthenticated(false);
-        router.push("/admin/login");
+        router.push("/login");
         throw new Error("Session expired. Please log in again.");
       }
 
@@ -74,15 +72,11 @@ export default function CategoryPage() {
     }
   }, [isAuthenticated, router]);
 
-     useEffect(() => {
-  const token = localStorage.getItem("adminToken");
-  if (!token) {
-    router.push("/admin/login");
-  } else {
+  useEffect(() => {
+    
     setIsAuthenticated(true);
-    fetchData(); 
-  }
-}, [router, fetchData]);
+    fetchData();
+  }, [router, fetchData]);
 
   useEffect(() => {
     if (isAuthenticated) {
@@ -106,7 +100,7 @@ export default function CategoryPage() {
   const handleSubmit = useCallback(
     async (category: Category) => {
       if (!isAuthenticated) {
-        router.push("/admin/login");
+        router.push("/login");
         return;
       }
       setIsLoading(true);
@@ -137,12 +131,12 @@ export default function CategoryPage() {
           body: JSON.stringify({
             categoryName: category.categoryName,
           }),
+          credentials: "include", 
         });
 
         if (response.status === 401) {
-          localStorage.removeItem("adminToken");
           setIsAuthenticated(false);
-          router.push("/admin/login");
+          router.push("/login");
           throw new Error("Session expired. Please log in again.");
         }
 
@@ -173,7 +167,7 @@ export default function CategoryPage() {
   const handleDelete = useCallback(
     async (id: string) => {
       if (!isAuthenticated) {
-        router.push("/admin/login");
+        router.push("/login");
         return;
       }
       setIsLoading(true);
@@ -188,12 +182,12 @@ export default function CategoryPage() {
         const response = await fetch(`${apiUrl}/api/category/${id}`, {
           method: "DELETE",
           headers: getAuthHeaders(),
+          credentials: "include", 
         });
 
         if (response.status === 401) {
-          localStorage.removeItem("adminToken");
           setIsAuthenticated(false);
-          router.push("/admin/login");
+          router.push("/login");
           throw new Error("Session expired. Please log in again.");
         }
 
@@ -217,7 +211,7 @@ export default function CategoryPage() {
   const handleEdit = useCallback(
     (category: CategoryWithProducts) => {
       if (!isAuthenticated) {
-        router.push("/admin/login");
+        router.push("/login");
         return;
       }
       setEditingCategory({
@@ -229,10 +223,8 @@ export default function CategoryPage() {
     [isAuthenticated, router],
   );
 
-  
-
   if (!isAuthenticated) {
-    return null; // Render nothing while redirecting
+    return null; 
   }
 
   return (
