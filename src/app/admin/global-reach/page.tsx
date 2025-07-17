@@ -1,4 +1,3 @@
-
 "use client";
 import { useState, useEffect, useCallback } from "react";
 import { useRouter } from "next/navigation";
@@ -15,12 +14,9 @@ export default function GlobalReachPage() {
   const [isLoading, setIsLoading] = useState(true);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
 
-
-  
-
   const getAuthHeaders = () => ({
-    Authorization: `Bearer ${localStorage.getItem("adminToken")}`,
     "Content-Type": "application/json",
+    
   });
 
   const fetchData = useCallback(async () => {
@@ -31,12 +27,12 @@ export default function GlobalReachPage() {
         method: "GET",
         headers: getAuthHeaders(),
         cache: "no-store",
+        credentials: "include", 
       });
 
       if (response.status === 401) {
-        localStorage.removeItem("adminToken");
         setIsAuthenticated(false);
-        router.push("/admin/login");
+        router.push("/login");
         throw new Error("Session expired. Please log in again.");
       }
 
@@ -65,14 +61,10 @@ export default function GlobalReachPage() {
   }, [isAuthenticated, router]);
 
   useEffect(() => {
-    const token = localStorage.getItem("adminToken");
-    if (!token) {
-      router.push("/admin/login");
-    } else {
-      setIsAuthenticated(true);
-      fetchData();
-    }
-  }, [router , fetchData]);
+    // Assume authentication is handled by cookies
+    setIsAuthenticated(true);
+    fetchData();
+  }, [router, fetchData]);
 
   useEffect(() => {
     if (isAuthenticated) {
@@ -95,7 +87,7 @@ export default function GlobalReachPage() {
   const handleSubmit = useCallback(
     async (globalReach: GlobalReach) => {
       if (!isAuthenticated) {
-        router.push("/admin/login");
+        router.push("/login");
         return;
       }
       setIsLoading(true);
@@ -123,12 +115,12 @@ export default function GlobalReachPage() {
             yearsOfExport: globalReach.yearsOfExport,
             globalPartnerships: globalReach.globalPartnerships,
           }),
+          credentials: "include", // Include cookies in the request
         });
 
         if (response.status === 401) {
-          localStorage.removeItem("adminToken");
           setIsAuthenticated(false);
-          router.push("/admin/login");
+          router.push("/login");
           throw new Error("Session expired. Please log in again.");
         }
 
@@ -157,7 +149,7 @@ export default function GlobalReachPage() {
   const handleEdit = useCallback(
     (globalReach: GlobalReach) => {
       if (!isAuthenticated) {
-        router.push("/admin/login");
+        router.push("/login");
         return;
       }
       setEditingGlobalReach(globalReach);
@@ -165,8 +157,6 @@ export default function GlobalReachPage() {
     },
     [isAuthenticated, router],
   );
-
-  
 
   if (!isAuthenticated) {
     return null; 

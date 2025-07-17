@@ -11,7 +11,7 @@ export default function Sidebar() {
 
   const handleLogout = () => {
     localStorage.removeItem("adminToken");
-    router.push("/admin/login");
+    router.push("/login");
   };
 
   const navItems = [
@@ -42,6 +42,11 @@ export default function Sidebar() {
     },
     {
       href: "/admin/imagegallery",
+      label: "Photo Gallery ",
+      icon: <ImageDown  className="h-5 w-5" />,
+    },
+    {
+      href: "/admin/brands",
       label: "Photo Gallery ",
       icon: <ImageDown  className="h-5 w-5" />,
     },

@@ -14,6 +14,10 @@ export default function LoginForm() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  const validateEmail = (email: string) => {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  };
+
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
     setFormData((prev) => ({
@@ -22,43 +26,49 @@ export default function LoginForm() {
     }));
     if (error) setError(null);
   };
-const handleSubmit = async (e: React.FormEvent) => {
-  e.preventDefault();
-  setLoading(true);
-  setError(null);
 
-  try {
-    console.log("Sending login request:", formData);
-    const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/admin/login`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(formData),
-    });
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoading(true);
+    setError(null);
 
-    const data = await response.json();
-    console.log("API response:", data);
 
-    if (!response.ok) {
-      throw new Error(data.message || "Login failed. Please check your credentials.");
+    if (!validateEmail(formData.email)) {
+      setError("Please enter a valid email address.");
+      setLoading(false);
+      return;
+    }
+    if (formData.password.length < 6) {
+      setError("Password must be at least 6 characters long.");
+      setLoading(false);
+      return;
     }
 
-    if (data.admin && data.admin.token) { 
-      console.log("Setting token in localStorage...");
-      localStorage.setItem("adminToken", data.admin.token); 
-      console.log("Redirecting to /admin/dashboard...");
+    try {
+      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/admin/login`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+        credentials: "include", // Include cookies in the request
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || "Login failed. Please check your credentials.");
+      }
+
+      // No need to store token in localStorage since backend sets HTTP-only cookie
       router.push("/admin/dashboard");
-    } else {
-      throw new Error("No token received from server.");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
+    } finally {
+      setLoading(false);
     }
-  } catch (err) {
-    console.error("Login error:", err);
-    setError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
-  } finally {
-    setLoading(false);
-  }
-};
+  };
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-black via-gray-900 to-black flex items-center justify-center p-6">
       <div className="absolute inset-0 overflow-hidden">

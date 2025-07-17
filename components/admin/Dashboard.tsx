@@ -26,7 +26,7 @@ export default function Dashboard() {
         const apiUrl = process.env.NEXT_PUBLIC_API_URL;
         if (!apiUrl) throw new Error("API URL is not defined");
 
-        // Example API calls (adjust endpoints based on your backend)
+        
         const [categoriesRes, productsRes, globalReachRes, heroSectionsRes] = await Promise.all([
           fetch(`${apiUrl}/api/category`, { cache: "no-store" }),
           fetch(`${apiUrl}/api/product`, { cache: "no-store" }),
