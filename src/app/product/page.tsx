@@ -586,11 +586,14 @@ type ProductPageProps = {
 export default async function ProductPage({ searchParams }: ProductPageProps) {
   const ITEMS_PER_PAGE = 12;
 
+ 
+  const resolvedSearchParams = await searchParams;
+
   // Extract query parameters
-  const selectedCategory = searchParams.category || "";
-  const searchTerm = searchParams.search || "";
-  const sortOption = searchParams.sort || "latest";
-  let currentPage = parseInt(searchParams.page || "1", 10);
+  const selectedCategory = resolvedSearchParams.category || "";
+  const searchTerm = resolvedSearchParams.search || "";
+  const sortOption = resolvedSearchParams.sort || "latest";
+  let currentPage = parseInt(resolvedSearchParams.page || "1", 10);
   if (isNaN(currentPage) || currentPage < 1) currentPage = 1;
 
   // Fetch categories
