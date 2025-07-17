@@ -575,12 +575,12 @@ import SearchForm from "../../../components/product/SearchForm";
 
 
 type ProductPageProps = {
-  searchParams: {
+  searchParams: Promise<{
     category?: string;
     search?: string;
     sort?: string;
     page?: string;
-  };
+  }>;
 };
 
 export default async function ProductPage({ searchParams }: ProductPageProps) {
