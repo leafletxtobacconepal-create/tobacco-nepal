@@ -63,3 +63,14 @@
 //     </main>
 //   )
 // }
+
+
+import React from 'react'
+
+const BlogIndividualPage = () => {
+  return (
+    <div>BlogIndividualPage</div>
+  )
+}
+
+export default BlogIndividualPage
