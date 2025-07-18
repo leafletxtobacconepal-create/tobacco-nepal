@@ -576,19 +576,19 @@ import ProductCard from "../../../../components/product/ProductCard";
 
 
 type ProductPageProps = {
-  searchParams: {
+  searchParams: Promise<{
     category?: string;
     search?: string;
     sort?: string;
     page?: string;
-  };
+  }>;
 };
 
 export default async function ProductPage({ searchParams }: ProductPageProps) {
   const ITEMS_PER_PAGE = 12;
 
  
-  const resolvedSearchParams =  searchParams;
+  const resolvedSearchParams = await searchParams;
 
   // Extract query parameters
   const selectedCategory = resolvedSearchParams.category || "";
