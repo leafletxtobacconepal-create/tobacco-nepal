@@ -1,68 +1,28 @@
+// components/blog/featured.tsx
 import ArticleCard from "./article-card";
 
-export default function FeaturedArticles() {
-  const articles = [
-    {
-      id: 1,
-      image: "/images/Article1.png",
-      title: "The Art Of Cigar Making",
-      description:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat.",
-      author: "Mr. Shah",
-      date: "2025/01/20",
-    },
-    {
-      id: 2,
-      image: "/images/Article2.png",
-      title: "The Art Of Cigar Making",
-      description:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat.",
-      author: "Mr. Shah",
-      date: "2025/01/20",
-    },
-    {
-      id: 3,
-      image: "/images/Article3.png",
-      title: "The Art Of Cigar Making",
-      description:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat.",
-      author: "Mr. Shah",
-      date: "2025/01/20",
-    },
-    {
-      id: 4,
-      image: "/images/Article4.png",
-      title: "The Art Of Cigar Making",
-      description:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat.",
-      author: "Mr. Shah",
-      date: "2025/01/20",
-    },
-    {
-      id: 5,
-      image: "/images/Article5.png",
-      title: "The Art Of Cigar Making",
-      description:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat.",
-      author: "Mr. Shah",
-      date: "2025/01/20",
-    },
-    {
-      id: 6,
-      image: "/images/Article6.png",
-      title: "The Art Of Cigar Making",
-      description:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat.",
-      author: "Mr. Shah",
-      date: "2025/01/20",
-    },
-  ];
+interface Article {
+  id: string;
+  
+  image: string;
+  title: string;
+  description: string;
+  author: string;
+  date: string;
+}
 
+interface FeaturedArticlesProps {
+  articles: Article[];
+}
+
+export default function FeaturedArticles({ articles }: FeaturedArticlesProps) {
   return (
     <section className="bg-black py-16 px-4">
       <div className="max-w-7xl mx-auto">
         <div className="flex items-center gap-3 mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-[#EAB308]">Featured Articles</h2>
+          <h2 className="text-3xl md:text-4xl font-bold text-[#EAB308]">
+            Featured Articles
+          </h2>
           <span className="text-[#EAB308] text-2xl">🔥</span>
         </div>
 
@@ -70,7 +30,7 @@ export default function FeaturedArticles() {
           {articles.map((article) => (
             <ArticleCard
               key={article.id}
-              id={article.id} // Added id prop
+              id={article.id}
               image={article.image}
               title={article.title}
               description={article.description}
