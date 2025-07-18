@@ -179,7 +179,7 @@
 // }
 
 
-import { Button } from "@/components/ui/button";
+
 import Link from "next/link";
 import CategoryFilter from "./CategoryFilter";
 import { ImageItem } from "../../types";
@@ -252,18 +252,13 @@ export default async function PhotoGallery() {
             processes.
           </p>
           <div className="flex justify-center space-x-4 p-4">
-            <Button
-              asChild
-              className="bg-[#EAB308] text-white text-sm font-semibold font-['Poppins'] px-6 py-3 rounded-lg shadow-[0_4px_6px_rgba(0,0,0,0.3)] hover:bg-[#C76F44] transition-colors"
-            >
-              <Link href="/product">View Products</Link>
-            </Button>
-            <Button
-              className="bg-black text-white text-sm font-semibold font-['Poppins'] px-6 py-3 rounded-lg border-2 border-[#BE6B22] shadow-[0_4px_6px_rgba(0,0,0,0.3)] hover:bg-gray-800 transition-colors"
-            >
-              Learn More
-            </Button>
-          </div>
+          <button className="bg-[#EAB308] text-white text-sm font-semibold font-['Poppins'] px-6 py-3 rounded-lg shadow-[0_4px_6px_rgba(0,0,0,0.3)] hover:bg-[#C76F44] transition-colors">
+            <Link href="/product">View Products</Link>
+          </button>
+          <button className="bg-black text-white text-sm font-semibold font-['Poppins'] px-6 py-3 rounded-lg border-2 border-[#BE6B22] shadow-[0_4px_6px_rgba(0,0,0,0.3)] hover:bg-gray-800 transition-colors">
+            Learn More
+          </button>
+        </div>
         </div>
       </section>
 

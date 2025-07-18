@@ -1,8 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+
 import Image from "next/image";
 import { Category, ImageItem } from "../../types";
 
@@ -29,19 +28,20 @@ export default function CategoryFilter({ categories, images }: CategoryFilterPro
       <section className="py-8 px-4 md:px-6 lg:px-8 flex justify-center">
         <div className="flex flex-wrap gap-2 p-1 bg-gray-800 rounded-lg shadow-inner">
           {categories.map((category) => (
-            <Button
-              key={category._id}
-              onClick={() => setActiveCategory(category._id)}
-              className={cn(
-                "px-4 py-2 rounded-md text-sm font-medium transition-colors",
-                activeCategory === category._id
-                  ? "bg-yellow-500 text-black hover:bg-yellow-600"
-                  : "bg-transparent text-gray-300 hover:bg-gray-700 hover:text-white",
-              )}
-            >
-              {category.categoryName}
-            </Button>
-          ))}
+  <button
+    key={category._id}
+    onClick={() => setActiveCategory(category._id)}
+    className={
+      activeCategory === category._id
+        ? "px-4 py-2 rounded-md text-sm font-medium transition-colors bg-yellow-500 text-black hover:bg-yellow-600"
+        : "px-4 py-2 rounded-md text-sm font-medium transition-colors bg-transparent text-gray-300 hover:bg-gray-700 hover:text-white"
+    }
+  >
+    {category.categoryName}
+  </button>
+))}
+
+          
         </div>
       </section>
 
