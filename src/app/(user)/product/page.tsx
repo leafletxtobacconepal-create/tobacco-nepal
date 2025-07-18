@@ -588,7 +588,7 @@ export default async function ProductPage({ searchParams }: ProductPageProps) {
   const ITEMS_PER_PAGE = 12;
 
  
-  const resolvedSearchParams = await searchParams;
+  const resolvedSearchParams =  searchParams;
 
   // Extract query parameters
   const selectedCategory = resolvedSearchParams.category || "";
