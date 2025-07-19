@@ -587,7 +587,7 @@ type ProductPageProps = {
 export default async function ProductPage({ searchParams }: ProductPageProps) {
   const ITEMS_PER_PAGE = 12;
 
- 
+
   const resolvedSearchParams = await searchParams;
 
   // Extract query parameters
@@ -608,7 +608,8 @@ export default async function ProductPage({ searchParams }: ProductPageProps) {
     const categoryResponse = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/category`, {
       method: "GET",
       headers: { "Content-Type": "application/json" },
-      cache: "no-store",
+      // cache: "no-store",
+      next: { revalidate: 60 }
     });
 
     if (!categoryResponse.ok) throw new Error(`Failed to fetch categories: ${categoryResponse.statusText}`);
@@ -617,8 +618,8 @@ export default async function ProductPage({ searchParams }: ProductPageProps) {
     categories = Array.isArray(categoryData)
       ? categoryData
       : Array.isArray(categoryData.data)
-      ? categoryData.data
-      : [];
+        ? categoryData.data
+        : [];
     categories = categories.filter(
       (cat: unknown): cat is Category =>
         typeof cat === "object" && cat !== null && "_id" in cat && "categoryName" in cat
@@ -643,7 +644,7 @@ export default async function ProductPage({ searchParams }: ProductPageProps) {
     const productResponse = await fetch(`${productUrl}?${params.toString()}`, {
       method: "GET",
       headers: { "Content-Type": "application/json" },
-      cache: "no-store",
+      next: { revalidate: 60 }, // revalidates after 60 sec
     });
 
     if (!productResponse.ok) {
@@ -822,11 +823,10 @@ export default async function ProductPage({ searchParams }: ProductPageProps) {
           <div className="flex flex-wrap justify-center gap-6 mb-16">
             <Link
               href="/product"
-              className={`relative flex flex-col items-center justify-center px-10 py-4 rounded-3xl text-base font-bold transition-all duration-500 min-w-[220px] group transform hover:scale-105 ${
-                selectedCategory === ""
-                  ? "bg-gradient-to-br from-[#FEF3C7] via-[#FDE68A] to-[#F59E0B] text-[#92400E] shadow-2xl shadow-[#EAB308]/30"
-                  : "bg-gradient-to-br from-[#F9FAFB] via-[#F3F4F6] to-[#E5E7EB] text-[#4B5563] hover:from-[#F3F4F6] hover:to-[#D1D5DB] shadow-xl hover:shadow-2xl"
-              }`}
+              className={`relative flex flex-col items-center justify-center px-10 py-4 rounded-3xl text-base font-bold transition-all duration-500 min-w-[220px] group transform hover:scale-105 ${selectedCategory === ""
+                ? "bg-gradient-to-br from-[#FEF3C7] via-[#FDE68A] to-[#F59E0B] text-[#92400E] shadow-2xl shadow-[#EAB308]/30"
+                : "bg-gradient-to-br from-[#F9FAFB] via-[#F3F4F6] to-[#E5E7EB] text-[#4B5563] hover:from-[#F3F4F6] hover:to-[#D1D5DB] shadow-xl hover:shadow-2xl"
+                }`}
             >
               <Image src={image3} alt="All Categories" width={48} height={48} />
               <span className="relative z-10">All Categories</span>
@@ -838,11 +838,10 @@ export default async function ProductPage({ searchParams }: ProductPageProps) {
               <Link
                 key={category._id}
                 href={`/product?category=${category._id}`}
-                className={`relative flex flex-col items-center justify-center px-10 py-4 rounded-3xl text-base font-bold transition-all duration-500 min-w-[220px] group transform hover:scale-105 ${
-                  selectedCategory === category._id
-                    ? "bg-gradient-to-br from-[#FEF3C7] via-[#FDE68A] to-[#F59E0B] text-[#92400E] shadow-2xl shadow-[#EAB308]/30"
-                    : "bg-gradient-to-br from-[#F9FAFB] via-[#F3F4F6] to-[#E5E7EB] text-[#4B5563] hover:from-[#F3F4F6] hover:to-[#D1D5DB] shadow-xl hover:shadow-2xl"
-                }`}
+                className={`relative flex flex-col items-center justify-center px-10 py-4 rounded-3xl text-base font-bold transition-all duration-500 min-w-[220px] group transform hover:scale-105 ${selectedCategory === category._id
+                  ? "bg-gradient-to-br from-[#FEF3C7] via-[#FDE68A] to-[#F59E0B] text-[#92400E] shadow-2xl shadow-[#EAB308]/30"
+                  : "bg-gradient-to-br from-[#F9FAFB] via-[#F3F4F6] to-[#E5E7EB] text-[#4B5563] hover:from-[#F3F4F6] hover:to-[#D1D5DB] shadow-xl hover:shadow-2xl"
+                  }`}
               >
                 <Image src={getCategoryImage(category.categoryName)} alt={category.categoryName} width={48} height={48} />
                 <span className="relative z-10">{category.categoryName}</span>
@@ -881,8 +880,8 @@ export default async function ProductPage({ searchParams }: ProductPageProps) {
               {searchTerm
                 ? `No Products Found for "${searchTerm}"`
                 : selectedCategory
-                ? `No Products Found in "${categories.find(cat => cat._id === selectedCategory)?.categoryName || "Unknown"}"`
-                : "No Products Found"}
+                  ? `No Products Found in "${categories.find(cat => cat._id === selectedCategory)?.categoryName || "Unknown"}"`
+                  : "No Products Found"}
             </h3>
             <p className="text-[#D2863C] text-lg mb-6">
               {searchTerm
@@ -910,9 +909,8 @@ export default async function ProductPage({ searchParams }: ProductPageProps) {
                 ...(sortOption !== "latest" && { sort: sortOption }),
                 page: (currentPage - 1).toString(),
               })}`}
-              className={`p-4 rounded-xl bg-gradient-to-r from-[#2D2D2D] to-[#1A1A1A] text-white hover:from-[#3D3D3D] hover:to-[#2D2D2D] transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105 ${
-                currentPage === 1 ? "opacity-50 cursor-not-allowed" : ""
-              }`}
+              className={`p-4 rounded-xl bg-gradient-to-r from-[#2D2D2D] to-[#1A1A1A] text-white hover:from-[#3D3D3D] hover:to-[#2D2D2D] transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105 ${currentPage === 1 ? "opacity-50 cursor-not-allowed" : ""
+                }`}
             >
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -940,11 +938,10 @@ export default async function ProductPage({ searchParams }: ProductPageProps) {
                     ...(sortOption !== "latest" && { sort: sortOption }),
                     page: pageNum.toString(),
                   })}`}
-                  className={`w-12 h-12 rounded-xl font-bold text-lg transition-all duration-300 transform hover:scale-110 ${
-                    currentPage === pageNum
-                      ? "bg-gradient-to-r from-[#EAB308] to-[#F59E0B] text-black shadow-lg shadow-[#EAB308]/30"
-                      : "bg-gradient-to-r from-[#2D2D2D] to-[#1A1A1A] text-white hover:from-[#3D3D3D] hover:to-[#2D2D2D] shadow-lg hover:shadow-xl"
-                  }`}
+                  className={`w-12 h-12 rounded-xl font-bold text-lg transition-all duration-300 transform hover:scale-110 ${currentPage === pageNum
+                    ? "bg-gradient-to-r from-[#EAB308] to-[#F59E0B] text-black shadow-lg shadow-[#EAB308]/30"
+                    : "bg-gradient-to-r from-[#2D2D2D] to-[#1A1A1A] text-white hover:from-[#3D3D3D] hover:to-[#2D2D2D] shadow-lg hover:shadow-xl"
+                    }`}
                 >
                   {pageNum}
                 </Link>
@@ -958,9 +955,8 @@ export default async function ProductPage({ searchParams }: ProductPageProps) {
                 ...(sortOption !== "latest" && { sort: sortOption }),
                 page: (currentPage + 1).toString(),
               })}`}
-              className={`p-4 rounded-xl bg-gradient-to-r from-[#2D2D2D] to-[#1A1A1A] text-white hover:from-[#3D3D3D] hover:to-[#2D2D2D] transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105 ${
-                currentPage === totalPages ? "opacity-50 cursor-not-allowed" : ""
-              }`}
+              className={`p-4 rounded-xl bg-gradient-to-r from-[#2D2D2D] to-[#1A1A1A] text-white hover:from-[#3D3D3D] hover:to-[#2D2D2D] transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105 ${currentPage === totalPages ? "opacity-50 cursor-not-allowed" : ""
+                }`}
             >
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />

@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
-import { Menu, X, FolderOpen, Globe, ImageIcon, LayoutDashboard, LogOut ,ImageDown  } from "lucide-react";
+import { Menu, X, FolderOpen, Globe, ImageIcon, LayoutDashboard, LogOut, ImageDown, Tag } from "lucide-react";
 import Link from "next/link";
 
 export default function Sidebar() {
@@ -10,7 +10,7 @@ export default function Sidebar() {
   const [isOpen, setIsOpen] = useState(false);
 
   const handleLogout = () => {
-    localStorage.removeItem("token");
+    // localStorage.removeItem("token");
     router.push("/login");
   };
 
@@ -43,12 +43,12 @@ export default function Sidebar() {
     {
       href: "/admin/imagegallery",
       label: "Photo Gallery ",
-      icon: <ImageDown  className="h-5 w-5" />,
+      icon: <ImageDown className="h-5 w-5" />,
     },
     {
       href: "/admin/brands",
-      label: "Photo Gallery ",
-      icon: <ImageDown  className="h-5 w-5" />,
+      label: "Brand Management ",
+      icon: <Tag className="h-5 w-5" />,
     },
   ];
 
@@ -63,11 +63,11 @@ export default function Sidebar() {
       </button>
 
       <div
-        className={`fixed inset-y-0 left-0 z-40 w-64 bg-white shadow-xl border-r border-gray-200 transform transition-transform duration-300 lg:translate-x-0 ${
-          isOpen ? "translate-x-0" : "-translate-x-full"
-        } lg:static lg:w-64 lg:min-h-screen`}
+        className={`fixed inset-y-0 left-0 z-40 w-64 bg-white shadow-xl border-r border-gray-200 transform transition-transform duration-300 lg:translate-x-0 ${isOpen ? "translate-x-0" : "-translate-x-full"
+          } lg:static lg:w-64 lg:min-h-screen`}
       >
-        <div className="flex flex-col h-full">
+        {/* <div className="flex flex-col h-full justify-between"> */}
+        <div className="flex flex-col h-screen gap-4">
           <div className="p-6 border-b border-gray-200">
             <h2 className="text-xl font-bold bg-gradient-to-r from-gray-900 via-blue-800 to-indigo-900 bg-clip-text text-transparent">
               TobaccoWorld Admin
@@ -75,15 +75,14 @@ export default function Sidebar() {
             <p className="text-gray-600 text-sm mt-1">Manage your platform</p>
           </div>
 
-          <nav className="flex-1 p-4">
+          <nav className="p-4">
             <ul className="space-y-2">
               {navItems.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className={`flex items-center gap-3 p-3 rounded-xl text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-all duration-200 ${
-                      pathname === item.href ? "bg-blue-100 text-blue-600 font-semibold" : ""
-                    }`}
+                    className={`flex items-center gap-3 p-3 rounded-xl text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-all duration-200 ${pathname === item.href ? "bg-blue-100 text-blue-600 font-semibold" : ""
+                      }`}
                     onClick={() => setIsOpen(false)}
                   >
                     {item.icon}

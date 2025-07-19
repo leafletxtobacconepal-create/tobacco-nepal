@@ -2,7 +2,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import ProductCard from "../../../components/product/ProductCard";
 import AgeVerification from '../../../components/AgeVerification';
-import { ImageItem, Product , HeroSection  , GlobalReach} from '../../../types';
+import { ImageItem, Product, HeroSection, GlobalReach } from '../../../types';
 
 
 
@@ -13,7 +13,8 @@ async function fetchProducts(): Promise<Product[]> {
       headers: {
         'Content-Type': 'application/json',
       },
-      cache: 'no-store',
+      next: { revalidate: 60 }
+      // cache: 'no-store',
     });
 
     if (!response.ok) {
@@ -109,7 +110,7 @@ async function fetchHeroSection(): Promise<HeroSection | null> {
 
     const hero = data.data;
     return {
-   
+
       title: hero.title,
       subtitle: hero.subtitle,
       imageUrl: hero.image?.secureUrl || null,
@@ -219,12 +220,12 @@ export default async function HomePage() {
             Experience rich, smooth tobacco made using time-honored methods and sustainable practices.
           </p>
           <div className="flex justify-end my-4">
-            <a
-              href="/products"
+            <Link
+              href="/product"
               className="text-[#EAB308] text-base font-semibold font-['Poppins'] hover:text-yellow-300"
             >
               View All →
-            </a>
+            </Link>
           </div>
           {products.length > 0 ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
@@ -299,9 +300,9 @@ export default async function HomePage() {
           </p>
           <div className="flex justify-between items-center my-4">
             <div className="text-lg font-semibold font-['Poppins'] text-[#EBCB66]">Photo Gallery</div>
-            <a href="/photogallery" className="text-[#EBCB66] text-base font-semibold font-['Poppins'] hover:text-yellow-300">
+            <Link href="/photogallery" className="text-[#EBCB66] text-base font-semibold font-['Poppins'] hover:text-yellow-300">
               View All →
-            </a>
+            </Link>
           </div>
           {images.length > 0 ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -324,9 +325,9 @@ export default async function HomePage() {
           )}
           <div className="flex justify-between items-center my-4">
             <div className="text-lg font-semibold font-['Poppins'] text-[#EBCB66]">Video Gallery</div>
-            <a href="#" className="text-[#EBCB66] text-base font-semibold font-['Poppins'] hover:text-yellow-300">
+            <Link href="/video-gallery" className="text-[#EBCB66] text-base font-semibold font-['Poppins'] hover:text-yellow-300">
               View All →
-            </a>
+            </Link>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             <div className="relative w-full h-64 bg-gray-700 rounded-lg"></div>

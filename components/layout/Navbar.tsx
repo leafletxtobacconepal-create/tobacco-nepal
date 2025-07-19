@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { ChevronDown } from "lucide-react";
-// import { useState } from "react";
+import { useState } from "react";
 
 export default function Navbar() {
-    // const [isAdminOpen, setIsAdminOpen] = useState(false);
+    const [isGalleryOpen, setIsGalleryOpen] = useState(false);
 
     return (
         <header className="bg-[#211f1b] relative z-50">
@@ -18,18 +18,47 @@ export default function Navbar() {
                 <nav className="text-white flex gap-5 relative">
                     <Link href="/">Home</Link>
                     <Link href="/product">Product</Link>
-                    
                     <Link href="/about">About</Link>
-                       <Link href="/brands">Brands</Link>
-                          <Link href="/blog">Blog</Link>
+                    <Link href="/brands">Brands</Link>
+                    <Link href="/blog">Blog</Link>
 
+                    <div
+                        className="relative group"
+                        onMouseEnter={() => setIsGalleryOpen(true)}
+                        onMouseLeave={() => setIsGalleryOpen(false)}
+                    >
+                        <button
+                            onClick={() => setIsGalleryOpen(!isGalleryOpen)}
+                            className="flex items-center gap-1 focus:outline-none"
+                            aria-expanded={isGalleryOpen}
+                            aria-controls="gallery-dropdown"
+                        >
+                            Gallery <ChevronDown size={13} />
+                        </button>
+                        <div
+                            id="gallery-dropdown"
+                            className={`absolute top-full left-0 mt-2 w-48 bg-[#211f1b] text-white shadow-lg rounded-md py-2 z-10 transition-opacity duration-200 ${isGalleryOpen ? "opacity-100 visible" : "opacity-0 invisible"
+                                }`}
+                        >
+                            <Link
+                                href="/photogallery"
+                                className="block px-4 py-2 text-sm hover:bg-[#eab308] hover:text-[#211f1b]"
+                                onClick={() => setIsGalleryOpen(false)}
+                            >
+                                Photo Gallery
+                            </Link>
+                            <Link
+                                href="/videogallery"
+                                className="block px-4 py-2 text-sm hover:bg-[#eab308] hover:text-[#211f1b]"
+                                onClick={() => setIsGalleryOpen(false)}
+                            >
+                                Video Gallery
+                            </Link>
+                        </div>
+                    </div>
 
-                    <Link href="/photogallery" className="flex items-center gap-1">
-                        Gallery <ChevronDown size={13} />
-                    </Link>
-                    
                     <Link href="/contact">Contact</Link>
-                     <Link href="/login">Login</Link>
+                    <Link href="/login">Login</Link>
                 </nav>
 
                 <div>

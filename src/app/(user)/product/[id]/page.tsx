@@ -89,7 +89,7 @@
 //   if (loading) {
 //     return (
 //       <div className="min-h-screen bg-gradient-to-br from-black via-gray-900 to-black">
-      
+
 //         <div className="max-w-7xl mx-auto px-6 py-12">
 //           <ProductDetailSkeleton />
 //         </div>
@@ -100,7 +100,7 @@
 //   if (error || !product) {
 //     return (
 //       <div className="min-h-screen bg-gradient-to-br from-black via-gray-900 to-black">
-   
+
 //         <div className="max-w-7xl mx-auto px-6 py-12">
 //           <div className="text-center py-20">
 //             <h2 className="text-2xl font-bold text-red-400 mb-4">Product Not Found</h2>
@@ -122,7 +122,7 @@
 
 //   return (
 //     <div className="min-h-screen bg-gradient-to-br from-black via-gray-900 to-black">
-      
+
 
 //       {/* Main Content */}
 //       <div className="max-w-7xl mx-auto px-6 py-12">
@@ -231,7 +231,7 @@
 //         )}
 //       </div>
 
- 
+
 //     </div>
 //   )
 // }
@@ -450,7 +450,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
     const productResponse = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/product/${productId}`, {
       method: "GET",
       headers: { "Content-Type": "application/json" },
-      cache: "no-store",
+      next: { revalidate: 60 },
     });
 
     if (!productResponse.ok) {
@@ -462,36 +462,36 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
 
     // Fetch similar products (same category)
     if (product?.category) {
-  const similarResponse = await fetch(
-    `${process.env.NEXT_PUBLIC_API_URL}/api/product/category/filter?categoryId=${product.category}&limit=4`,
-    {
-      method: "GET",
-      headers: { "Content-Type": "application/json" },
-      cache: "no-store",
-    }
-  );
+      const similarResponse = await fetch(
+        `${process.env.NEXT_PUBLIC_API_URL}/api/product/category/filter?categoryId=${product.category}&limit=4`,
+        {
+          method: "GET",
+          headers: { "Content-Type": "application/json" },
+          cache: "no-store",
+        }
+      );
 
-  if (similarResponse.ok) {
-    const similarData = await similarResponse.json();
-    const similarArray = Array.isArray(similarData) ? similarData : similarData.data || similarData.products || [];
-    similarProducts = similarArray
-      .filter((p: Product) => p._id !== productId)
-      .slice(0, 4)
-      .map((p: Product) => ({
-        _id: p._id,
-        name: p.name,
-        description: p.description,
-        flavorProfile: p.flavorProfile || "",
-        tobaccoContent: p.tobaccoContent || 0,
-        packType: p.packType || "",
-        isFeatured: p.isFeatured || false,
-        category: p.category || "",
-        brand: p.brand || "",
-        images: p.images || [],
-        createdAt: p.createdAt || "",
-      }));
-  }
-}
+      if (similarResponse.ok) {
+        const similarData = await similarResponse.json();
+        const similarArray = Array.isArray(similarData) ? similarData : similarData.data || similarData.products || [];
+        similarProducts = similarArray
+          .filter((p: Product) => p._id !== productId)
+          .slice(0, 4)
+          .map((p: Product) => ({
+            _id: p._id,
+            name: p.name,
+            description: p.description,
+            flavorProfile: p.flavorProfile || "",
+            tobaccoContent: p.tobaccoContent || 0,
+            packType: p.packType || "",
+            isFeatured: p.isFeatured || false,
+            category: p.category || "",
+            brand: p.brand || "",
+            images: p.images || [],
+            createdAt: p.createdAt || "",
+          }));
+      }
+    }
   } catch (err) {
     error = err instanceof Error ? err.message : "Something went wrong";
     product = null;
