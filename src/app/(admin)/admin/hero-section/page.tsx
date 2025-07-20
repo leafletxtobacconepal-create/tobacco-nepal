@@ -30,7 +30,7 @@ export default function HeroSectionPage() {
       const response = await fetch(`${apiUrl}/api/hero/section`, {
         method: "GET",
         headers: getAuthHeaders(),
-        cache: "no-store",
+next: { revalidate: 60 } ,
         credentials: "include",
       });
 

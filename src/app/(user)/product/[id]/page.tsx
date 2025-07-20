@@ -467,7 +467,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
         {
           method: "GET",
           headers: { "Content-Type": "application/json" },
-          cache: "no-store",
+next: { revalidate: 60 } ,
         }
       );
 

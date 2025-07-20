@@ -608,7 +608,7 @@ export default async function ProductPage({ searchParams }: ProductPageProps) {
     const categoryResponse = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/category`, {
       method: "GET",
       headers: { "Content-Type": "application/json" },
-      // cache: "no-store",
+ 
       next: { revalidate: 60 }
     });
 

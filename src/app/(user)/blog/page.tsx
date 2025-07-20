@@ -28,7 +28,7 @@ async function fetchArticles(): Promise<Article[]> {
       headers: {
         Accept: "application/json",
       },
-      cache: "no-store",
+     next: { revalidate: 60 } ,
     });
 
     if (!response.ok) {

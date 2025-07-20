@@ -61,7 +61,7 @@ export default function ImageGalleryPage() {
       const response = await fetch(`${apiUrl}/api/image-gallery`, {
         method: "GET",
         headers: getAuthHeaders(),
-        cache: "no-store",
+  next: { revalidate: 60 } ,
         credentials: "include",
       });
 

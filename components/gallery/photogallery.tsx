@@ -192,9 +192,7 @@ export default async function PhotoGallery() {
 
   // Fetch images
   try {
-    const imagesResponse = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/image-gallery`, {
-      cache: "no-store", 
-    });
+    const imagesResponse = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/image-gallery`, { next: { revalidate: 60 } });
     if (!imagesResponse.ok) {
       throw new Error(`HTTP error! status: ${imagesResponse.status}`);
     }
@@ -210,9 +208,7 @@ export default async function PhotoGallery() {
 
   // Fetch categories
   try {
-    const categoriesResponse = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/category`, {
-      cache: "no-store",
-    });
+    const categoriesResponse = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/category`, { next: { revalidate: 60 } });
     if (!categoriesResponse.ok) {
       throw new Error(`HTTP error! status: ${categoriesResponse.status}`);
     }

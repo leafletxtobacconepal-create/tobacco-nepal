@@ -27,7 +27,7 @@ export default function GlobalReachPage() {
       const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/global/reach/stats`, {
         method: "GET",
         headers: getAuthHeaders(),
-        cache: "no-store",
+    next: { revalidate: 60 } ,
         credentials: "include", 
       });
 

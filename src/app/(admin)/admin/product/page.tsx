@@ -35,12 +35,12 @@ export default function ProductPage() {
       const [productResponse, categoryResponse] = await Promise.all([
         fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/product?page=${page}&limit=${limit}`, {
           headers: getAuthHeaders(),
-          cache: "no-store",
+         next: { revalidate: 60 } ,
           credentials: "include",
         }),
         fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/category`, {
           headers: getAuthHeaders(),
-          cache: "no-store",
+    next: { revalidate: 60 } ,
           credentials: "include",
         }),
       ]);
