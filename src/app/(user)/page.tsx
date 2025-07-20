@@ -3,8 +3,9 @@ import Image from 'next/image';
 import ProductCard from "../../../components/product/ProductCard";
 import AgeVerification from '../../../components/AgeVerification';
 import { ImageItem, Product, HeroSection, GlobalReach } from '../../../types';
+import GetInTouch from '../../../components/homepage/GetInTouch';
 
-
+import OurStory from '../../../components/homepage/OurStory';
 
 async function fetchProducts(): Promise<Product[]> {
   try {
@@ -14,7 +15,7 @@ async function fetchProducts(): Promise<Product[]> {
         'Content-Type': 'application/json',
       },
       next: { revalidate: 60 }
-      // cache: 'no-store',
+   
     });
 
     if (!response.ok) {
@@ -121,43 +122,10 @@ async function fetchHeroSection(): Promise<HeroSection | null> {
   }
 }
 
-// Placeholder for OurStory component (assumed static)
-function OurStory() {
-  return (
-    <section className="w-full bg-black py-16">
-      <div className="max-w-7xl mx-auto px-4 text-center">
-        <h2 className="text-[#EAB308] text-5xl font-bold font-['Poppins'] leading-tight mb-6">
-          Our Story
-        </h2>
-        <p className="text-[#D2863C] text-lg font-medium font-['Montserrat'] leading-7 max-w-4xl mx-auto mb-8">
-          Discover our journey in crafting premium tobacco products with passion and tradition.
-        </p>
-        <button className="bg-[#DE8855] text-white text-base font-semibold font-['Poppins'] px-6 py-3 rounded-md shadow-lg hover:bg-yellow-700 transition-colors">
-          Learn More
-        </button>
-      </div>
-    </section>
-  );
-}
 
-// Placeholder for GetInTouch component (assumed static)
-function GetInTouch() {
-  return (
-    <section className="w-full bg-black py-16">
-      <div className="max-w-7xl mx-auto px-4 text-center">
-        <h2 className="text-[#EAB308] text-5xl font-bold font-['Poppins'] leading-tight mb-6">
-          Get In Touch
-        </h2>
-        <p className="text-[#D2863C] text-lg font-medium font-['Montserrat'] leading-7 max-w-4xl mx-auto mb-8">
-          Contact us to learn more about our products or to become a partner.
-        </p>
-        <button className="bg-[#DE8855] text-white text-base font-semibold font-['Poppins'] px-6 py-3 rounded-md shadow-lg hover:bg-yellow-700 transition-colors">
-          Contact Us
-        </button>
-      </div>
-    </section>
-  );
-}
+
+
+
 
 
 
@@ -244,7 +212,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Our Story Section */}
+     
       <OurStory />
 
       {/* Global Reach Section */}
@@ -337,7 +305,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Get In Touch Section */}
+   
       <GetInTouch />
     </div>
   );

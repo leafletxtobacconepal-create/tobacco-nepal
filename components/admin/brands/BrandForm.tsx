@@ -3,17 +3,8 @@
 import { useState, useCallback, useEffect } from "react"
 import type React from "react"
 import { Loader2, Plus, X } from "lucide-react"
+import { Brand } from "../../../types"
 
-interface Brand {
-  _id: string
-  title: string
-  brandImage: {
-    public_id: string
-    secure_url: string
-  }
-  createdAt: string
-  updatedAt: string
-}
 
 interface BrandFormProps {
   isOpen: boolean

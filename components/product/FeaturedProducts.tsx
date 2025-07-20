@@ -3,21 +3,7 @@
 import { useState, useEffect } from 'react';
 import ProductCard from './ProductCard';
 
-type Product = {
-  _id: string;
-  name: string;
-  description: string;
-  images?: { publicId: string; url: string; _id: string }[];
-  alt?: string;
-  flavorProfile: string;
-  tobaccoContent: number;
-  packType: string;
-  isFeatured: boolean;
-  category: string;
-  brand: string;
-  createdAt?: string;
-};
-
+import { Product } from '../../types';
 
 export default function FeaturedProducts() {
   const [products, setProducts] = useState<Product[]>([]);
@@ -45,7 +31,7 @@ export default function FeaturedProducts() {
           name: item.name || 'Untitled Product',
           description: item.description || 'No description available',
           images: item.images || [],
-          alt: item.alt || `Image of ${item.name || 'product'}`,
+          alt: item.name || `Image of ${item.name || 'product'}`,
           flavorProfile: item.flavorProfile || 'Unknown',
           tobaccoContent: item.tobaccoContent || 0,
           packType: item.packType || 'Unknown',

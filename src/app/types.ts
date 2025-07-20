@@ -3,8 +3,17 @@ export interface Category {
   categoryName: string
     
 }
-
-export interface Product {
+export interface Brand {
+  _id: string
+  title: string
+  brandImage: {
+    public_id: string
+    secure_url: string
+  }
+  createdAt: string
+  updatedAt: string
+}
+ export interface Product {
   _id: string
   name: string
   description: string
