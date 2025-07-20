@@ -451,6 +451,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
       method: "GET",
       headers: { "Content-Type": "application/json" },
       next: { revalidate: 60 },
+      
     });
 
     if (!productResponse.ok) {
