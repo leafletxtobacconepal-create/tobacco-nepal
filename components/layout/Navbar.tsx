@@ -58,7 +58,7 @@ export default function Navbar() {
                     </div>
 
                     <Link href="/contact">Contact</Link>
-                    <Link href="/login">Login</Link>
+                  
                 </nav>
 
                 <div>
