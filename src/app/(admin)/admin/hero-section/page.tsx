@@ -30,7 +30,7 @@ export default function HeroSectionPage() {
       const response = await fetch(`${apiUrl}/api/hero/section`, {
         method: "GET",
         headers: getAuthHeaders(),
-next: { revalidate: 60 } ,
+        next: { revalidate: 60 },
         credentials: "include",
       });
 
@@ -50,10 +50,11 @@ next: { revalidate: 60 } ,
       const sectionsArray = Array.isArray(data)
         ? data
         : Array.isArray(data.data)
-        ? data.data
-        : data.data && typeof data.data === "object" && !Array.isArray(data.data)
-        ? [data.data]
-        : [];
+          ? data.data
+          : data.data && typeof data.data === "object" && !Array.isArray(data.data)
+            ? [data.data]
+            : [];
+
 
       const validSections = sectionsArray
         .filter(
@@ -80,7 +81,7 @@ next: { revalidate: 60 } ,
   }, [isAuthenticated, router]);
 
   useEffect(() => {
-    
+
     setIsAuthenticated(true);
     fetchData();
   }, [router, fetchData]);
@@ -124,7 +125,7 @@ next: { revalidate: 60 } ,
         if (!apiUrl) {
           throw new Error("API URL is not defined");
         }
-        
+
         const formData = new FormData();
         formData.append("title", heroSection.title);
         formData.append("subtitle", heroSection.subtitle);
@@ -160,8 +161,8 @@ next: { revalidate: 60 } ,
         setHeroSections((prev) =>
           editingHeroSection
             ? prev.map((s) =>
-                s._id === editingHeroSection._id ? heroSections.find((orig) => orig._id === editingHeroSection._id) || s : s,
-              )
+              s._id === editingHeroSection._id ? heroSections.find((orig) => orig._id === editingHeroSection._id) || s : s,
+            )
             : prev.filter((s) => s._id !== tempId),
         );
         setError(err instanceof Error ? err.message : "Failed to save hero section.");
