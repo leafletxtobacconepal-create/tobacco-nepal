@@ -15,6 +15,18 @@ export interface Brand {
 
 }
 
+export interface VideoItem {
+  _id: string;
+  video: {
+    publicId: string;
+    secureUrl: string;
+  };
+  title: string;
+  description: string;
+  isFeatured: boolean;
+  createdAt?: string;
+}
+
 export interface Product {
   _id: string
   name: string
