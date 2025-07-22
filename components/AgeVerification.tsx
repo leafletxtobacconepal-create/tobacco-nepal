@@ -1,28 +1,37 @@
-"use client"; 
+
+
+"use client";
 
 import React, { useState, useEffect } from "react";
 
 const AgeVerification = () => {
-  const [showPopup, setShowPopup] = useState(true);
-
+  const [showPopup, setShowPopup] = useState(false); 
+  const [isClient, setIsClient] = useState(false); 
   useEffect(() => {
+   
+    setIsClient(true);
+
     
     const hasVerified = localStorage.getItem("ageVerified");
-    if (hasVerified) {
-      setShowPopup(false);
+    if (!hasVerified) {
+      setShowPopup(true); 
     }
   }, []);
 
+  
+  if (!isClient) return null;
+
+  
+  if (!showPopup) return null;
+
   const handleYes = () => {
-    localStorage.setItem("ageVerified", "true"); 
-    setShowPopup(false); 
+    localStorage.setItem("ageVerified", "true");
+    setShowPopup(false);
   };
 
   const handleNo = () => {
     alert("You must be 21 or older to access this site.");
   };
-
-  if (!showPopup) return null;
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-50">
