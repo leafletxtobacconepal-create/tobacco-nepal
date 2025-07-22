@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
-import { Menu, X, FolderOpen, Globe, ImageIcon, LayoutDashboard, LogOut, ImageDown, Tag } from "lucide-react";
+import { Menu, X, FolderOpen, Globe, ImageIcon, LayoutDashboard, LogOut, ImageDown, Tag , VideoIcon , BaggageClaim } from "lucide-react";
 import Link from "next/link";
 
 export default function Sidebar() {
@@ -9,10 +9,15 @@ export default function Sidebar() {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
 
-  const handleLogout = () => {
-    // localStorage.removeItem("token");
+  const handleLogout = async () => {
+  try {
+    await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/admin/logout`, { method: "POST" , credentials: "include"});
     router.push("/login");
-  };
+  } catch (error) {
+    console.error("Logout failed:", error);
+  }
+};
+
 
   const navItems = [
     {
@@ -23,7 +28,7 @@ export default function Sidebar() {
     {
       href: "/admin/product",
       label: "Product",
-      icon: <FolderOpen className="h-5 w-5" />,
+      icon: <BaggageClaim className="h-5 w-5" />,
     },
     {
       href: "/admin/category",
@@ -41,6 +46,11 @@ export default function Sidebar() {
       icon: <Globe className="h-5 w-5" />,
     },
     {
+      href: "/admin/videogallery",
+      label: "Video Gallery ",
+      icon: <VideoIcon className="h-5 w-5" />,
+    },
+    {
       href: "/admin/imagegallery",
       label: "Photo Gallery ",
       icon: <ImageDown className="h-5 w-5" />,
@@ -56,7 +66,7 @@ export default function Sidebar() {
     <div className="relative">
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="lg:hidden fixed top-4 left-4 z-50 p-2 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-xl hover:from-blue-700 hover:to-indigo-700 transition-all duration-300 shadow-lg"
+        className="lg:hidden  top-4 left-4 z-50 p-2 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-xl hover:from-blue-700 hover:to-indigo-700 transition-all duration-300 shadow-lg"
         aria-label={isOpen ? "Close menu" : "Open menu"}
       >
         {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}

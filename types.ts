@@ -12,9 +12,7 @@ export interface Brand {
   };
   createdAt: string;
   updatedAt: string;
-
 }
-
 export interface VideoItem {
   _id: string;
   video: {
@@ -26,7 +24,6 @@ export interface VideoItem {
   isFeatured: boolean;
   createdAt?: string;
 }
-
 export interface Product {
   _id: string
   name: string
@@ -40,7 +37,6 @@ export interface Product {
   images?: { publicId: string; url: string; _id: string }[]
   createdAt?: string
 }
-
 export interface HeroSection {
 
   title: string
@@ -48,13 +44,11 @@ export interface HeroSection {
   imageUrl?: string | null
   image?: { secureUrl?: string }
 }
-
 export interface CategoryWithProducts {
   _id: string
   categoryName: string
   products: string[]
 }
-
 export interface GlobalReach {
   _id: string
   countriesServed: number
@@ -67,7 +61,6 @@ export interface ImageUploadResponse {
   publicId: string
   secureUrl: string
 }
-
 export interface ImageItem {
   _id: string
   image: {
@@ -79,14 +72,11 @@ export interface ImageItem {
   category: string 
   createdAt: string
   updatedAt: string
-
 }
-
 export interface ImageInfo {
   publicId: string;
   secureUrl: string;
 }
-
 export interface GalleryImage {
   _id: string;
   image: ImageInfo;

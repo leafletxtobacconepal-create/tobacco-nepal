@@ -1,3 +1,7 @@
+
+
+
+
 "use client";
 import { useState, useEffect, useCallback } from "react";
 import { useRouter } from "next/navigation";
@@ -81,7 +85,6 @@ export default function HeroSectionPage() {
   }, [isAuthenticated, router]);
 
   useEffect(() => {
-
     setIsAuthenticated(true);
     fetchData();
   }, [router, fetchData]);
@@ -129,9 +132,10 @@ export default function HeroSectionPage() {
         const formData = new FormData();
         formData.append("title", heroSection.title);
         formData.append("subtitle", heroSection.subtitle);
-        if (imageFile) formData.append("image", imageFile);
-        else if (editingHeroSection && editingHeroSection.imageUrl) {
-          formData.append("imageUrl", editingHeroSection.imageUrl);
+        if (imageFile) {
+          formData.append("image", imageFile);
+        } else if (editingHeroSection && heroSection.imageUrl && !heroSection.imageUrl.includes("placeholder")) {
+          formData.append("imageUrl", heroSection.imageUrl);
         }
 
         const url = editingHeroSection
@@ -153,7 +157,9 @@ export default function HeroSectionPage() {
 
         if (!response.ok) {
           const errorData = await response.json().catch(() => ({}));
-          throw new Error(errorData.message || `Failed to ${editingHeroSection ? "update" : "create"} hero section.`);
+          throw new Error(
+            errorData.msg || `Failed to ${editingHeroSection ? "update" : "create"} hero section.`,
+          );
         }
 
         await fetchData();
@@ -161,8 +167,10 @@ export default function HeroSectionPage() {
         setHeroSections((prev) =>
           editingHeroSection
             ? prev.map((s) =>
-              s._id === editingHeroSection._id ? heroSections.find((orig) => orig._id === editingHeroSection._id) || s : s,
-            )
+                s._id === editingHeroSection._id
+                  ? heroSections.find((orig) => orig._id === editingHeroSection._id) || s
+                  : s,
+              )
             : prev.filter((s) => s._id !== tempId),
         );
         setError(err instanceof Error ? err.message : "Failed to save hero section.");
@@ -223,7 +231,12 @@ export default function HeroSectionPage() {
       <div className="max-w-7xl mx-auto px-6 py-8">
         {error && (
           <div className="bg-red-50 border border-red-200 text-red-700 p-4 rounded-xl mb-6 flex items-center shadow-sm">
-            <svg className="h-5 w-5 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg
+              className="h-5 w-5 mr-3 flex-shrink-0"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
               <path
                 strokeLinecap="round"
                 strokeLinejoin="round"

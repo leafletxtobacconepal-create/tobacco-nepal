@@ -2,7 +2,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import ProductCard from "../../../components/product/ProductCard";
 import AgeVerification from '../../../components/AgeVerification';
-import { ImageItem, Product, HeroSection, GlobalReach } from '../../../types';
+import { ImageItem, Product, HeroSection, GlobalReach, VideoItem } from '../../../types';
 import GetInTouch from '../../../components/homepage/GetInTouch';
 
 import OurStory from '../../../components/homepage/OurStory';
@@ -64,6 +64,32 @@ async function fetchImages(): Promise<ImageItem[]> {
     return [];
   } catch (error) {
     console.error('Fetch images error:', error);
+    return [];
+  }
+}
+
+async function fetchVideos(): Promise<VideoItem[]> {
+  try {
+    const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/video/home/featured`, {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/json',
+        accept: 'application/json',
+      },
+      next: { revalidate: 60 },
+    });
+
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+
+    const data: { success: boolean; data: VideoItem[] } = await response.json();
+    if (data.success) {
+      return data.data.slice(0, 3); // Limit to 3 featured videos
+    }
+    return [];
+  } catch (error) {
+    console.error('Fetch videos error:', error);
     return [];
   }
 }
@@ -130,11 +156,12 @@ async function fetchHeroSection(): Promise<HeroSection | null> {
 
 
 export default async function HomePage() {
-  const [products, images, stats, heroData] = await Promise.all([
+  const [products, images, stats, heroData, videos] = await Promise.all([
     fetchProducts(),
     fetchImages(),
     fetchStats(),
     fetchHeroSection(),
+    fetchVideos(), // Add fetchVideos to the Promise.all
   ]);
 
   return (
@@ -212,7 +239,6 @@ export default async function HomePage() {
         </div>
       </section>
 
-
       <OurStory />
 
       {/* Global Reach Section */}
@@ -282,9 +308,9 @@ export default async function HomePage() {
                     fill
                     className="object-cover"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent flex items-end p-4 opacity-0 hover:opacity-100 transition-opacity">
+                  {/* <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent flex items-end p-4 opacity-0 hover:opacity-100 transition-opacity">
                     <p className="text-white text-sm font-medium">{item.caption}</p>
-                  </div>
+                  </div> */}
                 </div>
               ))}
             </div>
@@ -297,14 +323,27 @@ export default async function HomePage() {
               View All →
             </Link>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            <div className="relative w-full h-64 bg-gray-700 rounded-lg"></div>
-            <div className="relative w-full h-64 bg-gray-700 rounded-lg"></div>
-            <div className="relative w-full h-64 bg-gray-700 rounded-lg"></div>
-          </div>
+          {videos.length > 0 ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {videos.map((video) => (
+                <div key={video._id} className="relative w-full h-64 rounded-lg overflow-hidden">
+                  <video
+                    src={video.video.secureUrl}
+                    className="w-full h-full object-cover"
+                    controls
+                    muted
+                
+                    title={video.title}
+                  />
+                 
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="col-span-full text-[#EBCB66] text-lg">No videos available.</div>
+          )}
         </div>
       </section>
-
 
       <GetInTouch />
     </div>
