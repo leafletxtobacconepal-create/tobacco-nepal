@@ -60,7 +60,7 @@ export default function BrandsPage() {
 
     const data = await response.json();
     const brandsArray = Array.isArray(data.data) ? data.data : [];
-    console.log("Raw brands data:", brandsArray); // Debug log
+    console.log("Raw brands data:", brandsArray); 
     const validBrands = brandsArray.filter(
       (item: unknown): item is Brand =>
         typeof item === "object" &&

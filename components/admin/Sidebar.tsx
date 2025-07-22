@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
-import { Menu, X, FolderOpen, Globe, ImageIcon, LayoutDashboard, LogOut, ImageDown, Tag , VideoIcon } from "lucide-react";
+import { Menu, X, FolderOpen, Globe, ImageIcon, LayoutDashboard, LogOut, ImageDown, Tag , VideoIcon , BaggageClaim } from "lucide-react";
 import Link from "next/link";
 
 export default function Sidebar() {
@@ -9,10 +9,15 @@ export default function Sidebar() {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
 
-  const handleLogout = () => {
-    // localStorage.removeItem("token");
+  const handleLogout = async () => {
+  try {
+    await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/admin/logout`, { method: "POST" , credentials: "include"});
     router.push("/login");
-  };
+  } catch (error) {
+    console.error("Logout failed:", error);
+  }
+};
+
 
   const navItems = [
     {
@@ -23,7 +28,7 @@ export default function Sidebar() {
     {
       href: "/admin/product",
       label: "Product",
-      icon: <FolderOpen className="h-5 w-5" />,
+      icon: <BaggageClaim className="h-5 w-5" />,
     },
     {
       href: "/admin/category",
