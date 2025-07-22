@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
-import { Menu, X, FolderOpen, Globe, ImageIcon, LayoutDashboard, LogOut, ImageDown, Tag } from "lucide-react";
+import { Menu, X, FolderOpen, Globe, ImageIcon, LayoutDashboard, LogOut, ImageDown, Tag , VideoIcon } from "lucide-react";
 import Link from "next/link";
 
 export default function Sidebar() {
@@ -41,6 +41,11 @@ export default function Sidebar() {
       icon: <Globe className="h-5 w-5" />,
     },
     {
+      href: "/admin/videogallery",
+      label: "Video Gallery ",
+      icon: <VideoIcon className="h-5 w-5" />,
+    },
+    {
       href: "/admin/imagegallery",
       label: "Photo Gallery ",
       icon: <ImageDown className="h-5 w-5" />,
@@ -56,7 +61,7 @@ export default function Sidebar() {
     <div className="relative">
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="lg:hidden fixed top-4 left-4 z-50 p-2 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-xl hover:from-blue-700 hover:to-indigo-700 transition-all duration-300 shadow-lg"
+        className="lg:hidden  top-4 left-4 z-50 p-2 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-xl hover:from-blue-700 hover:to-indigo-700 transition-all duration-300 shadow-lg"
         aria-label={isOpen ? "Close menu" : "Open menu"}
       >
         {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}

@@ -1,3 +1,5 @@
+
+
 "use client";
 import { useState, useCallback } from "react";
 import type React from "react";
@@ -6,7 +8,7 @@ import Image from "next/image";
 import { HeroSection } from "@/app/types";
 
 interface AddHeroSectionProps {
-  onSubmit: (heroSection: HeroSection) => Promise<void>;
+  onSubmit: (heroSection: HeroSection, imageFile?: File) => Promise<void>;
   onClose: () => void;
   isLoading: boolean;
 }
@@ -16,9 +18,9 @@ export default function AddHeroSection({ onSubmit, onClose, isLoading }: AddHero
     _id: "",
     title: "",
     subtitle: "",
-
     imageUrl: null,
   });
+  const [imageFile, setImageFile] = useState<File | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<{ [key: string]: string }>({});
 
@@ -37,6 +39,7 @@ export default function AddHeroSection({ onSubmit, onClose, isLoading }: AddHero
   const handleImageChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
+      setImageFile(file);
       const reader = new FileReader();
       reader.onload = (e) => {
         setFormData((prev) => ({
@@ -57,11 +60,11 @@ export default function AddHeroSection({ onSubmit, onClose, isLoading }: AddHero
     if (!formData.subtitle.trim()) {
       errors.subtitle = "Subtitle is required.";
     }
-    if (!formData.imageUrl) {
+    if (!imageFile && !formData.imageUrl) {
       errors.imageUrl = "Image is required.";
     }
     return errors;
-  }, [formData]);
+  }, [formData, imageFile]);
 
   const handleSubmit = useCallback(
     async (e: React.FormEvent) => {
@@ -73,20 +76,20 @@ export default function AddHeroSection({ onSubmit, onClose, isLoading }: AddHero
       }
       setError(null);
       try {
-        await onSubmit({ ...formData, _id: `temp-${Date.now()}` });
+        await onSubmit({ ...formData, _id: `temp-${Date.now()}` }, imageFile || undefined);
         setFormData({
           _id: "",
           title: "",
           subtitle: "",
-       
           imageUrl: null,
         });
+        setImageFile(null);
         onClose();
       } catch (err: unknown) {
         setError(err instanceof Error ? err.message : "Failed to create hero section.");
       }
     },
-    [formData, onSubmit, onClose, validateForm],
+    [formData, imageFile, onSubmit, onClose, validateForm],
   );
 
   return (
@@ -109,7 +112,12 @@ export default function AddHeroSection({ onSubmit, onClose, isLoading }: AddHero
       <form onSubmit={handleSubmit} className="space-y-8 flex-grow">
         {error && (
           <div className="bg-red-50 border border-red-200 text-red-700 p-4 rounded-xl flex items-center">
-            <svg className="h-5 w-5 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg
+              className="h-5 w-5 mr-3 flex-shrink-0"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
               <path
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -123,11 +131,13 @@ export default function AddHeroSection({ onSubmit, onClose, isLoading }: AddHero
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           <div className="space-y-6">
-            <h3 className="text-xl font-semibold text-gray-900 border-b border-gray-200 pb-3">Content Information</h3>
+            <h3 className="text-xl font-semibold text-gray-900 border-b border-gray-200 pb-3">
+              Content Information
+            </h3>
 
             <div>
               <label htmlFor="title" className="block text-sm font-semibold text-gray-700 mb-3">
-                Title 
+                Title *
               </label>
               <input
                 id="title"
@@ -144,7 +154,7 @@ export default function AddHeroSection({ onSubmit, onClose, isLoading }: AddHero
 
             <div>
               <label htmlFor="subtitle" className="block text-sm font-semibold text-gray-700 mb-3">
-                Subtitle 
+                Subtitle *
               </label>
               <textarea
                 id="subtitle"
@@ -156,10 +166,10 @@ export default function AddHeroSection({ onSubmit, onClose, isLoading }: AddHero
                 placeholder="Enter hero section subtitle"
                 required
               />
-              {fieldErrors.subtitle && <p className="text-red-600 text-sm mt-2">{fieldErrors.subtitle}</p>}
+              {fieldErrors.subtitle && (
+                <p className="text-red-600 text-sm mt-2">{fieldErrors.subtitle}</p>
+              )}
             </div>
-
-           
           </div>
 
           <div className="space-y-6">
@@ -167,53 +177,58 @@ export default function AddHeroSection({ onSubmit, onClose, isLoading }: AddHero
 
             <div>
               <label htmlFor="image" className="block text-sm font-semibold text-gray-700 mb-3">
-                Hero Image 
+                Hero Image *
               </label>
               <div className="border-2 border-dashed border-gray-300 rounded-xl p-6 text-center hover:border-blue-400 transition-colors">
-                {formData.imageUrl ? (
-                  <div className="space-y-4">
-                    <Image
-                      src={formData.imageUrl || "/placeholder.svg"}
-                      alt="Preview"
-                      width={192}
-                      height={192}
-                      className="max-h-48 mx-auto rounded-lg shadow-md object-cover"
-                      unoptimized
-                    />
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setFormData((prev) => ({ ...prev, imageUrl: null }));
-                      }}
-                      className="text-red-600 hover:text-red-800 text-sm font-medium"
+                <div className="space-y-4">
+                  <div>
+                    <label
+                      htmlFor="image"
+                      className="cursor-pointer text-blue-600 hover:text-blue-800 font-medium"
                     >
-                      Remove Image
-                    </button>
+                      Choose Image
+                    </label>
+                    <p className="text-gray-500 text-sm mt-1">PNG, JPG, GIF up to 10MB</p>
+                    <input
+                      id="image"
+                      name="image"
+                      type="file"
+                      accept="image/*"
+                      onChange={handleImageChange}
+                      className="hidden"
+                    />
                   </div>
-                ) : (
-                  <div className="space-y-4">
-                    <Upload className="h-12 w-12 text-gray-400 mx-auto" />
-                    <div>
-                      <label
-                        htmlFor="image"
-                        className="cursor-pointer text-blue-600 hover:text-blue-800 font-medium"
+                  {formData.imageUrl ? (
+                    <div className="space-y-4">
+                      <Image
+                        src={formData.imageUrl || "/placeholder.svg"}
+                        alt="Preview"
+                        width={192}
+                        height={192}
+                        className="max-h-48 mx-auto rounded-lg shadow-md object-cover"
+                        unoptimized
+                      />
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setFormData((prev) => ({ ...prev, imageUrl: null }));
+                          setImageFile(null);
+                        }}
+                        className="text-red-600 hover:text-red-800 text-sm font-medium"
                       >
-                        Click to upload
-                      </label>
-                      <p className="text-gray-500 text-sm mt-1">PNG, JPG, GIF up to 10MB</p>
+                        Remove Image
+                      </button>
                     </div>
-                  </div>
-                )}
-                <input
-                  id="image"
-                  name="image"
-                  type="file"
-                  accept="image/*"
-                  onChange={handleImageChange}
-                  className="hidden"
-                />
+                  ) : (
+                    <div className="flex items-center justify-center">
+                      <Upload className="h-12 w-12 text-gray-400 mx-auto" />
+                    </div>
+                  )}
+                </div>
               </div>
-              {fieldErrors.imageUrl && <p className="text-red-600 text-sm mt-2">{fieldErrors.imageUrl}</p>}
+              {fieldErrors.imageUrl && (
+                <p className="text-red-600 text-sm mt-2">{fieldErrors.imageUrl}</p>
+              )}
             </div>
           </div>
         </div>

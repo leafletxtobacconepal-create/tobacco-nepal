@@ -1,18 +1,27 @@
-"use client"
-import AddHeroSection from "./addherosection"
-import EditHeroSection from "./editherosection"
-import type { HeroSection } from "../../../src/app/types"
+
+
+
+"use client";
+import AddHeroSection from "./addherosection";
+import EditHeroSection from "./editherosection";
+import type { HeroSection } from "../../../src/app/types";
 
 interface HeroSectionFormProps {
-  isOpen: boolean
-  onClose: () => void
-  onSubmit: (heroSection: HeroSection, imageFile?: File) => Promise<void>
-  initialHeroSection?: HeroSection
-  isLoading: boolean
+  isOpen: boolean;
+  onClose: () => void;
+  onSubmit: (heroSection: HeroSection, imageFile?: File) => Promise<void>;
+  initialHeroSection?: HeroSection;
+  isLoading: boolean;
 }
 
-export default function HeroSectionForm({ isOpen, onClose, onSubmit, initialHeroSection, isLoading }: HeroSectionFormProps) {
-  if (!isOpen) return null
+export default function HeroSectionForm({
+  isOpen,
+  onClose,
+  onSubmit,
+  initialHeroSection,
+  isLoading,
+}: HeroSectionFormProps) {
+  if (!isOpen) return null;
 
   return (
     <div
@@ -35,10 +44,14 @@ export default function HeroSectionForm({ isOpen, onClose, onSubmit, initialHero
               isLoading={isLoading}
             />
           ) : (
-            <AddHeroSection onSubmit={onSubmit} onClose={onClose} isLoading={isLoading} />
+            <AddHeroSection
+              onSubmit={onSubmit}
+              onClose={onClose}
+              isLoading={isLoading}
+            />
           )}
         </div>
       </div>
     </div>
-  )
+  );
 }

@@ -1,3 +1,7 @@
+
+
+
+
 "use client";
 import { useState, useEffect, useCallback } from "react";
 import { useRouter } from "next/navigation";
@@ -30,7 +34,7 @@ export default function HeroSectionPage() {
       const response = await fetch(`${apiUrl}/api/hero/section`, {
         method: "GET",
         headers: getAuthHeaders(),
-next: { revalidate: 60 } ,
+        next: { revalidate: 60 },
         credentials: "include",
       });
 
@@ -80,7 +84,6 @@ next: { revalidate: 60 } ,
   }, [isAuthenticated, router]);
 
   useEffect(() => {
-    
     setIsAuthenticated(true);
     fetchData();
   }, [router, fetchData]);
@@ -124,13 +127,14 @@ next: { revalidate: 60 } ,
         if (!apiUrl) {
           throw new Error("API URL is not defined");
         }
-        
+
         const formData = new FormData();
         formData.append("title", heroSection.title);
         formData.append("subtitle", heroSection.subtitle);
-        if (imageFile) formData.append("image", imageFile);
-        else if (editingHeroSection && editingHeroSection.imageUrl) {
-          formData.append("imageUrl", editingHeroSection.imageUrl);
+        if (imageFile) {
+          formData.append("image", imageFile);
+        } else if (editingHeroSection && heroSection.imageUrl && !heroSection.imageUrl.includes("placeholder")) {
+          formData.append("imageUrl", heroSection.imageUrl);
         }
 
         const url = editingHeroSection
@@ -152,7 +156,9 @@ next: { revalidate: 60 } ,
 
         if (!response.ok) {
           const errorData = await response.json().catch(() => ({}));
-          throw new Error(errorData.message || `Failed to ${editingHeroSection ? "update" : "create"} hero section.`);
+          throw new Error(
+            errorData.msg || `Failed to ${editingHeroSection ? "update" : "create"} hero section.`,
+          );
         }
 
         await fetchData();
@@ -160,7 +166,9 @@ next: { revalidate: 60 } ,
         setHeroSections((prev) =>
           editingHeroSection
             ? prev.map((s) =>
-                s._id === editingHeroSection._id ? heroSections.find((orig) => orig._id === editingHeroSection._id) || s : s,
+                s._id === editingHeroSection._id
+                  ? heroSections.find((orig) => orig._id === editingHeroSection._id) || s
+                  : s,
               )
             : prev.filter((s) => s._id !== tempId),
         );
@@ -222,7 +230,12 @@ next: { revalidate: 60 } ,
       <div className="max-w-7xl mx-auto px-6 py-8">
         {error && (
           <div className="bg-red-50 border border-red-200 text-red-700 p-4 rounded-xl mb-6 flex items-center shadow-sm">
-            <svg className="h-5 w-5 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg
+              className="h-5 w-5 mr-3 flex-shrink-0"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
               <path
                 strokeLinecap="round"
                 strokeLinejoin="round"
