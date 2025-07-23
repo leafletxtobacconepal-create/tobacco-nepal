@@ -1,30 +1,33 @@
 
-// import { NextResponse } from "next/server";
-// import type { NextRequest } from "next/server";
+import { NextResponse } from "next/server";
+import type { NextRequest } from "next/server";
+import { parse } from "cookie";
 
-// export function middleware(request: NextRequest) {
-//   const token = request.cookies.get("adminToken")?.value;
+export function middleware(request: NextRequest) {
+  const cookieHeader = request.headers.get("cookie") || "";
+  const cookies = parse(cookieHeader);
+  const token = cookies["adminToken"];
 
-//   const isAdminRoute = request.nextUrl.pathname.startsWith("/admin");
+  const isAdminRoute = request.nextUrl.pathname.startsWith("/admin");
 
-//   if (isAdminRoute && !token) {
+  if (isAdminRoute && !token) {
+    return NextResponse.redirect(new URL("/login", request.url));
+  }
 
-//     return NextResponse.redirect(new URL("/login", request.url));
-//   }
+  return NextResponse.next();
+}
 
-//   return NextResponse.next();
-// }
+export const config = {
+  matcher: ["/admin/:path*"],
+};
 
-
-// export const config = {
-//   matcher: ["/admin/:path*"],
-// };
 
 
 // import { NextResponse } from 'next/server';
 // import type { NextRequest } from 'next/server';
+// import middleware from "next-auth/middleware";
 
-// export async function middleware(request: NextRequest) {
+//  export async function middleware(request: NextRequest) {
 //   const token = request.cookies.get('adminToken')?.value;
 //   console.log('Middleware: Path =', request.nextUrl.pathname, 'adminToken =', token || 'not found');
 
@@ -66,8 +69,8 @@
 
 
 
-const middleware = () => {
+// const middleware = () => {
  
-}
+// }
 
-export default middleware
+// export default middleware
