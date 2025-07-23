@@ -609,7 +609,7 @@ export default async function ProductPage({ searchParams }: ProductPageProps) {
       method: "GET",
       headers: { "Content-Type": "application/json" },
  
-      next: { revalidate: 60 }
+      cache: 'no-store'
     });
 
     if (!categoryResponse.ok) throw new Error(`Failed to fetch categories: ${categoryResponse.statusText}`);

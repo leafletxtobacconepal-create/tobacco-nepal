@@ -34,7 +34,7 @@ export default function VideoGalleryPage() {
       const response = await fetch(`${apiUrl}/api/video`, {
         method: "GET",
         headers: getAuthHeaders(),
-        next: { revalidate: 60 },
+        cache: 'no-store',
         credentials: "include",
       });
 

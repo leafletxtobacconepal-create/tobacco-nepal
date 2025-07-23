@@ -14,7 +14,7 @@ async function fetchProducts(): Promise<Product[]> {
       headers: {
         'Content-Type': 'application/json',
       },
-      next: { revalidate: 60 }
+        cache: 'no-store'
 
     });
 
@@ -50,7 +50,7 @@ async function fetchImages(): Promise<ImageItem[]> {
       headers: {
         accept: 'application/json',
       },
-      next: { revalidate: 60 }
+  cache: 'no-store'
     });
 
     if (!response.ok) {
@@ -76,7 +76,7 @@ async function fetchVideos(): Promise<VideoItem[]> {
         'Content-Type': 'application/json',
         accept: 'application/json',
       },
-      next: { revalidate: 60 },
+      cache: 'no-store',
     });
 
     if (!response.ok) {
@@ -99,7 +99,7 @@ async function fetchStats(): Promise<GlobalReach | null> {
     const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/global/reach/stats`, {
       method: 'GET',
       headers: { 'Content-Type': 'application/json' },
-      next: { revalidate: 60 }
+        cache: 'no-store'
     });
 
     if (!response.ok) {
@@ -123,7 +123,7 @@ async function fetchHeroSection(): Promise<HeroSection | null> {
     const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/hero/section`, {
       method: 'GET',
       headers: { 'Content-Type': 'application/json' },
-      next: { revalidate: 60 }
+     cache: 'no-store'
     });
 
     if (!response.ok) {

@@ -42,7 +42,7 @@ export default function BrandsPage() {
     const response = await fetch(`${apiUrl}/api/brands`, {
       method: "GET",
       headers: getAuthHeaders(),
-    next: { revalidate: 60 } ,
+  cache: 'no-store' ,
       credentials: "include",
     });
 

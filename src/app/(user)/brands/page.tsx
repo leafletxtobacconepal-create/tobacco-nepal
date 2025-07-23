@@ -8,7 +8,7 @@ async function fetchBrands(): Promise<Brand[]> {
       headers: {
         accept: 'application/json',
       },
-    next: { revalidate: 60 } ,
+     cache: 'no-store',
     });
 
     if (!response.ok) {

@@ -8,7 +8,7 @@ export default async function VideoGallery() {
   // Fetch videos
   try {
     const videosResponse = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/video`, {
-      next: { revalidate: 60 },
+  cache: 'no-store',
       headers: {
         accept: "application/json",
         Authorization: `Bearer ${process.env.API_TOKEN}`,
