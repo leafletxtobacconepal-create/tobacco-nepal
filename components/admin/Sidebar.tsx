@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
-import { Menu, X, FolderOpen, Globe, ImageIcon, LayoutDashboard, LogOut, ImageDown, Tag , VideoIcon , BaggageClaim } from "lucide-react";
+import { Menu, X, FolderOpen, Globe, ImageIcon, LayoutDashboard, LogOut, ImageDown, Tag, VideoIcon, BaggageClaim } from "lucide-react";
 import Link from "next/link";
 
 export default function Sidebar() {
@@ -10,13 +10,14 @@ export default function Sidebar() {
   const [isOpen, setIsOpen] = useState(false);
 
   const handleLogout = async () => {
-  try {
-    await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/admin/logout`, { method: "POST" , credentials: "include"});
-    router.push("/login");
-  } catch (error) {
-    console.error("Logout failed:", error);
-  }
-};
+    try {
+      await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/admin/logout`, { method: "POST", credentials: "include" });
+      router.push("/login");
+      router.refresh();
+    } catch (error) {
+      console.error("Logout failed:", error);
+    }
+  };
 
 
   const navItems = [
