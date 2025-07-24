@@ -54,10 +54,11 @@ export default function HeroSectionPage() {
       const sectionsArray = Array.isArray(data)
         ? data
         : Array.isArray(data.data)
-        ? data.data
-        : data.data && typeof data.data === "object" && !Array.isArray(data.data)
-        ? [data.data]
-        : [];
+          ? data.data
+          : data.data && typeof data.data === "object" && !Array.isArray(data.data)
+            ? [data.data]
+            : [];
+
 
       const validSections = sectionsArray
         .filter(
