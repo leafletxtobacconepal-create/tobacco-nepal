@@ -352,3 +352,366 @@ export default function BrandsPage() {
     </div>
   )
 }
+
+
+// import { redirect } from "next/navigation";
+// import Image from "next/image";
+// import { Plus, Pencil, ImageIcon, XCircle } from "lucide-react";
+// import BrandForm from "../../../../../components/admin/brands/BrandForm";
+// import DeleteButton from "../../../../../components/admin/brands/DeleteButton";
+// import { Brand } from "../../../types";
+
+// interface BrandsPageProps {
+//   searchParams: { open?: string; editId?: string };
+// }
+
+// async function fetchBrands() {
+//   const apiUrl = process.env.NEXT_PUBLIC_API_URL;
+//   if (!apiUrl) {
+//     throw new Error("API URL is not defined");
+//   }
+
+//   const response = await fetch(`${apiUrl}/api/brands`, {
+//     method: "GET",
+//     headers: { "Content-Type": "application/json" },
+//     credentials: "include",
+//     cache: "no-store",
+//   });
+
+//   if (response.status === 401) {
+//     redirect("/login");
+//   }
+
+//   if (!response.ok) {
+//     const errorText = await response.text();
+//     throw new Error(`Failed to fetch brands: ${errorText}`);
+//   }
+
+//   const data = await response.json();
+//   const brandsArray = Array.isArray(data.data) ? data.data : [];
+//   return brandsArray.filter(
+//     (item: unknown): item is Brand =>
+//       typeof item === "object" &&
+//       item !== null &&
+//       "_id" in item &&
+//       "title" in item &&
+//       "brandImage" in item &&
+//       typeof item.brandImage === "object" &&
+//       item.brandImage !== null &&
+//       "secure_url" in item.brandImage
+//   );
+// }
+
+// async function fetchBrandById(id: string) {
+//   const apiUrl = process.env.NEXT_PUBLIC_API_URL;
+//   if (!apiUrl) {
+//     throw new Error("API URL is not defined");
+//   }
+
+//   const response = await fetch(`${apiUrl}/api/brands/${id}`, {
+//     method: "GET",
+//     headers: { "Content-Type": "application/json" },
+//     credentials: "include",
+//     cache: "no-store",
+//   });
+
+//   if (response.status === 401) {
+//     redirect("/login");
+//   }
+
+//   if (!response.ok) {
+//     throw new Error("Failed to fetch brand for editing.");
+//   }
+
+//   const data = await response.json();
+//   return data.data as Brand;
+// }
+
+// export const dynamic = "force-dynamic";
+
+// export default async function BrandsPage({ searchParams }: BrandsPageProps) {
+//   let brands: Brand[] = [];
+//   let error: string | null = null;
+//   let editingBrand: Brand | undefined;
+
+//   try {
+//     brands = await fetchBrands();
+
+//     if (searchParams.editId) {
+//       editingBrand = await fetchBrandById(searchParams.editId);
+//     }
+//   } catch (err) {
+//     error = err instanceof Error ? err.message : "Failed to load brands.";
+//     brands = [];
+//   }
+
+//   // Safely handle searchParams.open
+//   const isPopupOpen = searchParams.open === "true" || false;
+
+  
+//   return (
+//     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50">
+//       <div className="bg-white shadow-sm border-b border-gray-200">
+//         <div className="max-w-7xl mx-auto px-6 py-8">
+//           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+//             <div>
+//               <h1 className="text-4xl font-bold bg-gradient-to-r from-gray-900 via-blue-800 to-indigo-900 bg-clip-text text-transparent">
+//                 Brand Management
+//               </h1>
+//               <p className="text-gray-600 mt-2 text-lg">Manage your brand logos and details</p>
+//             </div>
+//             <div className="flex gap-4">
+//               <a
+//                 href="/admin/brands?open=true"
+//                 className="flex items-center gap-3 px-6 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-xl hover:from-blue-700 hover:to-indigo-700 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105 font-semibold"
+//                 aria-label="Add new brand"
+//               >
+//                 <Plus className="h-5 w-5" />
+//                 Add New Brand
+//               </a>
+//             </div>
+//           </div>
+//         </div>
+//       </div>
+//       <div className="max-w-7xl mx-auto px-6 py-8">
+//         {error && (
+//           <div className="bg-red-50 border border-red-200 text-red-700 p-4 rounded-xl mb-6 flex items-center shadow-sm">
+//             <XCircle className="h-5 w-5 mr-3 flex-shrink-0" />
+//             <span className="font-medium">{error}</span>
+//           </div>
+//         )}
+//         <div className="bg-white rounded-2xl shadow-xl border border-gray-200 overflow-hidden">
+//           <div className="px-6 py-4 bg-gradient-to-r from-gray-50 to-blue-50 border-b border-gray-200">
+//             <h2 className="text-xl font-bold text-gray-900">Brand List</h2>
+//             <p className="text-gray-600 text-sm mt-1">Browse and manage all brands</p>
+//           </div>
+//           <div className="p-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+//             {brands.length > 0 ? (
+//               brands.map((brand, index) => (
+//                 <div
+//                   key={brand._id}
+//                   className="bg-white rounded-xl shadow-md overflow-hidden transform hover:scale-105 transition-all duration-200 group"
+//                   style={{ animationDelay: `${index * 50}ms` }}
+//                 >
+//                   <div className="relative w-full h-48 bg-white flex items-center justify-center overflow-hidden">
+//                     <Image
+//                       src={brand.brandImage.secure_url}
+//                       alt={brand.title || "Brand Image"}
+//                       fill
+//                       style={{ objectFit: "contain" }}
+//                       className="transition-transform duration-300 group-hover:scale-110 border-0"
+//                     />
+//                   </div>
+//                   <div className="p-4 space-y-2">
+//                     <p className="text-sm font-semibold text-gray-800 line-clamp-2">{brand.title}</p>
+//                     <div className="pt-2 flex gap-2">
+//                       <a
+//                         href={`/admin/brands?open=true&editId=${brand._id}`}
+//                         className="flex-1 flex items-center justify-center gap-2 px-4 py-2 text-blue-600 hover:text-blue-800 rounded-lg bg-blue-50 hover:bg-blue-100 transition-all duration-200 shadow-sm hover:shadow-md"
+//                         title="Edit brand details"
+//                         aria-label="Edit brand details"
+//                       >
+//                         <Pencil className="h-4 w-4" />
+//                         Edit
+//                       </a>
+//                       <DeleteButton brandId={brand._id} />
+//                     </div>
+//                   </div>
+//                 </div>
+//               ))
+//             ) : (
+//               <div className="col-span-full text-center py-16">
+//                 <ImageIcon className="h-16 w-16 text-gray-300 mx-auto mb-4" />
+//                 <h3 className="text-xl font-semibold text-gray-600 mb-2">No brands found</h3>
+//                 <p className="text-gray-500 mb-6">Get started by adding your first brand.</p>
+//                 <a
+//                   href="/admin/brands?open=true"
+//                   className="inline-flex items-center gap-2 px-6 py-3 bg-blue-600 text-white rounded-xl hover:bg-blue-700 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105 font-semibold"
+//                 >
+//                   <Plus className="h-5 w-5" />
+//                   Add Your First Brand
+//                 </a>
+//               </div>
+//             )}
+//           </div>
+//         </div>
+//       </div>
+//       {isPopupOpen && (
+//         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+//           <div className="bg-white rounded-2xl shadow-2xl max-w-2xl w-full mx-auto p-8 max-h-[90vh] overflow-y-auto">
+//             <BrandForm
+//               isOpen={isPopupOpen}
+//               onCloseUrl="/admin/brands"
+//               initialBrand={editingBrand}
+//             />
+
+            
+//           </div>
+//         </div>
+//       )}
+//     </div>
+//   );
+// }
+
+// import { redirect } from "next/navigation";
+// import Image from "next/image";
+// import { Plus, ImageIcon, Pencil, XCircle } from "lucide-react";
+// import DeleteButton from "../../../../../components/admin/brands/DeleteButton";
+// import BrandForm from "../../../../../components/admin/brands/BrandForm";
+// import { Brand } from "../../../types";
+
+// interface BrandsPageProps {
+//   searchParams: Promise<{ open?: string }>;
+// }
+
+// async function fetchBrands() {
+//   const apiUrl = process.env.NEXT_PUBLIC_API_URL;
+//   if (!apiUrl) {
+//     throw new Error("API URL is not defined");
+//   }
+
+//   const response = await fetch(`${apiUrl}/api/brands`, {
+//     method: "GET",
+//     headers: { "Content-Type": "application/json" },
+//     credentials: "include",
+//     cache: "no-store",
+//   });
+
+//   if (response.status === 401) {
+//     redirect("/login");
+//   }
+
+//   if (!response.ok) {
+//     const errorText = await response.text();
+//     throw new Error(`Failed to fetch brands: ${errorText}`);
+//   }
+
+//   const data = await response.json();
+//   const brandsArray = Array.isArray(data.data) ? data.data : [];
+//   return brandsArray.filter(
+//     (item: unknown): item is Brand =>
+//       typeof item === "object" &&
+//       item !== null &&
+//       "_id" in item &&
+//       "title" in item &&
+//       "brandImage" in item &&
+//       typeof item.brandImage === "object" &&
+//       item.brandImage !== null &&
+//       "secure_url" in item.brandImage
+//   );
+// }
+
+// export const dynamic = "force-dynamic";
+
+// export default async function BrandsPage({ searchParams }: BrandsPageProps) {
+//   let brands: Brand[] = [];
+//   let error: string | null = null;
+
+//   const resolvedSearchParams = await searchParams;
+
+//   try {
+//     brands = await fetchBrands();
+//   } catch (err) {
+//     error = err instanceof Error ? err.message : "Failed to load brands.";
+//     brands = [];
+//   }
+
+//   const isPopupOpen = resolvedSearchParams.open === "true";
+
+//   return (
+//     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50">
+//       <div className="bg-white shadow-sm border-b border-gray-200">
+//         <div className="max-w-7xl mx-auto px-6 py-8">
+//           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+//             <div>
+//               <h1 className="text-4xl font-bold bg-gradient-to-r from-gray-900 via-blue-800 to-indigo-900 bg-clip-text text-transparent">
+//                 Brand Management
+//               </h1>
+//               <p className="text-gray-600 mt-2 text-lg">Manage your brand logos and details</p>
+//             </div>
+//             <div className="flex gap-4">
+//               <a
+//                 href="/admin/brands?open=true"
+//                 className="flex items-center gap-3 px-6 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-xl hover:from-blue-700 hover:to-indigo-700 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105 font-semibold"
+//                 aria-label="Add new brand"
+//               >
+//                 <Plus className="h-5 w-5" />
+//                 Add New Brand
+//               </a>
+//             </div>
+//           </div>
+//         </div>
+//       </div>
+//       <div className="max-w-7xl mx-auto px-6 py-8">
+//         {error && (
+//           <div className="bg-red-50 border border-red-200 text-red-700 p-4 rounded-xl mb-6 flex items-center shadow-sm">
+//             <XCircle className="h-5 w-5 mr-3 flex-shrink-0" />
+//             <span className="font-medium">{error}</span>
+//           </div>
+//         )}
+//         <div className="bg-white rounded-2xl shadow-xl border border-gray-200 overflow-hidden">
+//           <div className="px-6 py-4 bg-gradient-to-r from-gray-50 to-blue-50 border-b border-gray-200">
+//             <h2 className="text-xl font-bold text-gray-900">Brand List</h2>
+//             <p className="text-gray-600 text-sm mt-1">Browse and manage all brands</p>
+//           </div>
+//           <div className="p-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+//             {brands.length > 0 ? (
+//               brands.map((brand, index) => (
+//                 <div
+//                   key={brand._id}
+//                   className="bg-white rounded-xl shadow-md overflow-hidden transform hover:scale-105 transition-all duration-200 group"
+//                   style={{ animationDelay: `${index * 50}ms` }}
+//                 >
+//                   <div className="relative w-full h-48 bg-white flex items-center justify-center overflow-hidden">
+//                     <Image
+//                       src={brand.brandImage.secure_url}
+//                       alt={brand.title || "Brand Image"}
+//                       fill
+//                       style={{ objectFit: "contain" }}
+//                       className="transition-transform duration-300 group-hover:scale-110 border-0"
+//                     />
+//                   </div>
+//                   <div className="p-4 space-y-2">
+//                     <p className="text-sm font-semibold text-gray-800 line-clamp-2">{brand.title}</p>
+//                     <div className="pt-2 flex gap-2">
+//                       <a
+//                         href={`/admin/brands/${brand._id}`}
+//                         className="flex-1 flex items-center justify-center gap-2 px-4 py-2 text-blue-600 hover:text-blue-800 rounded-lg bg-blue-50 hover:bg-blue-100 transition-all duration-200 shadow-sm hover:shadow-md"
+//                         title="Edit brand details"
+//                         aria-label="Edit brand details"
+//                       >
+//                         <Pencil className="h-4 w-4" />
+//                         Edit
+//                       </a>
+//                       <DeleteButton brandId={brand._id} />
+//                     </div>
+//                   </div>
+//                 </div>
+//               ))
+//             ) : (
+//               <div className="col-span-full text-center py-16">
+//                 <ImageIcon className="h-16 w-16 text-gray-300 mx-auto mb-4" />
+//                 <h3 className="text-xl font-semibold text-gray-600 mb-2">No brands found</h3>
+//                 <p className="text-gray-500 mb-6">Get started by adding your first brand.</p>
+//                 <a
+//                   href="/admin/brands?open=true"
+//                   className="inline-flex items-center gap-2 px-6 py-3 bg-blue-600 text-white rounded-xl hover:bg-blue-700 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105 font-semibold"
+//                 >
+//                   <Plus className="h-5 w-5" />
+//                   Add Your First Brand
+//                 </a>
+//               </div>
+//             )}
+//           </div>
+//         </div>
+//       </div>
+//       {isPopupOpen && (
+//         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+//           <div className="bg-white rounded-2xl shadow-2xl max-w-2xl w-full mx-auto p-8 max-h-[90vh] overflow-y-auto">
+//             <BrandForm isOpen={isPopupOpen} onCloseUrl="/admin/brands" />
+//           </div>
+//         </div>
+//       )}
+//     </div>
+//   );
+// }

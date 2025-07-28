@@ -1,52 +1,82 @@
-// frontend: middleware.ts
-import { NextResponse } from 'next/server';
-import type { NextRequest } from 'next/server';
 
-export async function middleware(request: NextRequest) {
-  const token = request.cookies.get('adminToken')?.value;
-  const pathname = request.nextUrl.pathname;
+// import { NextResponse } from 'next/server';
+// import type { NextRequest } from 'next/server';
 
-  console.log('Middleware: Path =', pathname, 'adminToken =', token || 'not found');
+// export async function middleware(request: NextRequest) {
+//   const token = request.cookies.get('adminToken')?.value;
+//   const pathname = request.nextUrl.pathname;
 
-  // Allow access to /login
-  if (pathname === '/login') {
-    return NextResponse.next();
-  }
+//   console.log('Middleware: Path =', pathname, 'adminToken =', token || 'not found');
 
-  // Protect admin routes
-  const isAdminRoute = pathname.startsWith('/admin');
-  if (isAdminRoute && !token) {
-    console.log('Redirecting to /login: No adminToken found');
-    return NextResponse.redirect(new URL('/login', request.url));
-  }
+//   // Allow access to /login
+//   if (pathname === '/login') {
+//     return NextResponse.next();
+//   }
 
-  if (isAdminRoute && token) {
-    try {
-      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/vendor/verify`, {
-        method: 'GET',
-        headers: {
-          Cookie: `adminToken=${token}`,
-        },
-        credentials: 'include', // Ensure cookies are sent
-      });
+//   // Protect admin routes
+//   const isAdminRoute = pathname.startsWith('/admin');
+//   if (isAdminRoute && !token) {
+//     console.log('Redirecting to /login: No adminToken found');
+//     return NextResponse.redirect(new URL('/login', request.url));
+//   }
 
-      console.log('Verify response status:', response.status);
+//   if (isAdminRoute && token) {
+//     try {
+//       const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/admin/verify`, {
+//         method: 'GET',
+//         headers: {
+//           Cookie: `adminToken=${token}`,
+//         },
+//         credentials: 'include', // Ensure cookies are sent
+//       });
 
-      if (!response.ok) {
-        console.log('Redirecting to /login: Invalid adminToken');
-        return NextResponse.redirect(new URL('/login', request.url));
-      }
+//       console.log('Verify response status:', response.status);
 
-      return NextResponse.next();
-    } catch (error) {
-      console.error('Middleware: Token verification failed:', error);
-      return NextResponse.redirect(new URL('/login', request.url));
-    }
-  }
+//       if (!response.ok) {
+//         console.log('Redirecting to /login: Invalid adminToken');
+//         return NextResponse.redirect(new URL('/login', request.url));
+//       }
 
-  return NextResponse.next();
+//       return NextResponse.next();
+//     } catch (error) {
+//       console.error('Middleware: Token verification failed:', error);
+//       return NextResponse.redirect(new URL('/login', request.url));
+//     }
+//   }
+
+//   return NextResponse.next();
+// }
+
+// export const config = {
+//   matcher: ['/admin/:path*', '/login'],
+// };
+
+
+// import { NextResponse } from 'next/server';
+// import type { NextRequest } from 'next/server';
+
+// export async function middleware(request: NextRequest) {
+//   const token = request.cookies.get('adminToken')?.value;
+//   console.log('Cookie auth_token:', token); // Log the token value
+//   console.log('All cookies:', request.cookies.getAll()); // Log all cookies
+
+//   if (!token) {
+//     console.log('No token found, redirecting to /login');
+//     return NextResponse.redirect(new URL('/login', request.url));
+//   }
+
+//   return NextResponse.next();
+// }
+
+// export const config = {
+//   matcher: ['/admin/:path*'],
+// };
+
+
+
+
+const middleware = () => {
+  
 }
 
-export const config = {
-  matcher: ['/admin/:path*', '/login'],
-};
+export default middleware
