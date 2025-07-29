@@ -89,4 +89,22 @@ export interface GalleryImage {
   updatedAt: string;
 }
 
+export interface Blog {
+  _id: string;
+  title: string;
+  subtitle: string;
+  content: string;
+  coverImage: {
+    publicId: string;
+    secure_url: string;
+  };
+  images?: Array<{
+    publicId: string;
+    secure_url: string;
+    _id: string;
+  }>;
+  createdAt: string;
+  updatedAt: string;
+}
+
 

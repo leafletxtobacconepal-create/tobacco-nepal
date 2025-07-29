@@ -61,6 +61,11 @@ export default function Sidebar() {
       label: "Brand Management ",
       icon: <Tag className="h-5 w-5" />,
     },
+    {
+      href: "/admin/blog",
+      label: "Brand Management ",
+      icon: <Tag className="h-5 w-5" />,
+    },
   ];
 
   return (
