@@ -34,7 +34,7 @@ export default function CategoryPage() {
       const response = await fetch(`${apiUrl}/api/category`, {
         method: "GET",
         headers: getAuthHeaders(),
-       next: { revalidate: 60 } ,
+         cache: 'no-store' ,
         credentials: "include", 
       });
 

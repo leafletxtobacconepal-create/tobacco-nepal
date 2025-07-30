@@ -34,7 +34,7 @@ export default function VideoGalleryPage() {
       const response = await fetch(`${apiUrl}/api/video`, {
         method: "GET",
         headers: getAuthHeaders(),
-        next: { revalidate: 60 },
+        cache: 'no-store',
         credentials: "include",
       });
 
@@ -275,7 +275,7 @@ export default function VideoGalleryPage() {
                           className="absolute top-0 left-0 w-full h-full object-cover transition-transform duration-300 hover:scale-110"
                           muted
                           loop
-                          autoPlay
+              
                           playsInline
                         />
                       ) : (

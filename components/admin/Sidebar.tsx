@@ -3,21 +3,24 @@ import { useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import { Menu, X, FolderOpen, Globe, ImageIcon, LayoutDashboard, LogOut, ImageDown, Tag, VideoIcon, BaggageClaim } from "lucide-react";
 import Link from "next/link";
-
+import Cookies from "js-cookie";
 export default function Sidebar() {
   const router = useRouter();
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
 
-  const handleLogout = async () => {
+  const handleLogout = () => {
     try {
-      await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/admin/logout`, { method: "POST", credentials: "include" });
+  
+      Cookies.remove("adminToken", { path: "/" });
+
       router.push("/login");
       router.refresh();
     } catch (error) {
       console.error("Logout failed:", error);
     }
   };
+
 
 
   const navItems = [
@@ -58,6 +61,11 @@ export default function Sidebar() {
     },
     {
       href: "/admin/brands",
+      label: "Brand Management ",
+      icon: <Tag className="h-5 w-5" />,
+    },
+    {
+      href: "/admin/blog",
       label: "Brand Management ",
       icon: <Tag className="h-5 w-5" />,
     },

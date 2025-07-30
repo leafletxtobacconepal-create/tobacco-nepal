@@ -28,10 +28,10 @@ export default function Dashboard() {
 
         
         const [categoriesRes, productsRes, globalReachRes, heroSectionsRes] = await Promise.all([
-          fetch(`${apiUrl}/api/category`, { next: { revalidate: 60 } }),
-          fetch(`${apiUrl}/api/product`, { next: { revalidate: 60 } }),
-          fetch(`${apiUrl}/api/global-reach`, { next: { revalidate: 60 } }),
-          fetch(`${apiUrl}/api/hero-section`, { next: { revalidate: 60 } }),
+          fetch(`${apiUrl}/api/category`,  {   cache: 'no-store' } ),
+          fetch(`${apiUrl}/api/product`,  {   cache: 'no-store' }),
+          fetch(`${apiUrl}/api/global-reach`,   {   cache: 'no-store' }),
+          fetch(`${apiUrl}/api/hero-section`, {   cache: 'no-store' }),
         ]);
 
         if (!categoriesRes.ok || !productsRes.ok || !globalReachRes.ok || !heroSectionsRes.ok) {

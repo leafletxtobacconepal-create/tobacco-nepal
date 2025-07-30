@@ -1,8 +1,12 @@
+
+
+
 "use client";
 
 import { useState, useCallback, useEffect } from "react";
 import type React from "react";
 import { Loader2, Plus, X } from "lucide-react";
+import Image from "next/image";
 import type { ImageItem, Category } from "@/app/types";
 
 interface ImageGalleryFormProps {
@@ -26,6 +30,7 @@ export default function ImageGalleryForm({
   const [category, setCategory] = useState(initialImageGalleryItem?.category || "");
   const [categories, setCategories] = useState<Category[]>([]);
   const [loadingCategories, setLoadingCategories] = useState(true);
+  const [previewUrl, setPreviewUrl] = useState<string | null>(initialImageGalleryItem?.image.secureUrl || null);
   const [error, setError] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<{ [key: string]: string }>({});
 
@@ -59,6 +64,7 @@ export default function ImageGalleryForm({
       setCaption(initialImageGalleryItem?.caption || "");
       setIsFeatured(initialImageGalleryItem?.isFeatured || false);
       setCategory(initialImageGalleryItem?.category || "");
+      setPreviewUrl(initialImageGalleryItem?.image.secureUrl || null);
       setError(null);
       setFieldErrors({});
     }
@@ -66,7 +72,9 @@ export default function ImageGalleryForm({
 
   const handleFileChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files[0]) {
-      setImageFile(e.target.files[0]);
+      const file = e.target.files[0];
+      setImageFile(file);
+      setPreviewUrl(URL.createObjectURL(file));
       setFieldErrors((prev) => ({ ...prev, image: "" }));
     }
   }, []);
@@ -88,7 +96,6 @@ export default function ImageGalleryForm({
   const validateForm = useCallback(() => {
     const errors: { [key: string]: string } = {};
 
-    // Image is required only for POST (new image), not for PUT (edit)
     if (!initialImageGalleryItem && !imageFile) {
       errors.image = "Image file is required for new uploads.";
     }
@@ -170,7 +177,7 @@ export default function ImageGalleryForm({
           <div className="space-y-4">
             <div>
               <label htmlFor="image" className="block text-sm font-semibold text-gray-700 mb-3">
-                Image File 
+                Image File
               </label>
               <input
                 id="image"
@@ -182,20 +189,22 @@ export default function ImageGalleryForm({
                 required={!initialImageGalleryItem}
               />
               {fieldErrors.image && <p className="text-red-600 text-sm mt-2">{fieldErrors.image}</p>}
-              {initialImageGalleryItem && (
-                <p className="text-sm text-gray-500 mt-2">
-                  Current image:{" "}
-                  <a
-                    href={initialImageGalleryItem.image.secureUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-blue-600 hover:underline"
-                  >
-                    View Image
-                  </a>
-                  <br />
+              {previewUrl && (
+                <div className="mt-4">
+                  <p className="text-sm font-semibold text-gray-700 mb-2">Current Image:</p>
+                  <div className="relative w-full bg-white rounded-xl overflow-hidden">
+                    <div className="relative w-full h-64 flex items-center justify-center">
+                      <Image
+                        src={previewUrl}
+                        alt="Image preview"
+                        fill
+                        style={{ objectFit: "contain" }}
+                        className="rounded-xl"
+                      />
+                    </div>
                 
-                </p>
+                  </div>
+                </div>
               )}
             </div>
             <div>
@@ -220,7 +229,7 @@ export default function ImageGalleryForm({
               </label>
               {loadingCategories ? (
                 <div className="w-full p-4 border border-gray-300 rounded-xl bg-gray-50 text-gray-500 flex items-center gap-2">
-                  <Loader2 className="h-4 w-4 animate-spin" />_loading categories...
+                  <Loader2 className="h-4 w-4 animate-spin" /> Loading categories...
                 </div>
               ) : (
                 <select
