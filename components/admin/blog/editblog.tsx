@@ -2,12 +2,8 @@
 import { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import { Loader2, Save, X } from "lucide-react";
-import { EditorContent, useEditor } from "@tiptap/react";
-import StarterKit from "@tiptap/starter-kit";
-import Link from "@tiptap/extension-link";
-import ImageExtension from "@tiptap/extension-image";
 import { Blog } from "../../../types";
-import "./tiptap.css";
+import RichTextEditor from "./RichTextEditor";
 
 interface EditBlogProps {
   initialBlog: Blog;
@@ -22,40 +18,19 @@ export default function EditBlog({ initialBlog, onSubmit, onClose, isLoading }: 
     images: initialBlog.images || [],
     imageFiles: [],
     imagesToDelete: [],
+    content: initialBlog.content || "<p>Start typing here...</p>", 
   });
   const [error, setError] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<{ [key: string]: string }>({});
-  const [coverImagePreview, setCoverImagePreview] = useState<string | null>(initialBlog.coverImage.secure_url);
+  const [coverImagePreview, setCoverImagePreview] = useState<string | null>(initialBlog.coverImage?.secure_url);
   const [newImagePreviews, setNewImagePreviews] = useState<Array<{ file: File; preview: string }>>([]);
   const [isClient, setIsClient] = useState(false);
 
+  // Ensure client-side rendering and log initial content for debugging
   useEffect(() => {
     setIsClient(true);
-  }, []);
-
-  const editor = useEditor({
-    extensions: [
-      StarterKit,
-      Link.configure({
-        openOnClick: false,
-      }),
-      ImageExtension.configure({
-        inline: true,
-      }),
-    ],
-    content: formData.content,
-    onUpdate: ({ editor }) => {
-      setFormData((prev) => ({ ...prev, content: editor.getHTML() }));
-      setFieldErrors((prev) => ({ ...prev, content: "" }));
-    },
-    immediatelyRender: false,
-  });
-
-  useEffect(() => {
-    if (editor && formData.content !== editor.getHTML()) {
-      editor.commands.setContent(formData.content);
-    }
-  }, [editor, formData.content]);
+    console.log("Initial blog content:", initialBlog.content); // Debug log
+  }, [initialBlog]);
 
   useEffect(() => {
     return () => {
@@ -207,7 +182,7 @@ export default function EditBlog({ initialBlog, onSubmit, onClose, isLoading }: 
 
   const totalImages = (formData.images?.length || 0) + newImagePreviews.length;
 
-  if (!isClient || !editor) return null;
+  if (!isClient) return null;
 
   return (
     <div className="flex flex-col h-full max-w-5xl mx-auto p-6">
@@ -300,7 +275,13 @@ export default function EditBlog({ initialBlog, onSubmit, onClose, isLoading }: 
 
             <div className="mb-4">
               <label className="block font-medium mb-1">Content *</label>
-              {editor && <EditorContent editor={editor} />}
+              <RichTextEditor
+                value={formData.content}
+                onChange={(content: string) => {
+                  setFormData((prev) => ({ ...prev, content }));
+                  setFieldErrors((prev) => ({ ...prev, content: "" }));
+                }}
+              />
               {fieldErrors.content && (
                 <p className="text-red-500 text-sm mt-1">{fieldErrors.content}</p>
               )}
@@ -352,7 +333,7 @@ export default function EditBlog({ initialBlog, onSubmit, onClose, isLoading }: 
                 <h4 className="text-sm font-semibold text-gray-700 mb-3">Current Images</h4>
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 mb-6">
                   {formData.images.map((image, index) => (
-               <div key={image._id || image.publicId || image.secure_url || index} className="relative">
+                    <div key={image._id || image.publicId || image.secure_url || index} className="relative">
                       <Image
                         src={image.secure_url}
                         alt={`Current blog image ${index + 1}`}

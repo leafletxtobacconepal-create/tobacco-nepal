@@ -2,11 +2,7 @@
 import { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import { Loader2, Plus, X } from "lucide-react";
-import { EditorContent, useEditor } from "@tiptap/react";
-import StarterKit from "@tiptap/starter-kit";
-import Link from "@tiptap/extension-link";
-import ImageExtension from "@tiptap/extension-image";
-
+import RichTextEditor from "./RichTextEditor";
 import { Blog } from "../../../types";
 
 interface AddBlogProps {
@@ -29,25 +25,12 @@ export default function AddBlog({ onSubmit, onClose, isLoading }: AddBlogProps) 
   const [error, setError] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<{ [key: string]: string }>({});
   const [coverImagePreview, setCoverImagePreview] = useState<string | null>(null);
+  const [isClient, setIsClient] = useState(false);
 
-  const editor = useEditor({
-    extensions: [
-      StarterKit,
-      Link.configure({
-        openOnClick: false,
-      }),
-      ImageExtension.configure({
-        inline: true,
-      }),
-    ],
-    content: formData.content,
-    onUpdate: ({ editor }) => {
-      setFormData((prev) => ({ ...prev, content: editor.getHTML() }));
-      setFieldErrors((prev) => ({ ...prev, content: "" }));
-    },
-  });
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
-  // Cleanup object URLs to prevent memory leaks
   useEffect(() => {
     return () => {
       if (coverImagePreview?.startsWith("blob:")) {
@@ -187,14 +170,15 @@ export default function AddBlog({ onSubmit, onClose, isLoading }: AddBlogProps) 
           updatedAt: "",
         });
         setCoverImagePreview(null);
-        editor?.commands.setContent("");
         onClose();
       } catch (err: unknown) {
         setError(err instanceof Error ? err.message : "Failed to save blog.");
       }
     },
-    [formData, onSubmit, onClose, validateForm, editor]
+    [formData, onSubmit, onClose, validateForm]
   );
+
+  if (!isClient) return null;
 
   return (
     <div className="flex flex-col h-full max-w-5xl mx-auto p-6">
@@ -289,11 +273,13 @@ export default function AddBlog({ onSubmit, onClose, isLoading }: AddBlogProps) 
               <label htmlFor="content" className="block text-sm font-semibold text-gray-700 mb-3">
                 Content *
               </label>
-              <div className="bg-white rounded-xl border border-gray-300 shadow-sm">
-                <div className="tiptap-editor">
-                  <EditorContent editor={editor} />
-                </div>
-              </div>
+              <RichTextEditor
+                value={formData.content}
+                onChange={(content: string) => {
+                  setFormData((prev) => ({ ...prev, content }));
+                  setFieldErrors((prev) => ({ ...prev, content: "" }));
+                }}
+              />
               {fieldErrors.content && (
                 <p id="content-error" className="text-red-600 text-sm mt-2">
                   {fieldErrors.content}

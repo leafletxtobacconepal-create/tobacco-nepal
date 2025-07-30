@@ -7,6 +7,9 @@ import { Blog } from "../../../../../types";
 import BlogForm from "../../../../../components/admin/blog/blogform";
 import DeleteConfirmModal from "../../../../../components/admin/blog/DeleteConfirmModal";
 
+
+
+
 export default function BlogPage() {
   const router = useRouter();
   const [blogs, setBlogs] = useState<Blog[]>([]);
