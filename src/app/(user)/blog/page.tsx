@@ -34,7 +34,7 @@ async function fetchArticles(page: number): Promise<{ articles: Article[]; pagin
   try {
     const url = new URL("https://tobacco-backend.onrender.com/api/blog");
     url.searchParams.append("page", page.toString());
-    url.searchParams.append("limit", "6");
+    // url.searchParams.append("limit", "6");
 
     const response = await fetch(url.toString(), {
       headers: {
