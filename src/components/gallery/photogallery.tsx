@@ -123,7 +123,7 @@ export default async function PhotoGallery({ searchParams }: { searchParams: { p
       images = imagesData.data;
       totalPages = imagesData.pagination.totalPages;
       totalItems = imagesData.pagination.totalItems;
-      const itemsPerPage = 6; // As set in the limit query parameter
+      const itemsPerPage = 6; 
       startIndex = (currentPage - 1) * itemsPerPage;
       endIndex = Math.min(startIndex + images.length, totalItems);
     } else {
