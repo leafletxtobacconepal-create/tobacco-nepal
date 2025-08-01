@@ -3,7 +3,7 @@
 import { useState, useCallback, useEffect } from "react";
 import type React from "react";
 import { Loader2, Plus, X } from "lucide-react";
-import type { VideoItem } from "../../../types";
+import type { VideoItem } from "../../../../types";
 
 interface VideoGalleryFormProps {
   isOpen: boolean;

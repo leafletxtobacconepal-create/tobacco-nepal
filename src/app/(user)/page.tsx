@@ -1,11 +1,11 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import ProductCard from "../../../components/product/ProductCard";
-import AgeVerification from '../../../components/AgeVerification';
+import ProductCard from "../../components/product/ProductCard";
+import AgeVerification from '../../components/AgeVerification';
 import { ImageItem, Product, HeroSection, GlobalReach, VideoItem } from '../../../types';
-import GetInTouch from '../../../components/homepage/GetInTouch';
+import GetInTouch from '../../components/homepage/GetInTouch';
 
-import OurStory from '../../../components/homepage/OurStory';
+import OurStory from '../../components/homepage/OurStory';
 
 async function fetchProducts(): Promise<Product[]> {
   try {

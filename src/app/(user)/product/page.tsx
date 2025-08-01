@@ -570,10 +570,8 @@ import image2 from "../../../../public/images/i-2.png";
 import image3 from "../../../../public/images/i.png";
 import image4 from "../../../../public/images/i-3.png";
 import { Category, Product } from "@/app/types";
-import SearchForm from "../../../../components/product/SearchForm";
-import ProductCard from "../../../../components/product/ProductCard";
-
-
+import SearchForm from "../../../components/product/SearchForm";
+import ProductCard from "../../../components/product/ProductCard";
 
 type ProductPageProps = {
   searchParams: Promise<{
@@ -585,19 +583,14 @@ type ProductPageProps = {
 };
 
 export default async function ProductPage({ searchParams }: ProductPageProps) {
-  const ITEMS_PER_PAGE = 12;
-
-
   const resolvedSearchParams = await searchParams;
 
-  // Extract query parameters
   const selectedCategory = resolvedSearchParams.category || "";
   const searchTerm = resolvedSearchParams.search || "";
   const sortOption = resolvedSearchParams.sort || "latest";
   let currentPage = parseInt(resolvedSearchParams.page || "1", 10);
   if (isNaN(currentPage) || currentPage < 1) currentPage = 1;
 
-  // Fetch categories
   let categories: Category[] = [];
   let products: Product[] = [];
   let totalPages = 1;
@@ -608,8 +601,7 @@ export default async function ProductPage({ searchParams }: ProductPageProps) {
     const categoryResponse = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/category`, {
       method: "GET",
       headers: { "Content-Type": "application/json" },
- 
-      cache: 'no-store'
+      cache: "no-store",
     });
 
     if (!categoryResponse.ok) throw new Error(`Failed to fetch categories: ${categoryResponse.statusText}`);
@@ -627,27 +619,21 @@ export default async function ProductPage({ searchParams }: ProductPageProps) {
 
     const params = new URLSearchParams();
     params.append("page", currentPage.toString());
-    params.append("limit", ITEMS_PER_PAGE.toString());
-    params.append("sortOrder", sortOption);
+    if (sortOption !== "latest") params.append("sortOrder", sortOption);
+    if (searchTerm.trim()) params.append("name", searchTerm.trim());
+    if (selectedCategory) params.append("categoryId", selectedCategory);
 
-    let productUrl: string;
-    if (searchTerm.trim()) {
-      productUrl = `${process.env.NEXT_PUBLIC_API_URL}/api/product/search/name`;
-      params.append("name", searchTerm.trim());
-    } else if (selectedCategory) {
-      productUrl = `${process.env.NEXT_PUBLIC_API_URL}/api/product/category/filter`;
-      params.append("categoryId", selectedCategory);
-    } else {
-      productUrl = `${process.env.NEXT_PUBLIC_API_URL}/api/product/sort/product`;
-    }
+    const productUrl = `${process.env.NEXT_PUBLIC_API_URL}/api/product?${params.toString()}`;
+    console.log("Fetching products from:", productUrl);
 
-    const productResponse = await fetch(`${productUrl}?${params.toString()}`, {
+    const productResponse = await fetch(productUrl, {
       method: "GET",
       headers: { "Content-Type": "application/json" },
-      next: { revalidate: 60 }, // revalidates after 60 sec
+      cache: "no-store",
     });
 
     if (!productResponse.ok) {
+      console.error("Fetch failed:", productResponse.status, productResponse.statusText);
       if (productResponse.status === 404) {
         products = [];
         totalPages = 1;
@@ -657,48 +643,19 @@ export default async function ProductPage({ searchParams }: ProductPageProps) {
       }
     } else {
       const productData = await productResponse.json();
+      console.log("Products data:", productData);
 
-      let productsArray: Product[] = [];
-      let paginationInfo = null;
-
-      if (Array.isArray(productData)) {
-        productsArray = productData;
-      } else if (productData.data) {
-        productsArray = Array.isArray(productData.data) ? productData.data : [];
-        paginationInfo = productData.pagination;
-      } else if (productData.products) {
-        productsArray = Array.isArray(productData.products) ? productData.products : [];
-        paginationInfo = productData.pagination;
-      } else {
-        throw new Error("Products data is not an array");
-      }
-
-      products = productsArray.map((p: Product) => ({
-        _id: p._id,
-        name: p.name,
-        description: p.description,
-        flavorProfile: p.flavorProfile || "",
-        tobaccoContent: p.tobaccoContent || 0,
-        packType: p.packType || "",
-        isFeatured: p.isFeatured || false,
-        category: p.category || "",
-        brand: p.brand || "",
-        images: p.images || [],
-        createdAt: p.createdAt || "",
-      }));
-
-      totalPages = paginationInfo
-        ? paginationInfo.totalPages || 1
-        : Math.ceil(productsArray.length / ITEMS_PER_PAGE);
-      totalProducts = paginationInfo
-        ? paginationInfo.totalItems || paginationInfo.total || productsArray.length
-        : productsArray.length;
+      products = Array.isArray(productData.data) ? productData.data : [];
+      const paginationInfo = productData.pagination || {};
+      totalPages = paginationInfo.totalPages || 1;
+      totalProducts = paginationInfo.totalItems || products.length;
     }
   } catch (err) {
     error = err instanceof Error ? err.message : "Something went wrong";
     products = [];
     totalPages = 1;
     totalProducts = 0;
+    console.error("Error:", error);
   }
 
   const getCategoryImage = (categoryName: string) => {
@@ -854,7 +811,7 @@ export default async function ProductPage({ searchParams }: ProductPageProps) {
 
         {/* Products Grid */}
         {products.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 mb-16">
+          <div className="grid grid-cols-3 gap-8 mb-16">
             {products.map((product, index) => (
               <div
                 key={product._id}
@@ -898,71 +855,68 @@ export default async function ProductPage({ searchParams }: ProductPageProps) {
           </div>
         )}
 
-        {/* Pagination */}
-        {totalPages > 1 && (
-          <div className="flex justify-center items-center gap-3">
-            <Link
-              href={`/product?${new URLSearchParams({
-                ...(searchTerm && { search: searchTerm }),
-                ...(selectedCategory && { category: selectedCategory }),
-                ...(sortOption !== "latest" && { sort: sortOption }),
-                page: (currentPage - 1).toString(),
-              })}`}
-              className={`p-4 rounded-xl bg-gradient-to-r from-[#2D2D2D] to-[#1A1A1A] text-white hover:from-[#3D3D3D] hover:to-[#2D2D2D] transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105 ${currentPage === 1 ? "opacity-50 cursor-not-allowed" : ""
-                }`}
-            >
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-              </svg>
-            </Link>
+       {/* Pagination */}
+{totalPages > 1 && (
+  <div className="flex justify-center items-center gap-3">
+    <Link
+      href={`/product?${new URLSearchParams({
+        ...(searchTerm && { search: searchTerm }),
+        ...(selectedCategory && { category: selectedCategory }),
+        ...(sortOption !== "latest" && { sort: sortOption }),
+        page: (currentPage - 1).toString(),
+      })}`}
+      className={`p-4 rounded-xl bg-gradient-to-r from-[#2D2D2D] to-[#1A1A1A] text-white hover:from-[#3D3D3D] hover:to-[#2D2D2D] transition-all duration-300 shadow-lg transform hover:scale-105 ${currentPage === 1 ? "opacity-50 cursor-not-allowed" : ""}`}
+    >
+      <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+      </svg>
+    </Link>
 
-            {Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
-              let pageNum;
-              if (totalPages <= 5) {
-                pageNum = i + 1;
-              } else if (currentPage <= 3) {
-                pageNum = i + 1;
-              } else if (currentPage >= totalPages - 2) {
-                pageNum = totalPages - 4 + i;
-              } else {
-                pageNum = currentPage - 2 + i;
-              }
+    {Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
+      let pageNum;
+      if (totalPages <= 5) {
+        pageNum = i + 1;
+      } else if (currentPage <= 3) {
+        pageNum = i + 1;
+      } else if (currentPage >= totalPages - 2) {
+        pageNum = totalPages - 4 + i;
+      } else {
+        pageNum = currentPage - 2 + i;
+      }
 
-              return (
-                <Link
-                  key={pageNum}
-                  href={`/product?${new URLSearchParams({
-                    ...(searchTerm && { search: searchTerm }),
-                    ...(selectedCategory && { category: selectedCategory }),
-                    ...(sortOption !== "latest" && { sort: sortOption }),
-                    page: pageNum.toString(),
-                  })}`}
-                  className={`w-12 h-12 rounded-xl font-bold text-lg transition-all duration-300 transform hover:scale-110 ${currentPage === pageNum
-                    ? "bg-gradient-to-r from-[#EAB308] to-[#F59E0B] text-black shadow-lg shadow-[#EAB308]/30"
-                    : "bg-gradient-to-r from-[#2D2D2D] to-[#1A1A1A] text-white hover:from-[#3D3D3D] hover:to-[#2D2D2D] shadow-lg hover:shadow-xl"
-                    }`}
-                >
-                  {pageNum}
-                </Link>
-              );
-            })}
+      return (
+        <Link
+          key={pageNum}
+          href={`/product?${new URLSearchParams({
+            ...(searchTerm && { search: searchTerm }),
+            ...(selectedCategory && { category: selectedCategory }),
+            ...(sortOption !== "latest" && { sort: sortOption }),
+            page: pageNum.toString(),
+          })}`}
+          className={`w-12 h-12 flex items-center justify-center rounded-xl font-bold text-lg transition-all duration-300 transform hover:scale-110 ${currentPage === pageNum
+            ? "bg-[#EAB308] text-black shadow-lg shadow-[#EAB308]/50 glow-effect"
+            : "bg-[#2D2D2D] text-white hover:bg-[#3D3D3D] shadow-md"}`}
+        >
+          {pageNum}
+        </Link>
+      );
+    })}
 
-            <Link
-              href={`/product?${new URLSearchParams({
-                ...(searchTerm && { search: searchTerm }),
-                ...(selectedCategory && { category: selectedCategory }),
-                ...(sortOption !== "latest" && { sort: sortOption }),
-                page: (currentPage + 1).toString(),
-              })}`}
-              className={`p-4 rounded-xl bg-gradient-to-r from-[#2D2D2D] to-[#1A1A1A] text-white hover:from-[#3D3D3D] hover:to-[#2D2D2D] transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105 ${currentPage === totalPages ? "opacity-50 cursor-not-allowed" : ""
-                }`}
-            >
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-              </svg>
-            </Link>
-          </div>
-        )}
+    <Link
+      href={`/product?${new URLSearchParams({
+        ...(searchTerm && { search: searchTerm }),
+        ...(selectedCategory && { category: selectedCategory }),
+        ...(sortOption !== "latest" && { sort: sortOption }),
+        page: (currentPage + 1).toString(),
+      })}`}
+      className={`p-4 rounded-xl bg-gradient-to-r from-[#2D2D2D] to-[#1A1A1A] text-white hover:from-[#3D3D3D] hover:to-[#2D2D2D] transition-all duration-300 shadow-lg transform hover:scale-105 ${currentPage === totalPages ? "opacity-50 cursor-not-allowed" : ""}`}
+    >
+      <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+      </svg>
+    </Link>
+  </div>
+)}
       </div>
     </section>
   );

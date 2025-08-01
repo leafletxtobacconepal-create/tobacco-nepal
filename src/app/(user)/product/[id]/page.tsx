@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { ArrowLeft, MessageCircle, ExternalLink } from "lucide-react";
 import { Product } from "@/app/types";
-import ProductMultipleImage from "../../../../../components/product/ProductMultipleImage";
-import ProductCard from "../../../../../components/product/ProductCard";
+import ProductMultipleImage from "../../../../components/product/ProductMultipleImage";
+import ProductCard from "../../../../components/product/ProductCard";
 
 type ProductDetailPageProps = {
   params: Promise<{ id: string }>; // Updated to reflect params as a Promise

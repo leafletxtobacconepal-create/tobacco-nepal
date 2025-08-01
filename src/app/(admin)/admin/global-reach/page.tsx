@@ -3,7 +3,7 @@ import { useState, useEffect, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { Plus, Loader2, Pencil, Globe, Users, Calendar, TrendingUp } from "lucide-react";
 import { GlobalReach } from "@/app/types";
-import GlobalReachForm from "../../../../../components/admin/globalReach/globalreachform";
+import GlobalReachForm from "../../../../components/admin/globalReach/globalreachform";
 
 
 export default function GlobalReachPage() {

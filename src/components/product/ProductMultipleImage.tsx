@@ -2,7 +2,7 @@
 "use client";
 import { useState } from "react";
 import Image from "next/image";
-import { Product } from "../../types";
+import { Product } from "../../../types";
 
 type ProductMultipleImageProps = {
   product: Product;

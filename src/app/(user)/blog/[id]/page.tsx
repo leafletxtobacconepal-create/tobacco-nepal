@@ -582,10 +582,176 @@
 
 
 
+// // app/blog/[id]/page.tsx
+// import BlogPostHero from "../../../../../components/blog/bloghero";
+// import BlogContentSection from "../../../../../components/blog/blogcontent";
+// import RelatedArticles from "../../../../../components/blog/relatedarticle";
+
+// // Define Blog interface
+// export interface Blog {
+//   _id: string;
+//   title: string;
+//   subtitle: string;
+//   content: string;
+//   coverImage: {
+//     publicId: string;
+//     secure_url: string;
+//   };
+//   images?: Array<{
+//     publicId: string;
+//     secure_url: string;
+//     _id: string;
+//   }>;
+//   createdAt: string;
+//   updatedAt: string;
+// }
+
+
+// interface Article {
+//   id: string;
+//   image: string;
+//   title: string;
+//   description: string;
+//   author: string;
+//   date: string;
+//   tag?: string;
+// }
+
+// // Fetch individual blog post by ID from the list endpoint
+// async function fetchBlogPost(id: string): Promise<Blog | null> {
+//   try {
+//     const response = await fetch("https://tobacco-backend.onrender.com/api/blog", {
+//       headers: {
+//         Accept: "application/json",
+//       },
+//       cache: "no-store",
+//     });
+
+//     if (!response.ok) {
+//       throw new Error(`Failed to fetch blog posts: ${response.statusText}`);
+//     }
+
+//     const { data } = await response.json();
+//     const blogPost = data.find((post: Blog) => post._id === id);
+//     if (!blogPost) {
+//       throw new Error("Blog post not found in the list");
+//     }
+//     return blogPost as Blog;
+//   } catch (error) {
+//     console.error("Error fetching blog post:", error);
+//     return null;
+//   }
+// }
+
+// // Fetch related articles (excluding the current article)
+// async function fetchRelatedArticles(currentArticleId: string): Promise<Article[]> {
+//   try {
+//     const response = await fetch("https://tobacco-backend.onrender.com/api/blog", {
+//       headers: {
+//         Accept: "application/json",
+//       },
+//       cache: "no-store",
+//     });
+
+//     if (!response.ok) {
+//       throw new Error("Failed to fetch related articles");
+//     }
+
+//     const { data } = await response.json();
+//     return data
+//       .filter((post: Blog) => post._id !== currentArticleId)
+//       .slice(0, 3) // Limit to 3 related articles
+//       .map((post: Blog) => ({
+//         id: post._id,
+//         image: post.coverImage.secure_url || "/placeholder.svg",
+//         title: post.title,
+//         description: post.subtitle,
+//         author: "Mr. Shah", // Adjust if author is dynamic
+//         date: new Date(post.createdAt).toLocaleDateString("en-US", {
+//           year: "numeric",
+//           month: "long",
+//           day: "numeric",
+//         }),
+//         tag: "Sustainable Methods", // Adjust if tag is dynamic
+//       }));
+//   } catch (error) {
+//     console.error("Error fetching related articles:", error);
+//     return [];
+//   }
+// }
+
+// export default async function IndividualBlogPage({ params }: { params: Promise<{ id: string }> }) {
+//   const { id } = await params; // Await the params object to access id
+//   const blogPost = await fetchBlogPost(id);
+//   const relatedArticles = await fetchRelatedArticles(id);
+
+//   if (!blogPost) {
+//     return (
+//       <main className="min-h-screen bg-black">
+//         <div className="container mx-auto max-w-7xl text-center py-16">
+//           <h1 className="text-4xl text-[#FF7700] font-bold">Blog Post Not Found</h1>
+//           <p className="text-[#EAB308] mt-4">The requested blog post could not be found.</p>
+//         </div>
+//       </main>
+//     );
+//   }
+
+//   // Transform API data to match the article structure for components
+//   const article = {
+//     id: blogPost._id,
+//     heroImage: blogPost.coverImage.secure_url || "/placeholder.svg",
+//     title: blogPost.title,
+//     description: blogPost.subtitle,
+//     author: "Mr. Shah", // Adjust if author is dynamic
+//     date: new Date(blogPost.createdAt).toLocaleDateString("en-US", {
+//       year: "numeric",
+//       month: "long",
+//       day: "numeric",
+//     }),
+//     tag: "Sustainable Methods", // Adjust if tag is dynamic
+//     contentSections: [
+//       {
+//         heading: "Main Content",
+//         content: blogPost.content, // Keep as HTML
+//         image: blogPost.images && blogPost.images.length > 0 ? blogPost.images[0].secure_url : "/placeholder.svg",
+//         imagePosition: "right" as "left" | "right",
+//       },
+//     ],
+//   };
+
+//   return (
+//     <main className="min-h-screen bg-black">
+//       <BlogPostHero
+//         image={article.heroImage}
+//         title={article.title}
+//         description={article.description}
+//         author={article.author}
+//         date={article.date}
+//         tag={article.tag}
+//       />
+
+//       <div className="container mx-auto max-w-7xl">
+//         {article.contentSections.map((section, index) => (
+//           <BlogContentSection
+//             key={index}
+//             heading={section.heading}
+//             content={section.content}
+//             image={section.image}
+//             imagePosition={section.imagePosition}
+//           />
+//         ))}
+//       </div>
+
+//       <RelatedArticles currentArticleId={article.id} relatedArticles={relatedArticles} />
+//     </main>
+//   );
+// }
+
+
 // app/blog/[id]/page.tsx
-import BlogPostHero from "../../../../../components/blog/bloghero";
-import BlogContentSection from "../../../../../components/blog/blogcontent";
-import RelatedArticles from "../../../../../components/blog/relatedarticle";
+import BlogPostHero from "../../../../components/blog/bloghero";
+import BlogContentSection from "../../../../components/blog/blogcontent";
+import RelatedArticles from "../../../../components/blog/relatedarticle";
 
 // Define Blog interface
 export interface Blog {
@@ -605,7 +771,6 @@ export interface Blog {
   createdAt: string;
   updatedAt: string;
 }
-
 
 interface Article {
   id: string;
@@ -713,7 +878,11 @@ export default async function IndividualBlogPage({ params }: { params: Promise<{
       {
         heading: "Main Content",
         content: blogPost.content, // Keep as HTML
-        image: blogPost.images && blogPost.images.length > 0 ? blogPost.images[0].secure_url : "/placeholder.svg",
+        images: blogPost.images?.map((img, index) => ({
+          secure_url: img.secure_url || "/placeholder.svg",
+          publicId: img.publicId,
+          _id: img._id || `image-${index}`, // Fallback to index-based ID
+        })) || [], // Pass all images with fallback
         imagePosition: "right" as "left" | "right",
       },
     ],
@@ -733,10 +902,10 @@ export default async function IndividualBlogPage({ params }: { params: Promise<{
       <div className="container mx-auto max-w-7xl">
         {article.contentSections.map((section, index) => (
           <BlogContentSection
-            key={index}
+            key={`section-${index}`} // Ensure unique key
             heading={section.heading}
             content={section.content}
-            image={section.image}
+            images={section.images}
             imagePosition={section.imagePosition}
           />
         ))}

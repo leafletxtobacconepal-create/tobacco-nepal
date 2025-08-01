@@ -2,7 +2,7 @@
 import { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import { Loader2, Save, X } from "lucide-react";
-import { Blog } from "../../../types";
+import { Blog } from "../../../../types";
 import RichTextEditor from "./RichTextEditor";
 
 interface EditBlogProps {

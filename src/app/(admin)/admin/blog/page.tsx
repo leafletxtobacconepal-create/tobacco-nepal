@@ -1,14 +1,13 @@
+
 "use client";
+
 import { useState, useEffect, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { Plus, Loader2, Pencil, Trash2, FileText, ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
 import { Blog } from "../../../../../types";
-import BlogForm from "../../../../../components/admin/blog/blogform";
-import DeleteConfirmModal from "../../../../../components/admin/blog/DeleteConfirmModal";
-
-
-
+import BlogForm from "../../../../components/admin/blog/blogform";
+import DeleteConfirmModal from "../../../../components/admin/blog/DeleteConfirmModal";
 
 export default function BlogPage() {
   const router = useRouter();
@@ -335,18 +334,18 @@ export default function BlogPage() {
                     Cover Image
                   </th>
                   <th
-                    className="p-2 text-left text-sm font-semibold text-gray-700 min-w-[250px]"
+                    className="p-2 text-left text-sm font-semibold text-gray-700 min-w-[150px]"
                     scope="col"
                     aria-sort="none"
                   >
-                    Blog Details
+                    Title
                   </th>
                   <th
-                    className="p-2 text-left text-sm font-semibold text-gray-700 min-w-[180px]"
+                    className="p-2 text-left text-sm font-semibold text-gray-700 min-w-[200px]"
                     scope="col"
                     aria-sort="none"
                   >
-                    Dates
+                    Subtitle
                   </th>
                   <th
                     className="p-2 text-center text-sm font-semibold text-gray-700 min-w-[120px]"
@@ -377,27 +376,14 @@ export default function BlogPage() {
                         />
                       </div>
                     </td>
-
                     <td className="p-2" role="cell">
-                      <div className="space-y-1">
-                        <h3 className="font-semibold text-gray-900 text-base leading-tight">{blog.title}</h3>
-                        <p className="text-sm text-gray-600">{blog.subtitle}</p>
-                      </div>
+                      <h3 className="font-semibold text-gray-900 text-base leading-tight">{blog.title}</h3>
                     </td>
-
                     <td className="p-2" role="cell">
-                      <div className="space-y-1">
-                        <p className="text-sm text-gray-700">
-                          <span className="font-medium">Created:</span>{" "}
-                          {new Date(blog.createdAt).toLocaleDateString()}
-                        </p>
-                        <p className="text-sm text-gray-700">
-                          <span className="font-medium">Updated:</span>{" "}
-                          {new Date(blog.updatedAt).toLocaleDateString()}
-                        </p>
-                      </div>
+                      <p className="text-gray-600 text-sm leading-relaxed line-clamp-2 max-w-[200px]">
+                        {blog.subtitle}
+                      </p>
                     </td>
-
                     <td className="p-2 text-center" role="cell">
                       <div className="flex gap-1 justify-center items-center">
                         <button
