@@ -748,12 +748,12 @@
 // }
 
 
-// app/blog/[id]/page.tsx
+
 import BlogPostHero from "../../../../components/blog/bloghero";
 import BlogContentSection from "../../../../components/blog/blogcontent";
 import RelatedArticles from "../../../../components/blog/relatedarticle";
 
-// Define Blog interface
+
 export interface Blog {
   _id: string;
   title: string;
@@ -782,7 +782,7 @@ interface Article {
   tag?: string;
 }
 
-// Fetch individual blog post by ID from the list endpoint
+
 async function fetchBlogPost(id: string): Promise<Blog | null> {
   try {
     const response = await fetch("https://tobacco-backend.onrender.com/api/blog", {
@@ -808,7 +808,7 @@ async function fetchBlogPost(id: string): Promise<Blog | null> {
   }
 }
 
-// Fetch related articles (excluding the current article)
+
 async function fetchRelatedArticles(currentArticleId: string): Promise<Article[]> {
   try {
     const response = await fetch("https://tobacco-backend.onrender.com/api/blog", {
@@ -831,13 +831,13 @@ async function fetchRelatedArticles(currentArticleId: string): Promise<Article[]
         image: post.coverImage.secure_url || "/placeholder.svg",
         title: post.title,
         description: post.subtitle,
-        author: "Mr. Shah", // Adjust if author is dynamic
+        author: "Mr. Shah", 
         date: new Date(post.createdAt).toLocaleDateString("en-US", {
           year: "numeric",
           month: "long",
           day: "numeric",
         }),
-        tag: "Sustainable Methods", // Adjust if tag is dynamic
+        tag: "Sustainable Methods", 
       }));
   } catch (error) {
     console.error("Error fetching related articles:", error);
@@ -846,7 +846,7 @@ async function fetchRelatedArticles(currentArticleId: string): Promise<Article[]
 }
 
 export default async function IndividualBlogPage({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = await params; // Await the params object to access id
+  const { id } = await params; 
   const blogPost = await fetchBlogPost(id);
   const relatedArticles = await fetchRelatedArticles(id);
 
@@ -861,28 +861,28 @@ export default async function IndividualBlogPage({ params }: { params: Promise<{
     );
   }
 
-  // Transform API data to match the article structure for components
+
   const article = {
     id: blogPost._id,
     heroImage: blogPost.coverImage.secure_url || "/placeholder.svg",
     title: blogPost.title,
     description: blogPost.subtitle,
-    author: "Mr. Shah", // Adjust if author is dynamic
+    author: "Mr. Shah",
     date: new Date(blogPost.createdAt).toLocaleDateString("en-US", {
       year: "numeric",
       month: "long",
       day: "numeric",
     }),
-    tag: "Sustainable Methods", // Adjust if tag is dynamic
+    tag: "Sustainable Methods", 
     contentSections: [
       {
         heading: "Main Content",
-        content: blogPost.content, // Keep as HTML
+        content: blogPost.content, 
         images: blogPost.images?.map((img, index) => ({
           secure_url: img.secure_url || "/placeholder.svg",
           publicId: img.publicId,
-          _id: img._id || `image-${index}`, // Fallback to index-based ID
-        })) || [], // Pass all images with fallback
+          _id: img._id || `image-${index}`, 
+        })) || [], 
         imagePosition: "right" as "left" | "right",
       },
     ],
@@ -902,7 +902,7 @@ export default async function IndividualBlogPage({ params }: { params: Promise<{
       <div className="container mx-auto max-w-7xl">
         {article.contentSections.map((section, index) => (
           <BlogContentSection
-            key={`section-${index}`} // Ensure unique key
+            key={`section-${index}`} 
             heading={section.heading}
             content={section.content}
             images={section.images}

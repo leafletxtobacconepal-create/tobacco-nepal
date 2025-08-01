@@ -115,13 +115,13 @@ export default function CategoryFilter({ categories, images, pagination }: Categ
     }
   }, [activeCategory, images]);
 
-  // Generate page numbers for pagination
-  const maxPageButtons = 5; // Maximum number of page buttons to show
+  
+  const maxPageButtons = 5; 
   const pageRange = Math.floor(maxPageButtons / 2);
   const startPage = Math.max(1, currentPage - pageRange);
   const endPage = Math.min(totalPages, startPage + maxPageButtons - 1);
 
-  // Generate page numbers array
+ 
   const pageNumbers = Array.from({ length: endPage - startPage + 1 }, (_, i) => startPage + i);
 
   return (
