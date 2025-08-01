@@ -8,7 +8,7 @@ import { useRouter } from "next/navigation";
 import { Plus, Loader2, Pencil, ImageIcon } from "lucide-react";
 import Image from "next/image";
 import { HeroSection } from "@/app/types";
-import HeroSectionForm from "../../../../../components/admin/herosection/hero-sectionform";
+import HeroSectionForm from "../../../../components/admin/herosection/hero-sectionform";
 
 export default function HeroSectionPage() {
   const router = useRouter();

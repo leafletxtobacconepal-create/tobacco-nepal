@@ -3,7 +3,7 @@ import { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import { Loader2, Plus, X } from "lucide-react";
 import RichTextEditor from "./RichTextEditor";
-import { Blog } from "../../../types";
+import { Blog } from "../../../../types";
 
 interface AddBlogProps {
   onSubmit: (blog: Blog & { coverImageFile?: File; imageFiles?: File[] }) => Promise<void>;

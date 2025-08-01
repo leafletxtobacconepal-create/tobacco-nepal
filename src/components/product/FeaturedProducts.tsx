@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import ProductCard from './ProductCard';
 
-import { Product } from '../../types';
+import { Product } from '../../../types';
 
 export default function FeaturedProducts() {
   const [products, setProducts] = useState<Product[]>([]);

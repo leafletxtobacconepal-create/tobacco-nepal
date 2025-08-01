@@ -10,6 +10,7 @@ export interface Brand {
     public_id: string;
     secure_url: string;
   };
+  description: string;
   createdAt: string;
   updatedAt: string;
 }
@@ -24,6 +25,7 @@ export interface VideoItem {
   title: string;
   description: string;
   isFeatured: boolean;
+page?: string;
   createdAt?: string;
 }
 export interface Product {

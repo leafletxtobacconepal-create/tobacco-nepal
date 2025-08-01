@@ -1,8 +1,8 @@
 
-import HeroSection from "../../../../components/about/HeroSection"
-import CompanySection from "../../../../components/about/CompanySection"
-import LeadershipSection from "../../../../components/about/LeaderShipSection"
-import CoreValuesSection from "../../../../components/about/CoreValues"
+import HeroSection from "../../../components/about/HeroSection"
+import CompanySection from "../../../components/about/CompanySection"
+import LeadershipSection from "../../../components/about/LeaderShipSection"
+import CoreValuesSection from "../../../components/about/CoreValues"
 
 
 export default function AboutPage() {

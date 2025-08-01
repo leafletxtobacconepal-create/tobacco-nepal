@@ -2,7 +2,7 @@
   "use client";
   import AddBlog from "./Addblogs";
   import EditBlog from "./editblog";
-  import { Blog } from "../../../types";
+  import { Blog } from "../../../../types";
 
   interface BlogFormProps {
     isOpen: boolean;

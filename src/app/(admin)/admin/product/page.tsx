@@ -1826,8 +1826,8 @@ import { useRouter } from "next/navigation";
 import { Plus, Loader2, Pencil, Trash2, Package, Star, ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
 import { Category, Product } from "@/app/types";
-import ProductForm from "../../../../../components/admin/product/productfrom";
-import DeleteConfirmModal from "../../../../../components/admin/product/deleteconfrimmodal";
+import ProductForm from "../../../../components/admin/product/productfrom";
+import DeleteConfirmModal from "../../../../components/admin/product/deleteconfrimmodal";
 
 export default function ProductPage() {
   const router = useRouter();
@@ -2115,10 +2115,10 @@ export default function ProductPage() {
         <div className="max-w-7xl mx-auto px-6 py-8">
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
             <div>
-              <h1 className="text-4xl font-bold bg-gradient-to-r from-gray-900 via-blue-800 to-indigo-900 bg-clip-text text-transparent">
+              <h2 className="text-4xl font-bold bg-gradient-to-r from-gray-900 via-blue-800 to-indigo-900 bg-clip-text text-transparent">
                 Product Management
-              </h1>
-              <p className="text-gray-600 mt-2 text-lg">Manage your premium tobacco product inventory</p>
+              </h2>
+             
             </div>
             <div className="flex gap-4">
               <button
@@ -2171,10 +2171,10 @@ export default function ProductPage() {
         )}
 
         {/* Products Table */}
-        <div className="bg-white rounded-2xl shadow-xl border border-gray-200 overflow-hidden min-h-[400px]">
+        <div className="bg-white rounded-2xl shadow-xl border border-gray-200 overflow-hidden min-h-[100px]">
           <div className="px-6 py-4 bg-gradient-to-r from-gray-50 to-blue-50 border-b border-gray-200">
-            <h2 className="text-xl font-bold text-gray-900">Product Inventory</h2>
-            <p className="text-gray-600 text-sm mt-1">Manage and monitor your product catalog</p>
+            <h3 className="text-xl font-bold text-gray-900">Products</h3>
+       
           </div>
 
           <div className="overflow-auto max-h-[700px]">

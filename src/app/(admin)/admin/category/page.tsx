@@ -3,8 +3,8 @@ import { useState, useEffect, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { Plus, Loader2, Pencil, Trash2, FolderOpen } from "lucide-react";
 import { Category, CategoryWithProducts } from "@/app/types";
-import CategoryForm from "../../../../../components/admin/category/category-form";
-import DeleteConfirmModal from "../../../../../components/admin/category/delete";
+import CategoryForm from "../../../../components/admin/category/category-form";
+import DeleteConfirmModal from "../../../../components/admin/category/delete";
 
 
 

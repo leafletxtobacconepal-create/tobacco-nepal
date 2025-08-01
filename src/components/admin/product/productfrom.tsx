@@ -1,26 +1,27 @@
-
-
-
 "use client";
-import AddHeroSection from "./addherosection";
-import EditHeroSection from "./editherosection";
-import type { HeroSection } from "../../../src/app/types";
+import AddProduct from "./addproduct";
+import EditProduct from "./editproduct";
+import { Product, Category } from "../../../app/types";
 
-interface HeroSectionFormProps {
+interface ProductFormProps {
   isOpen: boolean;
   onClose: () => void;
-  onSubmit: (heroSection: HeroSection, imageFile?: File) => Promise<void>;
-  initialHeroSection?: HeroSection;
+  onSubmit: (product: Product & { imageFiles?: File[] }) => Promise<void>;
+  initialProduct?: Product;
+  categories: Category[];
   isLoading: boolean;
 }
 
-export default function HeroSectionForm({
-  isOpen,
+export default function ProductForm({
+ 
+
+ isOpen,
   onClose,
   onSubmit,
-  initialHeroSection,
+  initialProduct,
+  categories,
   isLoading,
-}: HeroSectionFormProps) {
+}: ProductFormProps) {
   if (!isOpen) return null;
 
   return (
@@ -36,19 +37,16 @@ export default function HeroSectionForm({
         onClick={(e) => e.stopPropagation()}
       >
         <div className="overflow-y-auto max-h-[90vh] p-8">
-          {initialHeroSection ? (
-            <EditHeroSection
-              initialHeroSection={initialHeroSection}
+          {initialProduct ? (
+            <EditProduct
+              initialProduct={initialProduct}
+              categories={categories}
               onSubmit={onSubmit}
               onClose={onClose}
               isLoading={isLoading}
             />
           ) : (
-            <AddHeroSection
-              onSubmit={onSubmit}
-              onClose={onClose}
-              isLoading={isLoading}
-            />
+            <AddProduct categories={categories} onSubmit={onSubmit} onClose={onClose} isLoading={isLoading} />
           )}
         </div>
       </div>

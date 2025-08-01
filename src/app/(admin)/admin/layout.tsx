@@ -1,5 +1,5 @@
 import { Saira } from "next/font/google";
-import Sidebar from "../../../../components/admin/Sidebar";
+import Sidebar from "../../../components/admin/Sidebar";
 import "@/app/(user)/globals.css"
 
 const saira = Saira({
