@@ -753,7 +753,6 @@ import BlogPostHero from "../../../../components/blog/bloghero";
 import BlogContentSection from "../../../../components/blog/blogcontent";
 import RelatedArticles from "../../../../components/blog/relatedarticle";
 
-
 export interface Blog {
   _id: string;
   title: string;
@@ -785,33 +784,75 @@ interface Article {
 
 async function fetchBlogPost(id: string): Promise<Blog | null> {
   try {
-    const response = await fetch("https://tobacco-backend.onrender.com/api/blog", {
+    
+    const directResponse = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/blog/${id}`, {
       headers: {
         Accept: "application/json",
       },
       cache: "no-store",
     });
 
-    if (!response.ok) {
-      throw new Error(`Failed to fetch blog posts: ${response.statusText}`);
+    if (directResponse.ok) {
+      const { data } = await directResponse.json();
+      return data as Blog;
     }
 
-    const { data } = await response.json();
-    const blogPost = data.find((post: Blog) => post._id === id);
-    if (!blogPost) {
-      throw new Error("Blog post not found in the list");
-    }
-    return blogPost as Blog;
+
+    console.warn("Direct fetch failed, falling back to fetch all posts");
+    return await fetchBlogPostFromAll(id);
   } catch (error) {
-    console.error("Error fetching blog post:", error);
-    return null;
+    console.error("Error fetching blog post directly:", error);
+
+    return await fetchBlogPostFromAll(id);
   }
 }
 
 
+async function fetchBlogPostFromAll(id: string): Promise<Blog | null> {
+  try {
+    let currentPage = 1;
+    let totalPages = 1;
+
+    do {
+      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/blog?page=${currentPage}&limit=50`, {
+        headers: {
+          Accept: "application/json",
+        },
+        cache: "no-store",
+      });
+
+      if (!response.ok) {
+        throw new Error(`Failed to fetch blog posts: ${response.statusText}`);
+      }
+
+      const { data, pagination } = await response.json();
+      
+  
+      if (pagination && pagination.totalPages) {
+        totalPages = pagination.totalPages;
+      }
+
+     
+      const blogPost = data.find((post: Blog) => post._id === id);
+      if (blogPost) {
+        return blogPost as Blog;
+      }
+
+      currentPage++;
+    } while (currentPage <= totalPages);
+
+   
+    throw new Error("Blog post not found");
+  } catch (error) {
+    console.error("Error fetching blog post from all:", error);
+    return null;
+  }
+}
+
 async function fetchRelatedArticles(currentArticleId: string): Promise<Article[]> {
   try {
-    const response = await fetch("https://tobacco-backend.onrender.com/api/blog", {
+  
+    const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}api/blog?limit=10`, {
       headers: {
         Accept: "application/json",
       },
@@ -825,7 +866,7 @@ async function fetchRelatedArticles(currentArticleId: string): Promise<Article[]
     const { data } = await response.json();
     return data
       .filter((post: Blog) => post._id !== currentArticleId)
-      .slice(0, 3) // Limit to 3 related articles
+      .slice(0, 3) 
       .map((post: Blog) => ({
         id: post._id,
         image: post.coverImage.secure_url || "/placeholder.svg",
@@ -856,11 +897,16 @@ export default async function IndividualBlogPage({ params }: { params: Promise<{
         <div className="container mx-auto max-w-7xl text-center py-16">
           <h1 className="text-4xl text-[#FF7700] font-bold">Blog Post Not Found</h1>
           <p className="text-[#EAB308] mt-4">The requested blog post could not be found.</p>
+          <div className="mt-8">
+         
+
+
+
+          </div>
         </div>
       </main>
     );
   }
-
 
   const article = {
     id: blogPost._id,

@@ -7,11 +7,11 @@ import ProductMultipleImage from "../../../../components/product/ProductMultiple
 import ProductCard from "../../../../components/product/ProductCard";
 
 type ProductDetailPageProps = {
-  params: Promise<{ id: string }>; // Updated to reflect params as a Promise
+  params: Promise<{ id: string }>; 
 };
 
 export default async function ProductDetailPage({ params }: ProductDetailPageProps) {
-  // Await the params to access the id
+
   const { id: productId } = await params;
 
   let product: Product | null = null;
@@ -19,7 +19,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
   let error: string | null = null;
 
   try {
-    // Fetch individual product
+  
     const productResponse = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/product/${productId}`, {
       method: "GET",
       headers: { "Content-Type": "application/json" },

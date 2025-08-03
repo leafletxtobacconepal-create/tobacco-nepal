@@ -1,4 +1,3 @@
-
 import ArticleCard from "./article-card";
 import Link from "next/link";
 
@@ -25,14 +24,7 @@ interface FeaturedArticlesProps {
 }
 
 export default function FeaturedArticles({ articles, pagination }: FeaturedArticlesProps) {
-  const { totalPages, currentPage, } = pagination;
-
-  // Generate page numbers for pagination
-  const maxPageButtons = 5; // Maximum number of page buttons to show
-  const pageRange = Math.floor(maxPageButtons / 2);
-  const startPage = Math.max(1, currentPage - pageRange);
-  const endPage = Math.min(totalPages, startPage + maxPageButtons - 1);
-  const pageNumbers = Array.from({ length: endPage - startPage + 1 }, (_, i) => startPage + i);
+  const { totalPages, currentPage } = pagination;
 
   return (
     <section className="bg-black py-16 px-4">
@@ -65,38 +57,58 @@ export default function FeaturedArticles({ articles, pagination }: FeaturedArtic
         </div>
 
         {/* Pagination */}
-        {totalPages > 0 && (
-          <div className="flex flex-col sm:flex-row justify-center items-center mt-12 space-y-4 sm:space-y-0 sm:space-x-4 text-white">
-          
-            <div className="flex items-center gap-2">
-              <button
-                className="bg-gray-800 text-white px-4 py-2 rounded-lg disabled:opacity-50 hover:bg-gray-700 transition-all duration-200"
-                disabled={currentPage === 1}
-                aria-label="Previous page"
-              >
-                <Link href={`?page=${currentPage - 1}`}>← </Link>
-              </button>
-              {pageNumbers.map((page) => (
-                <button
-                  key={page}
-                  className={`px-4 py-2 rounded-lg ${
-                    currentPage === page
-                      ? "bg-[#EAB308] text-black"
-                      : "bg-gray-800 text-white hover:bg-gray-700"
-                  } transition-all duration-200`}
-                  aria-label={`Page ${page}`}
+        {totalPages > 1 && (
+          <div className="flex justify-center items-center gap-3 mt-12">
+            <Link
+              href={`/blog?${new URLSearchParams({
+                page: (currentPage - 1).toString(),
+              })}`}
+              className={`p-4 rounded-xl bg-gradient-to-r from-[#2D2D2D] to-[#1A1A1A] text-white hover:from-[#3D3D3D] hover:to-[#2D2D2D] transition-all duration-300 shadow-lg transform hover:scale-105 ${currentPage === 1 ? "opacity-50 cursor-not-allowed" : ""}`}
+              aria-disabled={currentPage === 1}
+            >
+              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+              </svg>
+            </Link>
+
+            {Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
+              let pageNum;
+              if (totalPages <= 5) {
+                pageNum = i + 1;
+              } else if (currentPage <= 3) {
+                pageNum = i + 1;
+              } else if (currentPage >= totalPages - 2) {
+                pageNum = totalPages - 4 + i;
+              } else {
+                pageNum = currentPage - 2 + i;
+              }
+
+              return (
+                <Link
+                  key={pageNum}
+                  href={`/blog?${new URLSearchParams({
+                    page: pageNum.toString(),
+                  })}`}
+                  className={`w-12 h-12 flex items-center justify-center rounded-xl font-bold text-lg transition-all duration-300 transform hover:scale-110 ${currentPage === pageNum
+                    ? "bg-[#EAB308] text-black shadow-lg shadow-[#EAB308]/50"
+                    : "bg-[#2D2D2D] text-white hover:bg-[#3D3D3D] shadow-md"}`}
                 >
-                  <Link href={`?page=${page}`}>{page}</Link>
-                </button>
-              ))}
-              <button
-                className="bg-gray-800 text-white px-4 py-2 rounded-lg disabled:opacity-50 hover:bg-gray-700 transition-all duration-200"
-                disabled={currentPage === totalPages}
-                aria-label="Next page"
-              >
-                <Link href={`?page=${currentPage + 1}`}> →</Link>
-              </button>
-            </div>
+                  {pageNum}
+                </Link>
+              );
+            })}
+
+            <Link
+              href={`/blog?${new URLSearchParams({
+                page: (currentPage + 1).toString(),
+              })}`}
+              className={`p-4 rounded-xl bg-gradient-to-r from-[#2D2D2D] to-[#1A1A1A] text-white hover:from-[#3D3D3D] hover:to-[#2D2D2D] transition-all duration-300 shadow-lg transform hover:scale-105 ${currentPage === totalPages ? "opacity-50 cursor-not-allowed" : ""}`}
+              aria-disabled={currentPage === totalPages}
+            >
+              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+              </svg>
+            </Link>
           </div>
         )}
       </div>

@@ -128,6 +128,7 @@ export default function BlogContentSection({ heading, content, images, imagePosi
 
   return (
     <section className="py-12 md:py-16 lg:py-20">
+      
       <div
         className={`grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 items-center ${
           isImageRight ? "md:grid-flow-col" : "md:grid-flow-col-dense"

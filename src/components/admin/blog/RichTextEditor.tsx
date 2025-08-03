@@ -102,6 +102,20 @@ export default function BlogRichTextEditor({ value, onChange }: BlogRichTextEdit
     }
   };
 
+
+  const setHeading = (level: 1 | 2 | 3 | 4 | 5 | 6) => {
+
+    const isCurrentlyHeading = editor.isActive('heading', { level });
+    
+    if (isCurrentlyHeading) {
+     
+      editor.chain().focus().setParagraph().run();
+    } else {
+    
+      editor.chain().focus().setHeading({ level }).run();
+    }
+  };
+
   return (
     <div className="border border-gray-300 rounded-xl focus-within:ring-2 focus-within:ring-blue-500 focus-within:border-blue-500 transition-all bg-white shadow-sm overflow-hidden">
       <div className="flex flex-wrap gap-1 p-2 border-b border-gray-200 bg-gray-50 rounded-t-xl">
@@ -127,43 +141,45 @@ export default function BlogRichTextEditor({ value, onChange }: BlogRichTextEdit
           <s>S</s>
         </ToolbarButton>
         <div className="w-px h-6 bg-gray-300 mx-1"></div>
+        
+        {/* Fixed heading buttons */}
         <ToolbarButton
-          onClick={() => editor.chain().focus().toggleHeading({ level: 1 }).run()}
+          onClick={() => setHeading(1)}
           isActive={editor.isActive('heading', { level: 1 })}
           title="Heading 1"
         >
           <strong>H1</strong>
         </ToolbarButton>
         <ToolbarButton
-          onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()}
+          onClick={() => setHeading(2)}
           isActive={editor.isActive('heading', { level: 2 })}
           title="Heading 2"
         >
           <strong>H2</strong>
         </ToolbarButton>
         <ToolbarButton
-          onClick={() => editor.chain().focus().toggleHeading({ level: 3 }).run()}
+          onClick={() => setHeading(3)}
           isActive={editor.isActive('heading', { level: 3 })}
           title="Heading 3"
         >
           <strong>H3</strong>
         </ToolbarButton>
         <ToolbarButton
-          onClick={() => editor.chain().focus().toggleHeading({ level: 4 }).run()}
+          onClick={() => setHeading(4)}
           isActive={editor.isActive('heading', { level: 4 })}
           title="Heading 4"
         >
           <strong>H4</strong>
         </ToolbarButton>
         <ToolbarButton
-          onClick={() => editor.chain().focus().toggleHeading({ level: 5 }).run()}
+          onClick={() => setHeading(5)}
           isActive={editor.isActive('heading', { level: 5 })}
           title="Heading 5"
         >
           <strong>H5</strong>
         </ToolbarButton>
         <ToolbarButton
-          onClick={() => editor.chain().focus().toggleHeading({ level: 6 }).run()}
+          onClick={() => setHeading(6)}
           isActive={editor.isActive('heading', { level: 6 })}
           title="Heading 6"
         >
@@ -248,6 +264,15 @@ export default function BlogRichTextEditor({ value, onChange }: BlogRichTextEdit
           title="Clear Formatting"
         >
           Clear
+        </ToolbarButton>
+        
+        {/* Add line break button */}
+        <div className="w-px h-6 bg-gray-300 mx-1"></div>
+        <ToolbarButton
+          onClick={() => editor.chain().focus().setHardBreak().run()}
+          title="Line Break"
+        >
+          ↵
         </ToolbarButton>
       </div>
 
