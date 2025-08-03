@@ -2,9 +2,14 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Brand } from '../../../../types';
 
+
+type BrandsPageProps = {
+  searchParams: Promise<{ page?: string }>;
+};
+
 async function fetchBrands(page: number): Promise<{
   data: Brand[];
-  pagination: { totalPages: number; totalItems: number; currentPage: number; startIndex?: number; endIndex?: number }
+  pagination: { totalPages: number; totalItems: number; currentPage: number; startIndex?: number; endIndex?: number };
 }> {
   try {
     const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/brands?page=${page}`, {
@@ -22,7 +27,7 @@ async function fetchBrands(page: number): Promise<{
     const data: {
       success: boolean;
       data: Brand[];
-      pagination: { totalPages: number; totalItems: number; currentPage: number; startIndex?: number; endIndex?: number }
+      pagination: { totalPages: number; totalItems: number; currentPage: number; startIndex?: number; endIndex?: number };
     } = await response.json();
 
     if (!data.success || !data.data) {
@@ -50,10 +55,10 @@ async function fetchBrands(page: number): Promise<{
   }
 }
 
-export default async function BrandsPage({ searchParams }: { searchParams: { page?: string } }) {
+export default async function BrandsPage({ searchParams }: BrandsPageProps) {
   const resolvedSearchParams = await searchParams;
   let currentPage = parseInt(resolvedSearchParams.page || '1', 10);
-  // Default to page 1 if currentPage is 0 or invalid
+
   if (isNaN(currentPage) || currentPage < 1) currentPage = 1;
 
   const { data: brands, pagination } = await fetchBrands(currentPage);
