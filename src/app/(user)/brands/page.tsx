@@ -29,8 +29,7 @@ async function fetchBrands(page: number): Promise<{
       throw new Error('No brand data available');
     }
 
-    // Add startIndex and endIndex if not provided by the API
-    const itemsPerPage = data.data.length || 10; // Use actual items returned or assume 10
+    const itemsPerPage = data.data.length || 10;
     const startIndex = (data.pagination.currentPage - 1) * itemsPerPage;
     const endIndex = Math.min(startIndex + itemsPerPage, data.pagination.totalItems);
 
@@ -52,7 +51,11 @@ async function fetchBrands(page: number): Promise<{
 }
 
 export default async function BrandsPage({ searchParams }: { searchParams: { page?: string } }) {
-  const currentPage = parseInt(searchParams.page || '1', 10);
+  const resolvedSearchParams = await searchParams;
+  let currentPage = parseInt(resolvedSearchParams.page || '1', 10);
+  // Default to page 1 if currentPage is 0 or invalid
+  if (isNaN(currentPage) || currentPage < 1) currentPage = 1;
+
   const { data: brands, pagination } = await fetchBrands(currentPage);
   const { totalPages } = pagination;
 
@@ -105,33 +108,62 @@ export default async function BrandsPage({ searchParams }: { searchParams: { pag
               </div>
             )}
           </div>
-        {/* Pagination */}
-<div className="flex justify-center items-center mt-8 space-x-4 bg-black p-4">
-  <button
-    className="bg-gray-800 text-white px-4 py-2 rounded-lg hover:bg-gray-700 disabled:opacity-50"
-    disabled={currentPage === 1}
-  >
-    <Link href={`?page=${currentPage - 1}`}><span className="text-xl">←</span></Link>
-  </button>
-  <button
-    className={`px-4 py-2 rounded-lg ${currentPage === 1 ? 'bg-yellow-400 text-black' : 'bg-gray-800 text-white hover:bg-gray-700'}`}
-    disabled={currentPage === 1}
-  >
-    1
-  </button>
-  <button
-    className={`px-4 py-2 rounded-lg ${currentPage === 2 ? 'bg-yellow-400 text-black' : 'bg-gray-800 text-white hover:bg-gray-700'}`}
-    disabled={currentPage === totalPages}
-  >
-    2
-  </button>
-  <button
-    className="bg-gray-800 text-white px-4 py-2 rounded-lg hover:bg-gray-700 disabled:opacity-50"
-    disabled={currentPage === totalPages}
-  >
-    <Link href={`?page=${currentPage + 1}`}><span className="text-xl">→</span></Link>
-  </button>
-</div>
+
+          {/* Pagination */}
+          {totalPages > 1 && (
+            <div className="flex justify-center items-center gap-3 mt-12">
+              <Link
+                href={`/brands?${new URLSearchParams({
+                  page: (currentPage - 1).toString(),
+                })}`}
+                className={`p-4 rounded-xl bg-gradient-to-r from-[#2D2D2D] to-[#1A1A1A] text-white hover:from-[#3D3D3D] hover:to-[#2D2D2D] transition-all duration-300 shadow-lg transform hover:scale-105 ${currentPage === 1 ? "opacity-50 cursor-not-allowed" : ""}`}
+                aria-disabled={currentPage === 1}
+              >
+                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+                </svg>
+              </Link>
+
+              {Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
+                let pageNum;
+                if (totalPages <= 5) {
+                  pageNum = i + 1;
+                } else if (currentPage <= 3) {
+                  pageNum = i + 1;
+                } else if (currentPage >= totalPages - 2) {
+                  pageNum = totalPages - 4 + i;
+                } else {
+                  pageNum = currentPage - 2 + i;
+                }
+
+                return (
+                  <Link
+                    key={pageNum}
+                    href={`/brands?${new URLSearchParams({
+                      page: pageNum.toString(),
+                    })}`}
+                    className={`w-12 h-12 flex items-center justify-center rounded-xl font-bold text-lg transition-all duration-300 transform hover:scale-110 ${currentPage === pageNum
+                      ? "bg-[#EAB308] text-black shadow-lg shadow-[#EAB308]/50"
+                      : "bg-[#2D2D2D] text-white hover:bg-[#3D3D3D] shadow-md"}`}
+                  >
+                    {pageNum}
+                  </Link>
+                );
+              })}
+
+              <Link
+                href={`/brands?${new URLSearchParams({
+                  page: (currentPage + 1).toString(),
+                })}`}
+                className={`p-4 rounded-xl bg-gradient-to-r from-[#2D2D2D] to-[#1A1A1A] text-white hover:from-[#3D3D3D] hover:to-[#2D2D2D] transition-all duration-300 shadow-lg transform hover:scale-105 ${currentPage === totalPages ? "opacity-50 cursor-not-allowed" : ""}`}
+                aria-disabled={currentPage === totalPages}
+              >
+                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                </svg>
+              </Link>
+            </div>
+          )}
         </div>
       </section>
     </div>

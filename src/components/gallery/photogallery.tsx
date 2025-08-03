@@ -93,7 +93,14 @@ import Link from "next/link";
 import CategoryFilter from "./CategoryFilter";
 import { ImageItem, Category } from "../../../types";
 
-export default async function PhotoGallery({ searchParams }: { searchParams: { page?: string } }) {
+export default async function PhotoGallery({ 
+  searchParams 
+}: { 
+  searchParams: Promise<{ page?: string }> 
+}) {
+
+  const resolvedSearchParams = await searchParams;
+  
   let images: ImageItem[] = [];
   let categories: Category[] = [];
   let error: string | undefined;
@@ -105,7 +112,7 @@ export default async function PhotoGallery({ searchParams }: { searchParams: { p
 
   try {
     const url = new URL(`${process.env.NEXT_PUBLIC_API_URL}/api/image-gallery`);
-    currentPage = parseInt(searchParams.page || "1", 10);
+    currentPage = parseInt(resolvedSearchParams.page || "1", 10);
     if (currentPage < 1) currentPage = 1;
     url.searchParams.append("page", currentPage.toString());
     url.searchParams.append("limit", "6");
@@ -133,7 +140,7 @@ export default async function PhotoGallery({ searchParams }: { searchParams: { p
     error = u instanceof Error ? u.message : "An unknown error occurred while fetching images.";
   }
 
-  // Fetch categories
+ 
   try {
     const categoriesResponse = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/category`, {
       cache: "no-store",

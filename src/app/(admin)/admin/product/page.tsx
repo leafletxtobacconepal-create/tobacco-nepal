@@ -1939,95 +1939,96 @@ export default function ProductPage() {
   }, []);
 
   const handleSubmit = useCallback(
-    async (product: Product & { imageFiles?: File[]; imagesToDelete?: string[] }) => {
-      if (!isAuthenticated) {
-        router.push("/login");
-        return;
-      }
-      setIsLoading(true);
-      const tempId = editingProduct ? product._id : `temp-${Date.now()}`;
-      const optimisticProduct = {
-        ...product,
-        _id: tempId,
-        images: product.images && product.images.length > 0 ? product.images : [{ publicId: "fallback", url: "/images/fallback.jpg", _id: "fallback" }],
-      };
+  async (product: Product & { imageFiles?: File[]; imagesToDelete?: string[] }) => {
+    if (!isAuthenticated) {
+      router.push("/login");
+      return;
+    }
+    setIsLoading(true);
+    const tempId = editingProduct ? product._id : `temp-${Date.now()}`;
+    const optimisticProduct = {
+      ...product,
+      _id: tempId,
+      images: product.images && product.images.length > 0 ? product.images : [{ publicId: "fallback", url: "/images/fallback.jpg", _id: "fallback" }],
+    };
 
+    setProducts((prev) =>
+      editingProduct
+        ? prev.map((p) => (p._id === editingProduct._id ? optimisticProduct : p))
+        : [...prev, optimisticProduct],
+    );
+
+    try {
+      const url = editingProduct
+        ? `${process.env.NEXT_PUBLIC_API_URL}/api/product/${editingProduct._id}`
+        : `${process.env.NEXT_PUBLIC_API_URL}/api/product`;
+      const method = editingProduct ? "PATCH" : "POST";
+
+      const formData = new FormData();
+      formData.append("name", product.name);
+      formData.append("description", product.description);
+      formData.append("flavorProfile", product.flavorProfile || "");
+      formData.append("tobaccoContent", product.tobaccoContent.toString());
+      formData.append("packType", product.packType);
+      formData.append("isFeatured", product.isFeatured.toString());
+      formData.append("category", product.category);
+      formData.append("brand", product.brand || "");
+      product.imageFiles?.forEach((file) => {
+        formData.append("images", file);
+      });
+
+      // Send publicIds of existing images to keep
+      if (product.images?.length) {
+        const existingImagesPublicIds = product.images
+          .filter((image) => !image.publicId.startsWith("temp-")) // Exclude temp images
+          .map((image) => image.publicId);
+        console.log("Sending existingImagesPublicIds:", existingImagesPublicIds); // Debug log
+        formData.append("existingImagesPublicIds", JSON.stringify(existingImagesPublicIds));
+      }
+
+      const response = await fetch(url, {
+        method,
+        body: formData,
+        credentials: "include",
+      });
+
+      if (response.status === 401) {
+        setIsAuthenticated(false);
+        router.push("/login");
+        throw new Error("Session expired. Please log in again.");
+      }
+
+      if (!response.ok) {
+        const errorData = await response.json().catch(() => ({}));
+        console.error("Product API Error:", errorData);
+        throw new Error(errorData.message || `Failed to ${editingProduct ? "update" : "save"} product.`);
+      }
+
+      if (!editingProduct) {
+        const newTotalProducts = totalProducts + 1;
+        const newTotalPages = Math.ceil(newTotalProducts / limit);
+        setTotalPages(newTotalPages);
+        const newPage = Math.ceil(newTotalProducts / limit);
+        setPage(newPage);
+      }
+
+      await fetchData();
+    } catch (err: unknown) {
+      console.error("Submit Error:", err);
       setProducts((prev) =>
         editingProduct
-          ? prev.map((p) => (p._id === editingProduct._id ? optimisticProduct : p))
-          : [...prev, optimisticProduct],
+          ? prev.map((p) => (p._id === editingProduct._id ? editingProduct : p))
+          : prev.filter((p) => p._id !== tempId),
       );
-
-      try {
-        const url = editingProduct
-          ? `${process.env.NEXT_PUBLIC_API_URL}/api/product/${editingProduct._id}`
-          : `${process.env.NEXT_PUBLIC_API_URL}/api/product`;
-        const method = editingProduct ? "PATCH" : "POST";
-
-        const formData = new FormData();
-        formData.append("name", product.name);
-        formData.append("description", product.description);
-        formData.append("flavorProfile", product.flavorProfile || "");
-        formData.append("tobaccoContent", product.tobaccoContent.toString());
-        formData.append("packType", product.packType);
-        formData.append("isFeatured", product.isFeatured.toString());
-        formData.append("category", product.category);
-        formData.append("brand", product.brand || "");
-        product.imageFiles?.forEach((file) => {
-          formData.append("images", file);
-        });
-
-        if (!product.imageFiles?.length && product.images?.length) {
-          formData.append("existingImages", JSON.stringify(product.images));
-        }
-
-        if (product.imagesToDelete?.length) {
-          formData.append("imagesToDelete", JSON.stringify(product.imagesToDelete));
-        }
-
-        const response = await fetch(url, {
-          method,
-          body: formData,
-          credentials: "include",
-        });
-
-        if (response.status === 401) {
-          setIsAuthenticated(false);
-          router.push("/login");
-          throw new Error("Session expired. Please log in again.");
-        }
-
-        if (!response.ok) {
-          const errorData = await response.json().catch(() => ({}));
-          console.error("Product API Error:", errorData);
-          throw new Error(errorData.message || `Failed to ${editingProduct ? "update" : "save"} product.`);
-        }
-
-        if (!editingProduct) {
-          const newTotalProducts = totalProducts + 1;
-          const newTotalPages = Math.ceil(newTotalProducts / limit);
-          setTotalPages(newTotalPages);
-          const newPage = Math.ceil(newTotalProducts / limit);
-          setPage(newPage);
-        }
-
-        await fetchData();
-      } catch (err: unknown) {
-        console.error("Submit Error:", err);
-        setProducts((prev) =>
-          editingProduct
-            ? prev.map((p) => (p._id === editingProduct._id ? editingProduct : p))
-            : prev.filter((p) => p._id !== tempId),
-        );
-        setError(err instanceof Error ? err.message : "Failed to save product.");
-      } finally {
-        setIsLoading(false);
-        setIsPopupOpen(false);
-        setEditingProduct(undefined);
-      }
-    },
-    [editingProduct, fetchData, limit, totalProducts, isAuthenticated, router],
-  );
+      setError(err instanceof Error ? err.message : "Failed to save product.");
+    } finally {
+      setIsLoading(false);
+      setIsPopupOpen(false);
+      setEditingProduct(undefined);
+    }
+  },
+  [editingProduct, fetchData, limit, totalProducts, isAuthenticated, router],
+);
 
   const handleDelete = useCallback(
     async (id: string) => {
