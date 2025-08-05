@@ -563,12 +563,9 @@
 // }
 
 
-import Image from "next/image";
+
 import Link from "next/link";
-import image1 from "../../../../public/images/i-1.png";
-import image2 from "../../../../public/images/i-2.png";
-import image3 from "../../../../public/images/i.png";
-import image4 from "../../../../public/images/i-3.png";
+
 import { Category, Product } from "@/app/types";
 import SearchForm from "../../../components/product/SearchForm";
 import ProductCard from "../../../components/product/ProductCard";
@@ -658,20 +655,7 @@ export default async function ProductPage({ searchParams }: ProductPageProps) {
     console.error("Error:", error);
   }
 
-  const getCategoryImage = (categoryName: string) => {
-    switch (categoryName.toLowerCase()) {
-      case "plain pan masala":
-        return image1;
-      case "gutkhha":
-        return image3;
-      case "processed supari":
-        return image2;
-      case "chewing tobacco":
-        return image4;
-      default:
-        return image3;
-    }
-  };
+
 
   if (error && products.length === 0 && categories.length === 0) {
     return (
@@ -784,7 +768,7 @@ export default async function ProductPage({ searchParams }: ProductPageProps) {
                 : "bg-gradient-to-br from-[#F9FAFB] via-[#F3F4F6] to-[#E5E7EB] text-[#4B5563] hover:from-[#F3F4F6] hover:to-[#D1D5DB] shadow-xl hover:shadow-2xl"
                 }`}
             >
-              <Image src={image3} alt="All Categories" width={48} height={48} />
+              
               <span className="relative z-10">All Categories</span>
               {selectedCategory === "" && (
                 <div className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 w-3 h-3 bg-[#EAB308] rounded-full animate-bounce"></div>
@@ -799,7 +783,7 @@ export default async function ProductPage({ searchParams }: ProductPageProps) {
                   : "bg-gradient-to-br from-[#F9FAFB] via-[#F3F4F6] to-[#E5E7EB] text-[#4B5563] hover:from-[#F3F4F6] hover:to-[#D1D5DB] shadow-xl hover:shadow-2xl"
                   }`}
               >
-                <Image src={getCategoryImage(category.categoryName)} alt={category.categoryName} width={48} height={48} />
+                
                 <span className="relative z-10">{category.categoryName}</span>
                 {selectedCategory === category._id && (
                   <div className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 w-3 h-3 bg-[#EAB308] rounded-full animate-bounce"></div>
@@ -811,7 +795,7 @@ export default async function ProductPage({ searchParams }: ProductPageProps) {
 
         {/* Products Grid */}
         {products.length > 0 ? (
-          <div className="grid grid-cols-3 gap-8 mb-16">
+          <div className="grid grid-cols-4 gap-8 mb-16">
             {products.map((product, index) => (
               <div
                 key={product._id}
