@@ -1,33 +1,8 @@
+import { Article, BlogPost, Pagination } from "../../../../types";
 import FeaturedArticles from "../../../components/blog/featured";
 import Hero from "../../../components/blog/hero";
 
-interface BlogPost {
-  _id: string;
-  title: string;
-  subtitle: string;
-  content: string;
-  coverImage: { secure_url: string };
-  images: { secure_url: string }[];
-  createdAt: string;
-  updatedAt: string;
-}
 
-interface Article {
-  id: string;
-  image: string;
-  title: string;
-  description: string;
-  author: string;
-  date: string;
-}
-
-interface Pagination {
-  totalItems: number;
-  totalPages: number;
-  currentPage: number;
-  startIndex: number;
-  endIndex: number;
-}
 
 async function fetchArticles(page: number): Promise<{ articles: Article[]; pagination: Pagination }> {
   try {

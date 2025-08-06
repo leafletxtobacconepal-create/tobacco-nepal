@@ -110,3 +110,30 @@ export interface Blog {
 }
 
 
+export interface BlogPost {
+  _id: string;
+  title: string;
+  subtitle: string;
+  content: string;
+  coverImage: { secure_url: string };
+  images: { secure_url: string }[];
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface Article {
+  id: string;
+  image: string;
+  title: string;
+  description: string;
+  author: string;
+  date: string;
+}
+
+export interface Pagination {
+  totalItems: number;
+  totalPages: number;
+  currentPage: number;
+  startIndex: number;
+  endIndex: number;
+}
