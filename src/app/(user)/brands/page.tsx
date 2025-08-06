@@ -59,15 +59,9 @@ async function fetchBrands(page: number): Promise<{
 }
 
 export default async function BrandsPage({ searchParams }: BrandsPageProps) {
-<<<<<<< HEAD
-  const resolvedSearchParams = await searchParams;
-  let currentPage = parseInt(resolvedSearchParams.page || '1', 10);
-
-=======
   const resolvedSearchParams = await searchParams; 
   let currentPage = parseInt(resolvedSearchParams.page || '1', 10);
  
->>>>>>> front-end
   if (isNaN(currentPage) || currentPage < 1) currentPage = 1;
 
   const { data: brands, pagination } = await fetchBrands(currentPage);

@@ -8,7 +8,6 @@ async function fetchArticles(page: number): Promise<{ articles: Article[]; pagin
   try {
     const url = new URL(`${process.env.NEXT_PUBLIC_API_URL}/api/blog`);
     url.searchParams.append("page", page.toString());
-    // url.searchParams.append("limit", "6");
 
     const response = await fetch(url.toString(), {
       headers: {
