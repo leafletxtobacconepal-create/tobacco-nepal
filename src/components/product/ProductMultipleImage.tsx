@@ -1,4 +1,4 @@
-// components/ProductImageGallery.tsx
+
 "use client";
 import { useState } from "react";
 import Image from "next/image";
@@ -8,7 +8,7 @@ type ProductMultipleImageProps = {
   product: Product;
 };
 
-export default function ProductMultipleImage({ product }:  ProductMultipleImageProps) {
+export default function ProductMultipleImage({ product }: ProductMultipleImageProps) {
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
   const images = product.images?.slice(0, 5) || [];
 
@@ -17,24 +17,24 @@ export default function ProductMultipleImage({ product }:  ProductMultipleImageP
   };
 
   return (
-    <div className="relative">
+    <div className="relative w-full max-w-md mx-auto lg:max-w-lg">
       {/* Main Image */}
-      <div className="bg-white rounded-2xl p-6 shadow-2xl mb-6 overflow-hidden transition-all duration-300">
+      <div className="relative bg-white rounded-2xl p-6 shadow-2xl mb-6 overflow-hidden transition-all duration-300 aspect-[4/3]">
         {images.length > 0 ? (
           <Image
             src={images[selectedImageIndex].url || "/images/placeholder.png"}
             alt={`Main image ${selectedImageIndex + 1} of ${product.name}`}
-            width={500}
-            height={500}
-            className="w-full h-auto object-contain rounded-lg transition-opacity duration-300"
+            fill
+            className="object-cover rounded-lg transition-opacity duration-300"
+            sizes="(max-width: 768px) 100vw, 500px"
           />
         ) : (
           <Image
             src="/images/placeholder.png"
             alt={product.name}
-            width={500}
-            height={500}
-            className="w-full h-auto object-contain rounded-lg"
+            fill
+            className="object-cover rounded-lg"
+            sizes="(max-width: 768px) 100vw, 500px"
           />
         )}
       </div>
@@ -45,7 +45,7 @@ export default function ProductMultipleImage({ product }:  ProductMultipleImageP
           {images.map((image, index) => (
             <div
               key={image._id}
-              className={`cursor-pointer rounded-lg overflow-hidden border-2 ${
+              className={`relative cursor-pointer rounded-lg overflow-hidden border-2 aspect-square ${
                 index === selectedImageIndex
                   ? "border-[#EAB308] shadow-lg"
                   : "border-transparent hover:border-[#D2863C]"
@@ -55,9 +55,9 @@ export default function ProductMultipleImage({ product }:  ProductMultipleImageP
               <Image
                 src={image.url || "/images/placeholder.png"}
                 alt={`Thumbnail ${index + 1} of ${product.name}`}
-                width={100}
-                height={100}
-                className="w-full h-full object-cover"
+                fill
+                className="object-cover"
+                sizes="100px"
               />
             </div>
           ))}

@@ -204,7 +204,7 @@ export default function BlogContentSection({ heading, content, images, imagePosi
       {/* Image Gallery Section */}
       {images.length > 0 && (
         <div className="mt-12">
-          <h3 className="text-2xl md:text-3xl font-bold text-[#FF7700] mb-8">Gallery</h3>
+          <h3 className="text-2xl md:text-3xl font-bold text-[#FF7700] mb-8">Blog Gallery</h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
             {images.map((img, index) => (
               <div

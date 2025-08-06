@@ -1,4 +1,4 @@
-// components/blog/article-card.tsx
+
 "use client";
 
 import Image from "next/image";

@@ -3,14 +3,30 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, X } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
+
+const WHATSAPP_URL =
+  "https://wa.me/9779810298283?text=Hi%2C%20I%20would%20like%20to%20inquire.";
 
 export default function Navbar() {
   const [isGalleryOpen, setIsGalleryOpen] = useState(false);
+  const [isMobileGalleryOpen, setIsMobileGalleryOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const pathname = usePathname();
+  const galleryRef = useRef<HTMLDivElement>(null);
+  const mobileGalleryRef = useRef<HTMLDivElement>(null);
+  const [mobileGalleryHeight, setMobileGalleryHeight] = useState(0);
+
+  useEffect(() => {
+    if (isMobileGalleryOpen && mobileGalleryRef.current) {
+      setMobileGalleryHeight(mobileGalleryRef.current.scrollHeight);
+    } else {
+      setMobileGalleryHeight(0);
+    }
+  }, [isMobileGalleryOpen]);
 
   const toggleGallery = () => setIsGalleryOpen(!isGalleryOpen);
+  const toggleMobileGallery = () => setIsMobileGalleryOpen(!isMobileGalleryOpen);
   const toggleMobileMenu = () => setIsMobileMenuOpen(!isMobileMenuOpen);
 
   const navItems = [
@@ -27,51 +43,77 @@ export default function Navbar() {
     { href: "/video-gallery", label: "Video Gallery" },
   ];
 
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (galleryRef.current && !galleryRef.current.contains(event.target as Node) && isGalleryOpen) {
+        setIsGalleryOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, [isGalleryOpen]);
+
+  const handleNavigation = () => {
+    setIsGalleryOpen(false);
+    setIsMobileGalleryOpen(false);
+    setIsMobileMenuOpen(false);
+  };
+
   return (
     <header className="bg-[#211f1b] relative z-50">
       <div className="p-4 max-w-[90%] mx-auto flex items-center justify-between">
-        {/* Logo */}
         <div className="flex items-center">
-          <Link href="/" className="flex items-center">
+          <Link
+            href="/"
+            className="flex items-center transition-transform duration-200 hover:scale-105"
+            onClick={handleNavigation}
+          >
             <span className="text-[#eab308] font-bold text-2xl">Tobacco</span>
             <span className="font-bold text-2xl text-[#965720]">World</span>
           </Link>
         </div>
 
-        {/* Desktop Navigation */}
         <nav className="hidden lg:flex text-white items-center gap-6">
           {navItems.slice(0, -1).map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className={`text-sm hover:text-[#eab308] transition-colors duration-200 relative ${
+              className={`text-sm hover:text-[#eab308] transition-all duration-200 relative nav-link ${
                 pathname === item.href
-                  ? "after:absolute after:bottom-[-4px] after:left-0 after:w-full after:h-[2px] after:bg-[#eab308]"
+                  ? "after:absolute after:bottom-[-4px] after:left-0 after:w-full after:h-[2px] after:bg-[#eab308] after:transition-all after:duration-300"
                   : ""
               }`}
+              onClick={handleNavigation}
             >
               {item.label}
             </Link>
           ))}
 
-          {/* Gallery Dropdown */}
-          <div className="relative">
+          <div className="relative" ref={galleryRef}>
             <button
               onClick={toggleGallery}
-              className={`flex items-center gap-1 text-sm hover:text-[#eab308] transition-colors duration-200 focus:outline-none relative ${
+              className={`flex items-center gap-1 text-sm hover:text-[#eab308] transition-all duration-200 px-2 py-1 relative nav-link ${
                 galleryItems.some((item) => pathname === item.href)
-                  ? "after:absolute after:bottom-[-4px] after:left-0 after:w-full after:h-[2px] after:bg-[#eab308]"
+                  ? "after:absolute after:bottom-[-4px] after:left-0 after:w-full after:h-[2px] after:bg-[#eab308] after:transition-all after:duration-300"
                   : ""
               }`}
               aria-expanded={isGalleryOpen}
               aria-controls="gallery-dropdown"
             >
-              Gallery <ChevronDown size={13} className={`${isGalleryOpen ? "rotate-180" : ""} transition-transform duration-200`} />
+              Gallery{" "}
+              <ChevronDown
+                size={13}
+                className={`transition-transform duration-200 ${
+                  isGalleryOpen ? "rotate-180" : ""
+                }`}
+              />
             </button>
             <div
               id="gallery-dropdown"
-              className={`absolute top-full left-0 mt-4 w-48 bg-[#211f1b] text-white shadow-lg rounded-lg border border-[#eab308]/20 p-2 z-10 transition-all duration-200 ease-in-out ${
-                isGalleryOpen ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-2 pointer-events-none"
+              className={`absolute top-full left-0 mt-2 w-48 bg-[#211f1b] text-white shadow-lg rounded-lg border border-[#eab308]/30 p-2 z-10 transition-all duration-300 ease-in-out ${
+                isGalleryOpen
+                  ? "opacity-100 translate-y-0"
+                  : "opacity-0 -translate-y-2 pointer-events-none"
               }`}
             >
               {galleryItems.map((item) => (
@@ -79,9 +121,12 @@ export default function Navbar() {
                   key={item.href}
                   href={item.href}
                   className={`block px-4 py-2 text-sm rounded-md hover:bg-[#eab308] hover:text-[#211f1b] transition-colors duration-200 ${
-                    pathname === item.href ? "bg-[#eab308] text-[#211f1b]" : ""
+                    pathname === item.href ? "bg-[#eab308]/90 text-[#211f1b]" : ""
                   }`}
-                  onClick={() => setIsGalleryOpen(false)}
+                  onClick={() => {
+                    setIsGalleryOpen(false);
+                    handleNavigation();
+                  }}
                 >
                   {item.label}
                 </Link>
@@ -91,40 +136,43 @@ export default function Navbar() {
 
           <Link
             href="/contact"
-            className={`text-sm hover:text-[#eab308] transition-colors duration-200 relative ${
+            className={`text-sm hover:text-[#eab308] transition-all duration-200 relative nav-link ${
               pathname === "/contact"
-                ? "after:absolute after:bottom-[-4px] after:left-0 after:w-full after:h-[2px] after:bg-[#eab308]"
+                ? "after:absolute after:bottom-[-4px] after:left-0 after:w-full after:h-[2px] after:bg-[#eab308] after:transition-all after:duration-300"
                 : ""
             }`}
+            onClick={handleNavigation}
           >
             Contact
           </Link>
         </nav>
 
-        {/* Inquire Button (Desktop) */}
         <div className="hidden lg:block">
-          <button
-            className={`bg-[#eab308] px-6 py-2 rounded text-[#211f1b] font-bold hover:bg-[#d4a007] transition-colors duration-200 ${
-              pathname === "/contact" ? "ring-2 ring-[#eab308]" : ""
-            }`}
+          <Link
+            href={WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bg-[#eab308] px-6 py-2 rounded text-[#211f1b] font-bold hover:bg-[#d4a007] transition-all duration-200"
           >
-            <Link href="/contact">Inquire Now</Link>
-          </button>
+            Inquire Now
+          </Link>
         </div>
 
-        {/* Mobile Menu Toggle */}
         <button
-          className="lg:hidden text-white focus:outline-none"
+          className="lg:hidden text-white p-1 transition-all duration-200"
           onClick={toggleMobileMenu}
           aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
         >
-          {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          {isMobileMenuOpen ? (
+            <X size={24} className="transition-transform duration-300" />
+          ) : (
+            <Menu size={24} className="transition-transform duration-300" />
+          )}
         </button>
       </div>
 
-      {/* Mobile Navigation */}
       <nav
-        className={`lg:hidden bg-[#211f1b] overflow-hidden transition-all duration-300 ease-in-out ${
+        className={`lg:hidden bg-[#211f1b] overflow-hidden transition-all duration-500 ease-in-out ${
           isMobileMenuOpen ? "max-h-[500px] opacity-100" : "max-h-0 opacity-0"
         }`}
       >
@@ -133,61 +181,77 @@ export default function Navbar() {
             <Link
               key={item.href}
               href={item.href}
-              className={`text-white text-lg hover:text-[#eab308] transition-colors duration-200 relative ${
+              className={`text-white text-lg hover:text-[#eab308] transition-colors duration-200 relative px-2 py-1 ${
                 pathname === item.href
-                  ? "after:absolute after:bottom-[-2px] after:left-0 after:w-full after:h-[2px] after:bg-[#eab308]"
+                  ? "after:absolute after:bottom-[-2px] after:left-0 after:w-full after:h-[2px] after:bg-[#eab308] after:transition-all after:duration-300"
                   : ""
               }`}
-              onClick={() => setIsMobileMenuOpen(false)}
+              onClick={() => {
+                setIsMobileMenuOpen(false);
+                handleNavigation();
+              }}
             >
               {item.label}
             </Link>
           ))}
+
           <div className="relative">
             <button
-              onClick={toggleGallery}
-              className={`flex items-center gap-1 text-white text-lg hover:text-[#eab308] transition-colors duration-200 focus:outline-none relative ${
+              onClick={toggleMobileGallery}
+              className={`flex items-center gap-1 text-white text-lg hover:text-[#eab308] transition-colors duration-200 px-2 py-1 relative w-full text-left ${
                 galleryItems.some((item) => pathname === item.href)
-                  ? "after:absolute after:bottom-[-2px] after:left-0 after:w-full after:h-[2px] after:bg-[#eab308]"
+                  ? "after:absolute after:bottom-[-2px] after:left-0 after:w-full after:h-[2px] after:bg-[#eab308] after:transition-all after:duration-300"
                   : ""
               }`}
-              aria-expanded={isGalleryOpen}
+              aria-expanded={isMobileGalleryOpen}
               aria-controls="gallery-dropdown-mobile"
             >
-              Gallery <ChevronDown size={13} className={`${isGalleryOpen ? "rotate-180" : ""} transition-transform duration-200`} />
+              Gallery{" "}
+              <ChevronDown
+                size={13}
+                className={`transition-transform duration-200 ml-1 ${
+                  isMobileGalleryOpen ? "rotate-180" : ""
+                }`}
+              />
             </button>
             <div
               id="gallery-dropdown-mobile"
-              className={`mt-2 flex flex-col gap-2 pl-4 transition-all duration-200 ease-in-out ${
-                isGalleryOpen ? "max-h-40 opacity-100" : "max-h-0 opacity-0 overflow-hidden"
+              ref={mobileGalleryRef}
+              style={{ maxHeight: `${mobileGalleryHeight}px` }}
+              className={`overflow-hidden transition-all duration-500 ease-in-out pl-4 mt-1 border-l-2 border-[#eab308]/30 ${
+                isMobileGalleryOpen ? "opacity-100" : "opacity-0"
               }`}
             >
-              {galleryItems.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className={`text-white text-sm hover:text-[#eab308] transition-colors duration-200 ${
-                    pathname === item.href ? "text-[#eab308]" : ""
-                  }`}
-                  onClick={() => {
-                    setIsGalleryOpen(false);
-                    setIsMobileMenuOpen(false);
-                  }}
-                >
-                  {item.label}
-                </Link>
-              ))}
+              <div className="flex flex-col gap-3 py-2">
+                {galleryItems.map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className={`text-white text-base hover:text-[#eab308] transition-colors duration-200 px-2 ${
+                      pathname === item.href ? "text-[#eab308] font-medium" : ""
+                    }`}
+                    onClick={() => {
+                      setIsMobileGalleryOpen(false);
+                      setIsMobileMenuOpen(false);
+                      handleNavigation();
+                    }}
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+              </div>
             </div>
           </div>
-          <button
-            className={`bg-[#eab308] px-6 py-2 rounded text-[#211f1b] font-bold text-left hover:bg-[#d4a007] transition-colors duration-200 ${
-              pathname === "/contact" ? "ring-2 ring-[#eab308]" : ""
-            }`}
+
+          <Link
+            href={WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bg-[#eab308] px-6 py-3 rounded text-[#211f1b] font-bold hover:bg-[#d4a007] transition-all duration-200 text-center mt-2"
+            onClick={() => setIsMobileMenuOpen(false)}
           >
-            <Link href="/contact" onClick={() => setIsMobileMenuOpen(false)}>
-              Inquire Now
-            </Link>
-          </button>
+            Inquire Now
+          </Link>
         </div>
       </nav>
     </header>
