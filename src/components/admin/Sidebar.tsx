@@ -59,11 +59,7 @@ export default function Sidebar() {
       label: "Photo Gallery ",
       icon: <ImageDown className="h-5 w-5" />,
     },
-    {
-      href: "/admin/brands",
-      label: "Brand Management ",
-      icon: <Tag className="h-5 w-5" />,
-    },
+    
     {
       href: "/admin/blog",
       label: "Blog Management ",

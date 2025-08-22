@@ -196,84 +196,85 @@ export default async function ProductPage({ searchParams }: ProductPageProps) {
           </p>
         </div>
 
-    {/* Category Buttons */}
+
+{/* Category Buttons */}
 {!searchTerm && (
-  <div className="flex flex-wrap justify-center gap-8 mb-16">
+  <div className="flex justify-center gap-4 mb-8 max-w-7xl mx-auto p-2">
     <Link
       href="/product"
-      className={`relative flex flex-col items-center justify-center px-12 py-5 rounded-3xl text-lg font-bold transition-all duration-500 min-w-[260px] group transform hover:scale-105 ${selectedCategory === ""
-        ? "bg-gradient-to-br from-[#FEF3C7] via-[#FDE68A] to-[#F59E0B] text-[#92400E] shadow-2xl shadow-[#EAB308]/30"
-        : "bg-gradient-to-br from-[#F9FAFB] via-[#F3F4F6] to-[#E5E7EB] text-[#4B5563] hover:from-[#F3F4F6] hover:to-[#D1D5DB] shadow-xl hover:shadow-2xl"
+      className={`relative flex items-center justify-center h-20 w-64 px-4 py-2 rounded-lg text-base font-bold transition-all duration-500 ${selectedCategory === ""
+        ? "bg-[#FEF3C7] text-[#F59E0B] shadow-md"
+        : "bg-white text-gray-600 hover:bg-gray-100 shadow-sm hover:shadow-md"
       }`}
     >
-      <span className="relative z-10">All Categories</span>
+      <span className="relative z-10">Categories</span>
       {selectedCategory === "" && (
-        <div className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 w-4 h-4 bg-[#EAB308] rounded-full animate-bounce"></div>
+        <div className="absolute -bottom-1 left-1/2 transform -translate-x-1/2 w-3 h-3 bg-[#EAB308] rounded-full animate-bounce"></div>
       )}
     </Link>
-    {categories.map((category) => (
+    {categories.slice(0, 4).map((category) => (
       <Link
         key={category._id}
         href={`/product?category=${category._id}`}
-        className={`relative flex flex-col items-center justify-center px-12 py-5 rounded-3xl text-lg font-bold transition-all duration-500 min-w-[260px] group transform hover:scale-105 ${selectedCategory === category._id
-          ? "bg-gradient-to-br from-[#FEF3C7] via-[#FDE68A] to-[#F59E0B] text-[#92400E] shadow-2xl shadow-[#EAB308]/30"
-          : "bg-gradient-to-br from-[#F9FAFB] via-[#F3F4F6] to-[#E5E7EB] text-[#4B5563] hover:from-[#F3F4F6] hover:to-[#D1D5DB] shadow-xl hover:shadow-2xl"
+        className={`relative flex items-center justify-center h-20 w-56 px-2 py-2 rounded-lg text-base font-bold transition-all duration-500 ${selectedCategory === category._id
+          ? "bg-[#FEF3C7] text-[#F59E0B] shadow-md"
+          : "bg-white text-gray-600 hover:bg-gray-100 shadow-sm hover:shadow-md"
         }`}
       >
         <span className="relative z-10">{category.categoryName}</span>
         {selectedCategory === category._id && (
-          <div className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 w-4 h-4 bg-[#EAB308] rounded-full animate-bounce"></div>
+          <div className="absolute -bottom-1 left-1/2 transform -translate-x-1/2 w-3 h-3 bg-[#EAB308] rounded-full animate-bounce"></div>
         )}
       </Link>
     ))}
   </div>
 )}
-
         {/* Products Grid */}
-        {products.length > 0 ? (
-          <div className="grid grid-cols-3 gap-8 mb-16">
-            {products.map((product, index) => (
-              <div
-                key={product._id}
-                className="transform transition-all duration-300 hover:scale-105"
-                style={{ animationDelay: `${index * 100}ms` }}
-              >
-                <ProductCard product={product} />
-              </div>
-            ))}
-          </div>
-        ) : (
-          <div className="text-center py-20">
-            <svg className="w-24 h-24 text-gray-600 mx-auto mb-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={1}
-                d="M9.172 16.172a4 4 0 015.656 0M9 12h6m-6-4h6m2 5.291A7.962 7.962 0 0112 15c-2.34 0-4.29-1.009-5.824-2.562M15 6.5a3 3 0 11-6 0 3 3 0 016 0z"
-              />
-            </svg>
-            <h3 className="text-2xl font-bold text-[#EAB308] mb-4">
-              {searchTerm
-                ? `No Products Found for "${searchTerm}"`
-                : selectedCategory
-                  ? `No Products Found in "${categories.find(cat => cat._id === selectedCategory)?.categoryName || "Unknown"}"`
-                  : "No Products Found"}
-            </h3>
-            <p className="text-[#D2863C] text-lg mb-6">
-              {searchTerm
-                ? "Try adjusting your search term or browse by category"
-                : "Try adjusting your search or filter criteria"}
-            </p>
-            {(searchTerm || selectedCategory) && (
-              <Link
-                href="/product"
-                className="px-6 py-3 bg-[#EAB308] text-black rounded-lg hover:bg-[#F59E0B] transition-colors font-medium"
-              >
-                Clear Search & Browse All
-              </Link>
-            )}
-          </div>
-        )}
+
+{products.length > 0 ? (
+  <div className="grid grid-cols-3 gap-8 mb-16">
+    {products.map((product, index) => (
+      <div
+        key={product._id}
+        className="transform transition-all duration-300 hover:scale-105 w-96 h-96"
+        style={{ animationDelay: `${index * 100}ms` }}
+      >
+        <ProductCard product={product} />
+      </div>
+    ))}
+  </div>
+) : (
+  <div className="text-center py-20">
+    <svg className="w-24 h-24 text-gray-600 mx-auto mb-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth={1}
+        d="M9.172 16.172a4 4 0 015.656 0M9 12h6m-6-4h6m2 5.291A7.962 7.962 0 0112 15c-2.34 0-4.29-1.009-5.824-2.562M15 6.5a3 3 0 11-6 0 3 3 0 016 0z"
+      />
+    </svg>
+    <h3 className="text-2xl font-bold text-[#EAB308] mb-4">
+      {searchTerm
+        ? `No Products Found for "${searchTerm}"`
+        : selectedCategory
+          ? `No Products Found in "${categories.find(cat => cat._id === selectedCategory)?.categoryName || "Unknown"}"`
+          : "No Products Found"}
+    </h3>
+    <p className="text-[#D2863C] text-lg mb-6">
+      {searchTerm
+        ? "Try adjusting your search term or browse by category"
+        : "Try adjusting your search or filter criteria"}
+    </p>
+    {(searchTerm || selectedCategory) && (
+      <Link
+        href="/product"
+        className="px-6 py-3 bg-[#EAB308] text-black rounded-lg hover:bg-[#F59E0B] transition-colors font-medium"
+      >
+        Clear Search & Browse All
+      </Link>
+    )}
+  </div>
+)}
 
        {/* Pagination */}
 {totalPages > 1 && (
