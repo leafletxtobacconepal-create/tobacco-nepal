@@ -38,6 +38,7 @@ export default function Navbar() {
     { href: "/contact", label: "Contact" },
   ];
 
+  
   const galleryItems = [
     { href: "/photogallery", label: "Photo Gallery" },
     { href: "/video-gallery", label: "Video Gallery" },
