@@ -33,11 +33,12 @@ export default function Navbar() {
     { href: "/", label: "Home" },
     { href: "/product", label: "Product" },
     { href: "/about", label: "About" },
-    { href: "/brands", label: "Brands" },
+
     { href: "/blog", label: "Blog" },
     { href: "/contact", label: "Contact" },
   ];
 
+  
   const galleryItems = [
     { href: "/photogallery", label: "Photo Gallery" },
     { href: "/video-gallery", label: "Video Gallery" },
