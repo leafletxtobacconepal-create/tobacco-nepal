@@ -3,7 +3,13 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
-export default function SearchForm({ initialSearch, initialSort }: { initialSearch: string; initialSort: string }) {
+export default function SearchForm({
+  initialSearch,
+  initialSort,
+}: {
+  initialSearch: string;
+  initialSort: string;
+}) {
   const [searchTerm, setSearchTerm] = useState(initialSearch);
   const [sortOption, setSortOption] = useState(initialSort);
   const router = useRouter();
@@ -35,53 +41,107 @@ export default function SearchForm({ initialSearch, initialSort }: { initialSear
   };
 
   return (
-    <div className="flex flex-col lg:flex-row justify-between items-center mb-12 gap-8">
-      <div className="relative w-full lg:w-[300px] group">
-        <div className="absolute inset-y-0 left-0 pl-5 flex items-center">
-          <svg className="w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-          </svg>
-        </div>
-        <input
-          type="text"
-          value={searchTerm}
-          onChange={handleSearchChange}
-          placeholder="Search Products"
-          className="w-full pl-14 pr-14 py-4 bg-white/95 backdrop-blur-sm text-gray-900 rounded-2xl border-2 border-transparent focus:border-[#EAB308] focus:outline-none focus:ring-4 focus:ring-[#EAB308]/20 transition-all placeholder-gray-500 text-base shadow-xl hover:shadow-2xl"
-        />
-        {searchTerm && (
-          <button
-            onClick={handleClearSearch}
-            className="absolute inset-y-0 right-0 pr-5 flex items-center text-gray-400 hover:text-[#EAB308] transition-colors"
-          >
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+    <div className="w-full mb-6">
+      <div className="flex flex-col md:flex-row gap-3 md:gap-4">
+        {/* Search Input */}
+        <div className="relative flex-1">
+          <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+            <svg
+              className="w-4 h-4 text-gray-500"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+              />
             </svg>
-          </button>
-        )}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#EAB308]/20 to-[#F59E0B]/20 rounded-2xl -z-10 blur-xl opacity-0 group-focus-within:opacity-100 transition-opacity"></div>
-      </div>
+          </div>
 
-      <div className="relative w-full lg:w-[300px] group">
-        <div className="absolute inset-y-0 left-0 pl-5 flex items-center">
-          <svg className="w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 4h13M3 8h9m-9 4h9m5-4v12m0 0l-4-4m4 4l4-4" />
-          </svg>
+          <input
+            type="text"
+            value={searchTerm}
+            onChange={handleSearchChange}
+            placeholder="Search products..."
+            className="w-full pl-10 pr-10 py-3 bg-white text-gray-800 rounded-xl border border-gray-300 
+                     focus:border-blue-500 focus:ring-4 focus:ring-blue-100 transition-all duration-200 
+                     placeholder-gray-500 text-sm shadow-sm hover:shadow-md focus:shadow-md"
+          />
+
+          {searchTerm && (
+            <button
+              type="button"
+              onClick={handleClearSearch}
+              className="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-blue-600 transition-colors duration-200"
+              aria-label="Clear search"
+            >
+              <svg
+                className="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M6 18L18 6M6 6l12 12"
+                />
+              </svg>
+            </button>
+          )}
         </div>
-        <select
-          value={sortOption}
-          onChange={handleSortChange}
-          className="w-full pl-14 pr-14 py-4 bg-white/95 backdrop-blur-sm text-gray-900 rounded-2xl border-2 border-transparent focus:border-[#EAB308] focus:outline-none focus:ring-4 focus:ring-[#EAB308]/20 transition-all appearance-none cursor-pointer text-base shadow-xl hover:shadow-2xl"
-        >
-          <option value="latest">Sort by Latest</option>
-          <option value="oldest">Sort by Oldest</option>
-        </select>
-        <div className="absolute inset-y-0 right-0 pr-5 flex items-center">
-          <svg className="w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-          </svg>
+
+        {/* Sort Section with Filter Icon */}
+        <div className="w-full md:w-auto">
+          <div className="flex items-center justify-between md:justify-end bg-white rounded-xl p-2 border border-gray-300 shadow-sm hover:shadow-md transition-shadow duration-200">
+            {/* Filter Icon on left */}
+            <svg
+              className="w-5 h-5 text-gray-600 flex-shrink-0 mr-2 md:mr-3"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M3 4h18M6 8h12M9 12h6M11 16h2"
+              />
+            </svg>
+
+            <div className="relative flex-1 md:flex-none">
+              <select
+                value={sortOption}
+                onChange={handleSortChange}
+                className="w-full md:w-auto bg-transparent border-none py-1 pl-2 pr-6 text-sm text-gray-800 rounded-lg 
+                         focus:ring-2 focus:ring-blue-100 focus:outline-none cursor-pointer appearance-none"
+              >
+                <option value="latest">Latest</option>
+                <option value="oldest">Oldest</option>
+              </select>
+
+              <div className="absolute inset-y-0 right-0 flex items-center pr-2 pointer-events-none">
+                <svg
+                  className="w-4 h-4 text-gray-500"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M19 9l-7 7-7-7"
+                  />
+                </svg>
+              </div>
+            </div>
+          </div>
         </div>
-        <div className="absolute inset-0 bg-gradient-to-r from-[#EAB308]/20 to-[#F59E0B]/20 rounded-2xl -z-10 blur-xl opacity-0 group-focus-within:opacity-100 transition-opacity"></div>
       </div>
     </div>
   );
