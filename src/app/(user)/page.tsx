@@ -14,7 +14,7 @@ async function fetchProducts(): Promise<Product[]> {
       headers: {
         'Content-Type': 'application/json',
       },
-        cache: 'no-store'
+      cache: 'no-store'
 
     });
 
@@ -50,7 +50,7 @@ async function fetchImages(): Promise<ImageItem[]> {
       headers: {
         accept: 'application/json',
       },
-  cache: 'no-store'
+      cache: 'no-store'
     });
 
     if (!response.ok) {
@@ -99,7 +99,7 @@ async function fetchStats(): Promise<GlobalReach | null> {
     const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/global/reach/stats`, {
       method: 'GET',
       headers: { 'Content-Type': 'application/json' },
-        cache: 'no-store'
+      cache: 'no-store'
     });
 
     if (!response.ok) {
@@ -123,7 +123,7 @@ async function fetchHeroSection(): Promise<HeroSection | null> {
     const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/hero/section`, {
       method: 'GET',
       headers: { 'Content-Type': 'application/json' },
-     cache: 'no-store'
+      cache: 'no-store'
     });
 
     if (!response.ok) {
@@ -161,7 +161,7 @@ export default async function HomePage() {
     fetchImages(),
     fetchStats(),
     fetchHeroSection(),
-    fetchVideos(), 
+    fetchVideos(),
   ]);
 
   return (
@@ -224,7 +224,7 @@ export default async function HomePage() {
           </div>
           {products.length > 0 ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
-              {products.slice(0, 3).map((product)  => (
+              {products.slice(0, 3).map((product) => (
                 <ProductCard key={product._id} product={product} />
               ))}
             </div>
@@ -233,7 +233,7 @@ export default async function HomePage() {
           )}
           <div className="mt-8">
             <button className="bg-[#DE8855] text-white text-base font-semibold font-['Poppins'] px-6 py-3 rounded-md shadow-lg hover:bg-yellow-700 transition-colors">
-              View Products
+              <Link href="/product"> View Products</Link>
             </button>
           </div>
         </div>
@@ -279,7 +279,7 @@ export default async function HomePage() {
               className="bg-[#DE8855] text-white text-base font-semibold font-['Poppins'] px-8 py-4 rounded-lg shadow-lg hover:bg-orange-500 transition-colors"
               aria-label="View our tobacco products"
             >
-              View Products
+              <Link href="/product"> View Products</Link>
             </button>
           </div>
         </div>
@@ -332,10 +332,10 @@ export default async function HomePage() {
                     className="w-full h-full object-cover"
                     controls
                     muted
-                
+
                     title={video.title}
                   />
-                 
+
                 </div>
               ))}
             </div>

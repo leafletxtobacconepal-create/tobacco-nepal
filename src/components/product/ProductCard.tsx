@@ -15,7 +15,7 @@ export default function ProductCard({ product }: ProductCardProps) {
   return (
     <Link href={`/product/${product._id}`}>
       <div className="bg-[#1A1A1A] rounded-2xl overflow-hidden shadow-[0_4px_6px_rgba(190,107,34,0.5)] 
-        hover:shadow-xl transition-all duration-300 hover:scale-105 
+        hover:shadow-xl transition-all duration-300 
         w-full max-w-sm h-96 cursor-pointer group flex flex-col">
 
         {/* Image Section (2/3 of card) */}

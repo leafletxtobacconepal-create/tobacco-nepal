@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 export default function OurStory() {
   return (
@@ -17,7 +18,7 @@ export default function OurStory() {
               preserving traditional farming methods.
             </p>
             <button className="bg-[#EAB308] text-white text-sm font-semibold font-['Poppins'] px-6 py-3 rounded-md shadow-lg hover:bg-yellow-600 transition-colors">
-              Learn Our Story
+              <Link href="/about"> Learn Our Story</Link>
             </button>
           </div>
           <div className="flex justify-center">
