@@ -141,7 +141,7 @@ export default async function ProductPage({ searchParams }: ProductPageProps) {
           </div>
           <p className="text-xl font-medium font-['Montserrat'] leading-8 max-w-4xl mx-auto bg-gradient-to-r from-[#D2863C] via-[#BE6B22] to-[#D2863C] bg-clip-text text-transparent mb-8">
             Discover our extensive selection of high-quality tobacco products, each expertly crafted with the finest
-            ingredients from Nepal's rich soil.
+            ingredients from Nepals rich soil.
           </p>
           <div className="w-full h-px bg-white/30 max-w-6xl mx-auto"></div>
         </div>
