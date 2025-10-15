@@ -62,7 +62,7 @@ export default function Navbar() {
 
   return (
     <header className="bg-[#211f1b] relative z-50">
-      <div className="p-4 max-w-[90%] mx-auto flex items-center justify-between">
+      <div className="p-4 max-w-7xl mx-auto flex items-center justify-between">
         <div className="flex items-center">
           <Link
             href="/"
