@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 export default function Footer() {
     return (
@@ -41,7 +42,7 @@ export default function Footer() {
                                         </a>
                                     );
                                 }
-                                
+
                                 return (
                                     <a
                                         key={platform}
@@ -174,7 +175,11 @@ export default function Footer() {
                             </a>
                         </div>
                         <div className="text-gray-400">
-                            Powered By: <span className="text-amber-200">LeafletDigitalSolutions</span>
+                            Powered By: <span className="text-amber-200">
+                                <Link href="https://www.leafletdigital.com/" target="_blank">
+                                    LeafletDigitalSolutions
+                                </Link>
+                            </span>
                         </div>
                     </div>
                 </div>
