@@ -35,7 +35,7 @@ export default function ProductPage() {
       const [productResponse, categoryResponse] = await Promise.all([
         fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/product?page=${page}&limit=${limit}`, {
           headers: getAuthHeaders(),
-  cache: 'no-store',
+          cache: 'no-store',
           credentials: "include",
         }),
         fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/category`, {
@@ -119,96 +119,96 @@ export default function ProductPage() {
   }, []);
 
   const handleSubmit = useCallback(
-  async (product: Product & { imageFiles?: File[]; imagesToDelete?: string[] }) => {
-    if (!isAuthenticated) {
-      router.push("/login");
-      return;
-    }
-    setIsLoading(true);
-    const tempId = editingProduct ? product._id : `temp-${Date.now()}`;
-    const optimisticProduct = {
-      ...product,
-      _id: tempId,
-      images: product.images && product.images.length > 0 ? product.images : [{ publicId: "fallback", url: "/images/fallback.jpg", _id: "fallback" }],
-    };
-
-    setProducts((prev) =>
-      editingProduct
-        ? prev.map((p) => (p._id === editingProduct._id ? optimisticProduct : p))
-        : [...prev, optimisticProduct],
-    );
-
-    try {
-      const url = editingProduct
-        ? `${process.env.NEXT_PUBLIC_API_URL}/api/product/${editingProduct._id}`
-        : `${process.env.NEXT_PUBLIC_API_URL}/api/product`;
-      const method = editingProduct ? "PATCH" : "POST";
-
-      const formData = new FormData();
-      formData.append("name", product.name);
-      formData.append("description", product.description);
-      formData.append("flavorProfile", product.flavorProfile || "");
-      formData.append("tobaccoContent", product.tobaccoContent.toString());
-      formData.append("packType", product.packType);
-      formData.append("isFeatured", product.isFeatured.toString());
-      formData.append("category", product.category);
-      formData.append("brand", product.brand || "");
-      product.imageFiles?.forEach((file) => {
-        formData.append("images", file);
-      });
-
-      // Send publicIds of existing images to keep
-      if (product.images?.length) {
-        const existingImagesPublicIds = product.images
-          .filter((image) => !image.publicId.startsWith("temp-")) // Exclude temp images
-          .map((image) => image.publicId);
-        console.log("Sending existingImagesPublicIds:", existingImagesPublicIds); // Debug log
-        formData.append("existingImagesPublicIds", JSON.stringify(existingImagesPublicIds));
-      }
-
-      const response = await fetch(url, {
-        method,
-        body: formData,
-        credentials: "include",
-      });
-
-      if (response.status === 401) {
-        setIsAuthenticated(false);
+    async (product: Product & { imageFiles?: File[]; imagesToDelete?: string[] }) => {
+      if (!isAuthenticated) {
         router.push("/login");
-        throw new Error("Session expired. Please log in again.");
+        return;
       }
+      setIsLoading(true);
+      const tempId = editingProduct ? product._id : `temp-${Date.now()}`;
+      const optimisticProduct = {
+        ...product,
+        _id: tempId,
+        images: product.images && product.images.length > 0 ? product.images : [{ publicId: "fallback", url: "/images/fallback.jpg", _id: "fallback" }],
+      };
 
-      if (!response.ok) {
-        const errorData = await response.json().catch(() => ({}));
-        console.error("Product API Error:", errorData);
-        throw new Error(errorData.message || `Failed to ${editingProduct ? "update" : "save"} product.`);
-      }
-
-      if (!editingProduct) {
-        const newTotalProducts = totalProducts + 1;
-        const newTotalPages = Math.ceil(newTotalProducts / limit);
-        setTotalPages(newTotalPages);
-        const newPage = Math.ceil(newTotalProducts / limit);
-        setPage(newPage);
-      }
-
-      await fetchData();
-    } catch (err: unknown) {
-      console.error("Submit Error:", err);
       setProducts((prev) =>
         editingProduct
-          ? prev.map((p) => (p._id === editingProduct._id ? editingProduct : p))
-          : prev.filter((p) => p._id !== tempId),
+          ? prev.map((p) => (p._id === editingProduct._id ? optimisticProduct : p))
+          : [...prev, optimisticProduct],
       );
-      setError(err instanceof Error ? err.message : "Failed to save product.");
-    } finally {
-      setIsLoading(false);
-      setIsPopupOpen(false);
-      setEditingProduct(undefined);
-    }
-  },
-  [editingProduct, fetchData, limit, totalProducts, isAuthenticated, router],
-);
+
+      try {
+        const url = editingProduct
+          ? `${process.env.NEXT_PUBLIC_API_URL}/api/product/${editingProduct._id}`
+          : `${process.env.NEXT_PUBLIC_API_URL}/api/product`;
+        const method = editingProduct ? "PATCH" : "POST";
+
+        const formData = new FormData();
+        formData.append("name", product.name);
+        formData.append("description", product.description);
+        formData.append("flavorProfile", product.flavorProfile || "");
+        formData.append("tobaccoContent", product.tobaccoContent.toString());
+        formData.append("packType", product.packType);
+        formData.append("isFeatured", product.isFeatured.toString());
+        formData.append("category", product.category);
+        formData.append("brand", product.brand || "");
+        product.imageFiles?.forEach((file) => {
+          formData.append("images", file);
+        });
+
+        // Send publicIds of existing images to keep
+        if (product.images?.length) {
+          const existingImagesPublicIds = product.images
+            .filter((image) => !image.publicId.startsWith("temp-")) // Exclude temp images
+            .map((image) => image.publicId);
+          console.log("Sending existingImagesPublicIds:", existingImagesPublicIds); // Debug log
+          formData.append("existingImagesPublicIds", JSON.stringify(existingImagesPublicIds));
+        }
+
+        const response = await fetch(url, {
+          method,
+          body: formData,
+          credentials: "include",
+        });
+
+        if (response.status === 401) {
+          setIsAuthenticated(false);
+          router.push("/login");
+          throw new Error("Session expired. Please log in again.");
+        }
+
+        if (!response.ok) {
+          const errorData = await response.json().catch(() => ({}));
+          console.error("Product API Error:", errorData);
+          throw new Error(errorData.message || `Failed to ${editingProduct ? "update" : "save"} product.`);
+        }
+
+        if (!editingProduct) {
+          const newTotalProducts = totalProducts + 1;
+          const newTotalPages = Math.ceil(newTotalProducts / limit);
+          setTotalPages(newTotalPages);
+          const newPage = Math.ceil(newTotalProducts / limit);
+          setPage(newPage);
+        }
+
+        await fetchData();
+      } catch (err: unknown) {
+        console.error("Submit Error:", err);
+        setProducts((prev) =>
+          editingProduct
+            ? prev.map((p) => (p._id === editingProduct._id ? editingProduct : p))
+            : prev.filter((p) => p._id !== tempId),
+        );
+        setError(err instanceof Error ? err.message : "Failed to save product.");
+      } finally {
+        setIsLoading(false);
+        setIsPopupOpen(false);
+        setEditingProduct(undefined);
+      }
+    },
+    [editingProduct, fetchData, limit, totalProducts, isAuthenticated, router],
+  );
 
   const handleDelete = useCallback(
     async (id: string) => {
@@ -299,7 +299,7 @@ export default function ProductPage() {
               <h2 className="text-4xl font-bold bg-gradient-to-r from-gray-900 via-blue-800 to-indigo-900 bg-clip-text text-transparent">
                 Product Management
               </h2>
-             
+
             </div>
             <div className="flex gap-4">
               <button
@@ -355,7 +355,7 @@ export default function ProductPage() {
         <div className="bg-white rounded-2xl shadow-xl border border-gray-200 overflow-hidden min-h-[100px]">
           <div className="px-6 py-4 bg-gradient-to-r from-gray-50 to-blue-50 border-b border-gray-200">
             <h3 className="text-xl font-bold text-gray-900">Products</h3>
-       
+
           </div>
 
           <div className="overflow-auto max-h-[700px]">
@@ -438,22 +438,22 @@ export default function ProductPage() {
                     </td>
 
                     <td className="p-2" role="cell">
-                      <div className="flex flex-row space-x-2">
-                        <div>
+                      <div className="flex flex-wrap gap-x-16 gap-y-2"> {/* <- updated gaps */}
+                        <div className="w-[100px]">
                           <span className="text-xs font-medium text-gray-500 uppercase tracking-wide block mb-1">
                             Flavor
                           </span>
-                          <span className="text-sm text-gray-700 leading-tight max-w-[150px] break-words">
+                          <span className="text-sm text-gray-700 leading-tight break-words">
                             {product.flavorProfile || "Not specified"}
                           </span>
                         </div>
-                        <div>
+                        <div className="">
                           <span className="text-xs font-medium text-gray-500 uppercase tracking-wide block mb-1">
                             Tobacco
                           </span>
                           <span className="text-sm font-semibold text-gray-900">{product.tobaccoContent}%</span>
                         </div>
-                        <div>
+                        <div className="min-w-[80px]">
                           <span className="text-xs font-medium text-gray-500 uppercase tracking-wide block mb-1">
                             Pack
                           </span>
@@ -462,14 +462,14 @@ export default function ProductPage() {
                       </div>
                     </td>
 
+
                     <td className="p-2 text-center" role="cell">
                       <div className="flex justify-center items-center">
                         <span
-                          className={`inline-flex items-center px-2 py-1 rounded-full text-sm font-semibold ${
-                            product.isFeatured
-                              ? "bg-yellow-100 text-yellow-800 border border-yellow-200"
-                              : "bg-gray-100 text-gray-700 border border-gray-200"
-                          }`}
+                          className={`inline-flex items-center px-2 py-1 rounded-full text-sm font-semibold ${product.isFeatured
+                            ? "bg-yellow-100 text-yellow-800 border border-yellow-200"
+                            : "bg-gray-100 text-gray-700 border border-gray-200"
+                            }`}
                         >
                           {product.isFeatured ? (
                             <>
@@ -505,6 +505,8 @@ export default function ProductPage() {
                         </button>
                       </div>
                     </td>
+
+                    
                   </tr>
                 ))}
               </tbody>
