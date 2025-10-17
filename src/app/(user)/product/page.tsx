@@ -149,7 +149,7 @@ export default async function ProductPage({ searchParams }: ProductPageProps) {
           </p>
         </div>
       </div>
-          <div className="w-full h-px bg-white/30 mt-1 mx-auto"></div>
+
 
       <div className="relative max-w-7xl mx-auto px-6 pb-20">
         {/* Search and Sort Form */}
@@ -164,7 +164,7 @@ export default async function ProductPage({ searchParams }: ProductPageProps) {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                 </svg>
                 <span className="text-sm font-medium">Search: {searchTerm}</span>
-                <Link href={getHrefWithout("search")} className="hover:text-[#F59E0B] transition-colors">
+                <Link  scroll={false} href={getHrefWithout("search")} className="hover:text-[#F59E0B] transition-colors">
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                   </svg>
@@ -179,7 +179,7 @@ export default async function ProductPage({ searchParams }: ProductPageProps) {
                 <span className="text-sm font-medium">
                   Category: {categories.find(cat => cat._id === selectedCategory)?.categoryName || "Unknown"}
                 </span>
-                <Link href={getHrefWithout("category")} className="hover:text-[#F59E0B] transition-colors">
+                <Link scroll={false} href={getHrefWithout("category")} className="hover:text-[#F59E0B] transition-colors">
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                   </svg>
@@ -214,11 +214,11 @@ export default async function ProductPage({ searchParams }: ProductPageProps) {
           </p>
         </div>
 
-              {/* Category Filter - Replaces the buttons with a dropdown for mobile */}
+        {/* Category Filter - Replaces the buttons with a dropdown for mobile */}
         {!searchTerm && (
-          <CategoryFilter 
-            categories={categories} 
-            selectedCategory={selectedCategory} 
+          <CategoryFilter
+            categories={categories}
+            selectedCategory={selectedCategory}
           />
         )}
 
@@ -300,6 +300,7 @@ export default async function ProductPage({ searchParams }: ProductPageProps) {
               return (
                 <Link
                   key={pageNum}
+                  scroll={false}
                   href={`/product?${new URLSearchParams({
                     ...(searchTerm && { search: searchTerm }),
                     ...(selectedCategory && { category: selectedCategory }),
