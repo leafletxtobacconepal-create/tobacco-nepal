@@ -127,18 +127,18 @@ export default function BlogContentSection({ heading, content, images, imagePosi
   const isImageRight = imagePosition === "right";
 
   return (
-    <section className="py-12 md:py-16 lg:py-20">
+    <section className="pt-24 pb-12">
       
       <div
-        className={`grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 items-center ${
+        className={`grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 items-center  ${
           isImageRight ? "md:grid-flow-col" : "md:grid-flow-col-dense"
         }`}
       >
-        <div className={`${isImageRight ? "order-1 md:order-1" : "order-1 md:order-2"}`}>
+        <div className={`${isImageRight ? "order-1 md:order-1" : "order-1 md:order-2"} h-full`}>
           <h2 className="text-3xl md:text-4xl font-bold text-[#FF7700] mb-6">{heading}</h2>
           <div className="space-y-6">
             <div
-              className="text-[#ffff] text-base md:text-lg leading-relaxed
+              className="text-[#ffff] text-base md:text-lg leading-relaxed text-justify 
                 /* Style the HTML elements inside the content */
                 [&_h1]:text-3xl [&_h1]:md:text-4xl [&_h1]:font-bold [&_h1]:text-[#FF7700] [&_h1]:mb-6 [&_h1]:mt-8 [&_h1]:leading-tight
                 [&_h2]:text-2xl [&_h2]:md:text-3xl [&_h2]:font-bold [&_h2]:text-[#FF7700] [&_h2]:mb-5 [&_h2]:mt-7 [&_h2]:leading-tight
@@ -192,7 +192,7 @@ export default function BlogContentSection({ heading, content, images, imagePosi
         <div className={`${isImageRight ? "order-2 md:order-2" : "order-2 md:order-1"}`}>
           <div className="relative w-full h-64 md:h-96 rounded-lg overflow-hidden shadow-xl">
             <Image 
-              src={images[0]?.secure_url} 
+              src={images[0]?.secure_url || "/images/about.png"} 
               alt={heading} 
               fill 
               className="object-cover transition-transform duration-300 hover:scale-105" 
