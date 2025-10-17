@@ -2,21 +2,21 @@
 import ArticleCard from "./article-card";
 
 interface Article {
-  id: string;
-  image: string;
-  title: string;
-  description: string;
-  author: string;
-  date: string;
+	id: string;
+	image: string;
+	title: string;
+	description: string;
+	author: string;
+	date: string;
 }
 
 interface RelatedArticlesProps {
-  currentArticleId: string | number;
-  relatedArticles: Article[];
+	currentArticleId: string | number;
+	relatedArticles: Article[];
 }
 
 export default function RelatedArticles({ relatedArticles }: RelatedArticlesProps) {
-  return (
+	return (
 		<section className="bg-[#1D1D1D] py-8 px-8 md:px-16 pb-24 max-w-7xl mx-auto">
 			<div className="max-w-7xl mx-auto">
 				<div className="flex items-center gap-3 mb-12">
@@ -35,7 +35,7 @@ export default function RelatedArticles({ relatedArticles }: RelatedArticlesProp
 							description={article.description}
 							author={article.author}
 							date={article.date}
-							tags={article.tags || []}
+							tags={[]}
 						/>
 					))}
 				</div>
