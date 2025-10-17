@@ -11,7 +11,7 @@ import { Article, Blog } from "../../../../../types";
 
 async function fetchBlogPost(id: string): Promise<Blog | null> {
   try {
-    
+
     const directResponse = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/blog/${id}`, {
       headers: {
         Accept: "application/json",
@@ -53,13 +53,13 @@ async function fetchBlogPostFromAll(id: string): Promise<Blog | null> {
       }
 
       const { data, pagination } = await response.json();
-      
-  
+
+
       if (pagination && pagination.totalPages) {
         totalPages = pagination.totalPages;
       }
 
-     
+
       const blogPost = data.find((post: Blog) => post._id === id);
       if (blogPost) {
         return blogPost as Blog;
@@ -68,7 +68,7 @@ async function fetchBlogPostFromAll(id: string): Promise<Blog | null> {
       currentPage++;
     } while (currentPage <= totalPages);
 
-   
+
     throw new Error("Blog post not found");
   } catch (error) {
     console.error("Error fetching blog post from all:", error);
@@ -93,10 +93,10 @@ async function fetchRelatedArticles(currentArticleId: string): Promise<Article[]
     }
 
     const responseData = await response.json();
-   
 
-    
-    const data = responseData.data; 
+
+
+    const data = responseData.data;
 
     const related = data
       .filter((post: Blog) => post._id !== currentArticleId)
@@ -115,7 +115,7 @@ async function fetchRelatedArticles(currentArticleId: string): Promise<Article[]
         tag: "Sustainable Methods",
       }));
 
-   
+
     return related;
   } catch (error) {
     console.error("Error fetching related articles:", error);
@@ -124,10 +124,10 @@ async function fetchRelatedArticles(currentArticleId: string): Promise<Article[]
 }
 
 export default async function IndividualBlogPage({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = await params; 
+  const { id } = await params;
   const blogPost = await fetchBlogPost(id);
   console.log(blogPost);
-  
+
   const relatedArticles = await fetchRelatedArticles(id);
 
   if (!blogPost) {
@@ -137,7 +137,7 @@ export default async function IndividualBlogPage({ params }: { params: Promise<{
           <h1 className="text-4xl text-[#FF7700] font-bold">Blog Post Not Found</h1>
           <p className="text-[#EAB308] mt-4">The requested blog post could not be found.</p>
           <div className="mt-8">
-         
+
 
 
 
@@ -152,22 +152,22 @@ export default async function IndividualBlogPage({ params }: { params: Promise<{
     heroImage: blogPost.coverImage.secure_url || "/placeholder.svg",
     title: blogPost.title,
     description: blogPost.subtitle,
-    author: blogPost.author || "Admin",
+    author: "Admin",
     date: new Date(blogPost.createdAt).toLocaleDateString("en-US", {
       year: "numeric",
       month: "long",
       day: "numeric",
     }),
-    tag: blogPost.tag || "Sustainable Methods",
+    tag: "Sustainable Methods",
     contentSections: [
       {
         heading: "Main Content",
-        content: blogPost.content, 
+        content: blogPost.content,
         images: blogPost.images?.map((img, index) => ({
           secure_url: img.secure_url || "/placeholder.svg",
           publicId: img.publicId,
-          _id: img._id || `image-${index}`, 
-        })) || [], 
+          _id: img._id || `image-${index}`,
+        })) || [],
         imagePosition: "right" as "left" | "right",
       },
     ],
@@ -187,7 +187,7 @@ export default async function IndividualBlogPage({ params }: { params: Promise<{
       <div className="container mx-auto max-w-7xl px-8 md:px-16">
         {article.contentSections.map((section, index) => (
           <BlogContentSection
-            key={`section-${index}`} 
+            key={`section-${index}`}
             heading={section.heading}
             content={section.content}
             images={section.images}
