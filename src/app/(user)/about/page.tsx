@@ -1,8 +1,7 @@
 
-import HeroSection from "../../../components/about/HeroSection"
-import CompanySection from "../../../components/about/CompanySection"
-import LeadershipSection from "../../../components/about/LeaderShipSection"
-import CoreValuesSection from "../../../components/about/CoreValues"
+import CompanySection from "@/components/about/CompanySection"
+import CoreValuesSection from "@/components/about/CoreValues"
+import HeroSection from "@/components/about/HeroSection"
 
 
 export default function AboutPage() {
@@ -10,7 +9,6 @@ export default function AboutPage() {
     <div className="min-h-screen bg-black">
       <HeroSection />
       <CompanySection />
-      <LeadershipSection />
       <CoreValuesSection />
  
     </div>

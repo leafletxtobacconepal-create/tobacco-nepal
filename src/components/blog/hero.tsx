@@ -1,7 +1,22 @@
+import Image from "next/image";
+
 export default function Hero() {
   return (
-		<section className="bg-black py-20 px-4 border-b border-[#E7E5E4]">
-			<div className="max-w-4xl mx-auto text-center">
+		<section className="relative bg-black py-20 px-4 border-b border-[#E7E5E4]">
+
+      {/* Background Image */}
+            <div className="absolute inset-0">
+              <Image
+                src="/images/bloghero.png"
+                alt="Tobacco fields background"
+                fill
+                className="object-cover brightness-[0.3] blur-xs"
+                style={{ objectFit: "cover" }}
+                priority
+              />
+            </div>
+
+			<div className="relative z-10 max-w-4xl mx-auto text-center">
 				<h1 className="text-6xl md:text-7xl font-bold text-[#DF954E] mb-8">
 					Blog
 				</h1>
