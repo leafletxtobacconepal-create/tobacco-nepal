@@ -47,6 +47,7 @@ next: { revalidate: 60 } ,
 
       if (similarResponse.ok) {
         const similarData = await similarResponse.json();
+        console.log("similar",similarData)
         const similarArray = Array.isArray(similarData) ? similarData : similarData.data || similarData.products || [];
         similarProducts = similarArray
           .filter((p: Product) => p._id !== productId)
@@ -73,7 +74,7 @@ next: { revalidate: 60 } ,
 
   if (error || !product) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-black via-gray-900 to-black">
+      <div className="min-h-screen bg-[#121212]">
         <div className="max-w-7xl mx-auto px-6 py-12">
           <div className="text-center py-20">
             <h2 className="text-2xl font-bold text-red-400 mb-4">Product Not Found</h2>
@@ -92,7 +93,7 @@ next: { revalidate: 60 } ,
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-black via-gray-900">
+    <div className="min-h-screen bg-black">
       <div className="max-w-7xl mx-auto px-6 py-12">
         {/* Back Button */}
         <Link
@@ -111,38 +112,40 @@ next: { revalidate: 60 } ,
           {/* Product Info */}
           <div className="space-y-8">
             <div>
-              <h1 className="text-4xl lg:text-5xl font-bold text-[#EAB308] mb-4 font-['Poppins']">{product.name}</h1>
+              <h1 className="text-4xl lg:text-5xl font-bold text-[#AF5600] mb-4 font-['Poppins']">{product.name}</h1>
               <div className="space-y-4">
-                <h3 className="text-xl font-semibold text-[#D2863C]">Description</h3>
+                <h3 className="text-xl font-semibold text-[#C28957]">Description</h3>
                 <p className="text-gray-300 leading-relaxed text-lg">{product.description}</p>
               </div>
             </div>
 
             {/* Specifications */}
-            <div className="space-y-6">
-              <h3 className="text-xl font-semibold text-[#D2863C]">Specifications</h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {product.flavorProfile && (
-                  <div className="bg-gray-800/50 rounded-lg p-4">
-                    <span className="text-gray-400 text-sm">Flavor Profile:</span>
-                    <p className="text-white font-medium">{product.flavorProfile}</p>
+              <div className="space-y-6">
+              <h3 className="text-xl font-semibold text-[#C28957] border-b border-[#EAB308]/30 pb-2">Specifications</h3>
+              <div className="bg-black rounded-lg p-6 border border-[#EAB308]/20 shadow-[0_0_20px_rgba(255,255,255,0.1)]">
+                <div className="space-y-4">
+                  {product.flavorProfile && (
+                    <div className="flex flex-col">
+                      <span className="text-gray-400 text-sm font-medium">Flavor Profile:</span>
+                      <p className="text-white text-base">{product.flavorProfile}</p>
+                    </div>
+                  )}
+                  <div className="flex flex-col">
+                    <span className="text-gray-400 text-sm font-medium">Tobacco Content:</span>
+                    <p className="text-white text-base">{product.tobaccoContent}%</p>
                   </div>
-                )}
-                {product.packType && (
-                  <div className="bg-gray-800/50 rounded-lg p-4">
-                    <span className="text-gray-400 text-sm">Pack Type:</span>
-                    <p className="text-white font-medium">{product.packType}</p>
-                  </div>
-                )}
-                {product.brand && (
-                  <div className="bg-gray-800/50 rounded-lg p-4">
-                    <span className="text-gray-400 text-sm">Brand:</span>
-                    <p className="text-white font-medium">{product.brand}</p>
-                  </div>
-                )}
-                <div className="bg-gray-800/50 rounded-lg p-4">
-                  <span className="text-gray-400 text-sm">Tobacco Content:</span>
-                  <p className="text-white font-medium">{product.tobaccoContent}%</p>
+                  {product.brand && (
+                    <div className="flex flex-col">
+                      <span className="text-gray-400 text-sm font-medium">Brand:</span>
+                      <p className="text-white text-base">{product.brand}</p>
+                    </div>
+                  )}
+                  {product.packType && (
+                    <div className="flex flex-col">
+                      <span className="text-gray-400 text-sm font-medium">Pack Type:</span>
+                      <p className="text-white text-base">{product.packType}</p>
+                    </div>
+                  )}
                 </div>
               </div>
             </div>

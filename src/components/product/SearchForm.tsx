@@ -42,9 +42,9 @@ export default function SearchForm({
 
   return (
     <div className="w-full mb-6">
-      <div className="flex flex-col md:flex-row gap-3 md:gap-4">
+      <div className="flex flex-col md:flex-row gap-3 justify-between md:gap-4">
         {/* Search Input */}
-        <div className="relative flex-1">
+        <div className="relative w-l flex-1">
           <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
             <svg
               className="w-4 h-4 text-gray-500"

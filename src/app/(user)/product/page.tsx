@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 
 import { Category, Product } from "@/app/types";
 import SearchForm from "../../../components/product/SearchForm";
@@ -92,7 +93,7 @@ export default async function ProductPage({ searchParams }: ProductPageProps) {
 
   if (error && products.length === 0 && categories.length === 0) {
     return (
-      <section className="w-full bg-gradient-to-br from-black via-gray-900 to-black min-h-screen flex items-center justify-center">
+      <section className="w-full bg-black min-h-screen flex items-center justify-center">
         <div className="text-center p-8 bg-red-900/20 border border-red-500/30 rounded-2xl backdrop-blur-sm">
           <svg className="w-16 h-16 text-red-500 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path
@@ -125,27 +126,30 @@ export default async function ProductPage({ searchParams }: ProductPageProps) {
   };
 
   return (
-    <section className="w-full bg-gradient-to-br from-black via-gray-900 to-black min-h-screen relative overflow-hidden">
-      <div className="absolute inset-0 opacity-5">
-        <div className="absolute top-20 left-10 w-72 h-72 bg-[#EAB308] rounded-full blur-3xl"></div>
-        <div className="absolute top-40 right-20 w-96 h-96 bg-[#D2863C] rounded-full blur-3xl"></div>
-        <div className="absolute bottom-20 left-1/3 w-80 h-80 bg-[#BE6B22] rounded-full blur-3xl"></div>
-      </div>
+    <section className="w-full bg-black min-h-screen relative overflow-hidden">
+
       <div className="relative text-center py-20 px-6">
-        <div className="max-w-6xl mx-auto">
+        <Image
+          src="/images/product.jpg"
+          alt="Premium products background"
+          fill
+          className="object-cover opacity-[0.2] blur-sm "
+          priority
+        />
+        <div className="max-w-6xl mx-auto relative z-10">
           <div className="inline-block mb-6">
-            <h1 className="text-6xl md:text-7xl font-bold font-['Poppins'] leading-tight bg-gradient-to-r from-[#EAB308] via-[#F59E0B] to-[#EAB308] bg-clip-text text-transparent animate-pulse">
+            <h1 className="text-6xl md:text-7xl font-bold font-['Poppins'] leading-tight text-[#DF954E]  animate-pulse">
               Our Premium Products
             </h1>
             <div className="h-1 bg-gradient-to-r from-transparent via-[#EAB308] to-transparent mt-4"></div>
           </div>
-          <p className="text-xl font-medium font-['Montserrat'] leading-8 max-w-4xl mx-auto bg-gradient-to-r from-[#D2863C] via-[#BE6B22] to-[#D2863C] bg-clip-text text-transparent mb-8">
+          <p className="text-xl font-medium font-['Montserrat'] leading-8 max-w-4xl mx-auto text-[#F7E2A2] mb-8">
             Discover our extensive selection of high-quality tobacco products, each expertly crafted with the finest
             ingredients from Nepals rich soil.
           </p>
-          <div className="w-full h-px bg-white/30 max-w-6xl mx-auto"></div>
         </div>
       </div>
+          <div className="w-full h-px bg-white/30 mt-1 mx-auto"></div>
 
       <div className="relative max-w-7xl mx-auto px-6 pb-20">
         {/* Search and Sort Form */}
@@ -210,7 +214,7 @@ export default async function ProductPage({ searchParams }: ProductPageProps) {
           </p>
         </div>
 
-        {/* Category Filter - Replaces the buttons with a dropdown for mobile */}
+              {/* Category Filter - Replaces the buttons with a dropdown for mobile */}
         {!searchTerm && (
           <CategoryFilter 
             categories={categories} 
