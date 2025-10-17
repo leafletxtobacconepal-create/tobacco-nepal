@@ -1,4 +1,4 @@
-import { Award, HouseIcon, Leaf, Handshake } from "lucide-react"
+import { Award, HouseIcon, Handshake } from "lucide-react"
 
 const values = [
   {
