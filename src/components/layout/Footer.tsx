@@ -4,7 +4,7 @@ import Link from "next/link";
 export default function Footer() {
     return (
         <footer
-            className="w-full py-8 text-white font-['Saira']"
+            className="w-full py-8 text-white font-['Poppins']"
             style={{ backgroundColor: "#150D06" }}
         >
             <div className="max-w-7xl mx-auto px-4">
@@ -16,7 +16,7 @@ export default function Footer() {
                                 <span style={{ color: "#FFC100" }}>World</span>
                             </span>
                         </div>
-                        <p className="text-sm font-light mb-5 leading-relaxed" style={{ color: "#FFECB3" }}>
+                        <p className="text-sm font-light mb-5 leading-relaxed text-justify" style={{ color: "#FFECB3" }}>
                             Discover genuine Nepalese tobacco items that arent found anywhere
                             else. Experience unique flavors that capture the spirit of Nepals
                             cultural legacy.

@@ -126,6 +126,8 @@ async function fetchRelatedArticles(currentArticleId: string): Promise<Article[]
 export default async function IndividualBlogPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params; 
   const blogPost = await fetchBlogPost(id);
+  console.log(blogPost);
+  
   const relatedArticles = await fetchRelatedArticles(id);
 
   if (!blogPost) {
@@ -150,13 +152,13 @@ export default async function IndividualBlogPage({ params }: { params: Promise<{
     heroImage: blogPost.coverImage.secure_url || "/placeholder.svg",
     title: blogPost.title,
     description: blogPost.subtitle,
-    author: "Mr. Shah",
+    author: blogPost.author || "Admin",
     date: new Date(blogPost.createdAt).toLocaleDateString("en-US", {
       year: "numeric",
       month: "long",
       day: "numeric",
     }),
-    tag: "Sustainable Methods", 
+    tag: blogPost.tag || "Sustainable Methods",
     contentSections: [
       {
         heading: "Main Content",
@@ -182,7 +184,7 @@ export default async function IndividualBlogPage({ params }: { params: Promise<{
         tag={article.tag}
       />
 
-      <div className="container mx-auto max-w-7xl">
+      <div className="container mx-auto max-w-7xl px-8 md:px-16">
         {article.contentSections.map((section, index) => (
           <BlogContentSection
             key={`section-${index}`} 
