@@ -1,5 +1,6 @@
 
 import CompanySection from "@/components/about/CompanySection"
+import CorePrinciples from "@/components/about/CorePrinciples"
 import CoreValuesSection from "@/components/about/CoreValues"
 import HeroSection from "@/components/about/HeroSection"
 
@@ -10,7 +11,7 @@ export default function AboutPage() {
       <HeroSection />
       <CompanySection />
       <CoreValuesSection />
- 
+      <CorePrinciples />
     </div>
   )
 }

@@ -1,25 +1,22 @@
-import { Award, Leaf, Lightbulb } from "lucide-react"
+import { Award, HouseIcon, Leaf, Handshake } from "lucide-react"
 
 const values = [
-	{
-		icon: Award,
-		title: "Quality Assurance",
-		description:
-			"We prioritize maintaining the highest quality standards in our tobacco products, ensuring customer satisfaction and trust with every product we create.",
-	},
-	{
-		icon: Lightbulb,
-		title: "Innovation and Technology",
-		description:
-			"We constantly strive for innovation, incorporating the latest manufacturing technologies to enhance our products and streamline our production processes.",
-	},
-	{
-		icon: Leaf,
-		title: "Sustainable Development",
-		description:
-			"We are committed to sustainable growth — mobilizing resources responsibly, reducing environmental impact, and contributing to a better, greener future.",
-	},
-];
+  {
+    icon: Award,
+    title: "Quality",
+    description: "Uncompromising commitment to excellence in every product we create.",
+  },
+  {
+    icon: HouseIcon,
+    title: "Heritage",
+    description: "Honoring our rich history while building for the future.",
+  },
+  {
+    icon: Handshake,
+    title: "Integrity",
+    description: "Honest, transparent relationships with all our stakeholders.",
+  },
+]
 
 export default function CoreValuesSection() {
   return (
