@@ -224,7 +224,7 @@ export default async function ProductPage({ searchParams }: ProductPageProps) {
             {products.map((product, index) => (
               <div
                 key={product._id}
-                className="transform transition-all duration-300 hover:scale-105 w-full h-96"
+                className="transform transition-all duration-300  w-full h-96"
                 style={{ animationDelay: `${index * 100}ms` }}
               >
                 <ProductCard product={product} />

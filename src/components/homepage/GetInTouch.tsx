@@ -7,7 +7,7 @@ export default function GetInTouch() {
           Discover the best assortment of high-quality tobacco products, carefully chosen for enthusiasts who appreciate authenticity, heritage, and workmanship.
         </p>
         <div className="bg-black flex justify-center space-x-4 p-4">
-          <button className="bg-[#DE8855] text-white text-sm font-semibold font-['Poppins'] px-6 py-3 rounded-lg shadow-[0_4px_6px_rgba(0,0,0,0.3)] hover:bg-[#C76F44] transition-colors">
+          <button className="bg-[#eab308] text-black cursor-pointer hover:bg-amber-300 sm:text-[18px] font-bold text-shadow-2xs font-['Poppins'] px-4 py-2 sm:px-6 sm:py-2 rounded-lg shadow-[0_4px_6px_rgba(0,0,0,0.3)]">
             Contact Us
           </button>
           <button className="bg-black text-[#EAB308] text-sm font-semibold font-['Poppins'] px-6 py-3 rounded-lg border-2 border-[#EAB308] shadow-[0_4px_6px_rgba(0,0,0,0.3)] hover:bg-gray-800 transition-colors">

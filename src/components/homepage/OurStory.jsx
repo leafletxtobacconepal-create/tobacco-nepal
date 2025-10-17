@@ -10,14 +10,14 @@ export default function OurStory() {
             <h2 className="text-[#F8985F] text-5xl font-bold font-['Poppins'] leading-tight mb-8">
               Our Story
             </h2>
-            <p className="text-[#634E0C] text-xl font-semibold font-['Montserrat'] leading-7 mb-8">
+            <p className="text-[#61511c] text-xl font-semibold  leading-7 mb-8">
               Founded in 1985, Himalayan Tobacco has been cultivating and
               processing premium tobacco in the pristine foothills of the
               Himalayas for over three decades. Our journey began with a simple
               mission: to produce the finest quality tobacco products while
               preserving traditional farming methods.
             </p>
-            <button className="bg-[#EAB308] text-white text-sm font-semibold font-['Poppins'] px-6 py-3 rounded-md shadow-lg hover:bg-yellow-600 transition-colors">
+            <button className="bg-[#EAB308] text-black font-semibold font-['Poppins'] px-6 py-3 rounded-md shadow-lg hover:bg-yellow-600 transition-colors">
               <Link href="/about"> Learn Our Story</Link>
             </button>
           </div>
