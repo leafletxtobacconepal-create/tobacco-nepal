@@ -56,7 +56,7 @@ export default async function ProductPage({ searchParams }: ProductPageProps) {
     if (searchTerm.trim()) params.append("name", searchTerm.trim());
     if (selectedCategory) params.append("categoryId", selectedCategory);
 
-    const productUrl = `${process.env.NEXT_PUBLIC_API_URL}/api/product?${params.toString()}`;
+    const productUrl = `${process.env.NEXT_PUBLIC_API_URL}/api/product/category/filter?${params.toString()}`;
     console.log("Fetching products from:", productUrl);
 
     const productResponse = await fetch(productUrl, {
