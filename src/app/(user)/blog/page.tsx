@@ -72,7 +72,7 @@ export default async function BlogPage({
   const currentPage = isNaN(parseInt(pageParam, 10)) ? 1 : parseInt(pageParam, 10);
 
   const { articles, pagination } = await fetchArticles(currentPage);
-
+  
   return (
     <main className="min-h-screen bg-black">
       <Hero />
