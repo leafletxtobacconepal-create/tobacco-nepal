@@ -23,7 +23,7 @@ export default function BlogPostHero({ image, title, description, author, date, 
   };
 
   return (
-    <section className="relative w-full h-[500px] md:h-[600px] lg:h-[700px] overflow-hidden">
+    <section className="relative w-full h-[450px]  overflow-hidden max-w-7xl mx-auto">
       <Image
         src={image || "/placeholder.svg"}
         alt="Hero Background"

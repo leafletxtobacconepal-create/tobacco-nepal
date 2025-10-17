@@ -17,7 +17,7 @@ interface RelatedArticlesProps {
 
 export default function RelatedArticles({ relatedArticles }: RelatedArticlesProps) {
   return (
-		<section className="bg-[#1D1D1D] py-8 px-8 md:px-16 pb-24">
+		<section className="bg-[#1D1D1D] py-8 px-8 md:px-16 pb-24 max-w-7xl mx-auto">
 			<div className="max-w-7xl mx-auto">
 				<div className="flex items-center gap-3 mb-12">
 					<h2 className="text-3xl md:text-4xl font-bold text-[#EAB308]">
