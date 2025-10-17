@@ -5,19 +5,19 @@ const values = [
 		icon: Award,
 		title: "Quality Assurance",
 		description:
-			"We prioritize maintaining the highest quality standards in our tobacco products, ensuring customer satisfaction and trust with every product we create.",
+			"We ensure top quality in every tobacco product, earning customer trust and satisfaction.",
 	},
 	{
 		icon: Lightbulb,
 		title: "Innovation and Technology",
 		description:
-			"We constantly strive for innovation, incorporating the latest manufacturing technologies to enhance our products and streamline our production processes.",
+			"We use advanced manufacturing technologies to improve quality and efficiency.",
 	},
 	{
 		icon: Leaf,
 		title: "Sustainable Development",
 		description:
-			"We are committed to sustainable growth — mobilizing resources responsibly, reducing environmental impact, and contributing to a better, greener future.",
+			"We promote responsible growth by reducing environmental impact and building a greener future.",
 	},
 ];
 

@@ -22,7 +22,7 @@ export default function Footer() {
                             cultural legacy.
                         </p>
                         <div className="flex space-x-3">
-                            {["facebook", "instagram", "whatsappFooter"].map((platform) => {
+                            {["facebook", "whatsappFooter"].map((platform) => {
                                 if (platform === "whatsappFooter") {
                                     return (
                                         <a
@@ -127,16 +127,16 @@ export default function Footer() {
                                         Terms & Conditions
                                     </a>
                                 </li>
-                                <li>
+                                {/* <li>
                                     <a href="#" className="hover:text-yellow-300 transition-colors duration-200">
                                         Privacy Policy
                                     </a>
-                                </li>
-                                <li>
+                                </li> */}
+                                {/* <li>
                                     <a href="#" className="hover:text-yellow-300 transition-colors duration-200">
                                         Age Restriction
                                     </a>
-                                </li>
+                                </li> */}
                             </ul>
                         </div>
                     </div>
@@ -161,18 +161,18 @@ export default function Footer() {
                 <div className="border-t border-gray-800 pt-6">
                     <div className="flex flex-col md:flex-row justify-between items-center text-xs">
                         <div className="mb-3 md:mb-0 text-gray-300">
-                            © 2025 UchhaHimal Product Nepal. All rights reserved.
+                            All Right Reserved @ Uchha Himal Product Pvt. Ltd.
                         </div>
                         <div className="flex flex-wrap justify-center gap-4 mb-3 md:mb-0">
                             <a href="#" className="text-amber-200 hover:text-yellow-400 transition-colors duration-200">
                                 Privacy Policy
                             </a>
-                            <a href="#" className="text-amber-200 hover:text-yellow-400 transition-colors duration-200">
+                            {/* <a href="#" className="text-amber-200 hover:text-yellow-400 transition-colors duration-200">
                                 Terms of Service
                             </a>
                             <a href="#" className="text-amber-200 hover:text-yellow-400 transition-colors duration-200">
                                 User Agreement
-                            </a>
+                            </a> */}
                         </div>
                         <div className="text-gray-400">
                             Powered By: <span className="text-amber-200">
@@ -187,3 +187,4 @@ export default function Footer() {
         </footer>
     );
 }
+

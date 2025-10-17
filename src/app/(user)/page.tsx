@@ -170,10 +170,10 @@ export default async function HomePage() {
     ]);
 
     return (
-        <div className="min-h-screen  text-white">
+        <div className="min-h-screen bg-black text-white">
             <AgeVerification />
             {/* Hero Section */}
-            <section className="relative w-full mx-auto h-[100vh] bg-stone-950 shadow-md overflow-hidden">
+            <section className="relative  mx-auto h-[100vh] bg-stone-950 shadow-md overflow-hidden">
                 {heroData?.imageUrl && (
                     <div
                         className="absolute inset-0 bg-cover bg-center z-0"
@@ -191,10 +191,10 @@ export default async function HomePage() {
                 <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10 text-center px-4 w-[90%]">
                     {heroData ? (
                         <>
-                            <h1 className="text-[#DF954E] text-[4rem] font-bold  leading-tight mb-4">
+                            <h1 className="text-[#DF954E] text-[2.5rem] sm:text-[4rem]  font-bold  leading-tight mb-4">
                                 {heroData.title}
                             </h1>
-                            <p className="text-[#F7E2A2] text-2xl font-medium font-['Montserrat'] leading-7 mb-12 max-w-3xl mx-auto">
+                            <p className="text-[#F7E2A2] text-[1rem] sm:text-2xl font-medium font-['Montserrat'] leading-7 mb-12 max-w-3xl mx-auto">
                                 {heroData.subtitle}
                             </p>
                         </>
@@ -204,7 +204,7 @@ export default async function HomePage() {
                         </div>
                     )}
                     <div className="flex justify-center space-x-4 p-4">
-                        <button className="bg-[#eab308] text-black cursor-pointer hover:bg-amber-300 sm:text-[18px] font-bold text-shadow-2xs font-['Poppins'] px-4 py-2 sm:px-6 sm:py-2 rounded-lg shadow-[0_4px_6px_rgba(0,0,0,0.3)]">
+                        <button className="bg-[#eab308] text-black cursor-pointer hover:bg-amber-300 text-[13px] sm:text-[18px] font-bold text-shadow-2xs font-['Poppins'] px-4 py-2 sm:px-6 sm:py-2 rounded-lg shadow-[0_4px_6px_rgba(0,0,0,0.3)]">
                             <Link href="/product">View Products</Link>
                         </button>
                         <button className="bg-black hover:bg-slate-950 text-white cursor-pointer font-bold sm:text-[18px] font-['Poppins'] px-4 py-2 sm:px-6 sm:py-2 rounded-lg border shadow-[0_4px_6px_rgba(0,0,0,0.3)]  transition-colors">
@@ -221,7 +221,7 @@ export default async function HomePage() {
                     <h2 className="text-[#EAB308] text-5xl font-bold font-['Poppins'] leading-tight mb-6">
                         Our Featured Products
                     </h2>
-                    <p className="text-[#D2863C] text-lg font-medium font-['Montserrat'] leading-7 max-w-4xl mx-auto mb-8">
+                    <p className="text-[#D2863C] text-lg font-medium  leading-7 max-w-4xl mx-auto mb-8">
                         Experience rich, smooth tobacco made using time-honored methods and sustainable practices.
                     </p>
                     <div className="flex justify-end my-4">
@@ -255,8 +255,8 @@ export default async function HomePage() {
             <section className="w-full bg-black shadow-md py-16">
                 <div className="max-w-7xl mx-auto px-4">
                     <div className="text-center mb-12">
-                        <h2 className="text-[#DA8942] text-5xl font-bold font-['Poppins'] leading-tight mb-6">Our Global Reach</h2>
-                        <p className="text-[#EAB308] text-lg font-medium font-['Montserrat'] leading-7 max-w-4xl mx-auto">
+                        <h2 className="text-[#DA8942] text-5xl font-bold  leading-tight mb-6">Our Global Reach</h2>
+                        <p className="text-[#EAB308] text-lg font-medium  leading-7 max-w-4xl mx-auto">
                             We provide comprehensive tobacco export services to distributors and businesses worldwide, ensuring quality products reach global markets.
                         </p>
                     </div>
