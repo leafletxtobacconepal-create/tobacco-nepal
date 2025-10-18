@@ -147,12 +147,8 @@ export default function ProductPage() {
         const formData = new FormData();
         formData.append("name", product.name);
         formData.append("description", product.description);
-        formData.append("flavorProfile", product.flavorProfile || "");
-        formData.append("tobaccoContent", product.tobaccoContent.toString());
-        formData.append("packType", product.packType);
         formData.append("isFeatured", product.isFeatured.toString());
         formData.append("category", product.category);
-        formData.append("brand", product.brand || "");
         product.imageFiles?.forEach((file) => {
           formData.append("images", file);
         });
@@ -377,13 +373,6 @@ export default function ProductPage() {
                     Product Details
                   </th>
                   <th
-                    className="p-2 text-left text-sm font-semibold text-gray-700 min-w-[180px]"
-                    scope="col"
-                    aria-sort="none"
-                  >
-                    Specifications
-                  </th>
-                  <th
                     className="p-2 text-center text-sm font-semibold text-gray-700 min-w-[100px]"
                     scope="col"
                     aria-sort="none"
@@ -429,38 +418,10 @@ export default function ProductPage() {
                     <td className="p-2" role="cell">
                       <div className="space-y-1">
                         <h3 className="font-semibold text-gray-900 text-base leading-tight">{product.name}</h3>
-                        {product.brand && (
-                          <span className="inline-block px-2 py-1 bg-blue-100 text-blue-800 text-xs font-medium rounded-md">
-                            {product.brand}
-                          </span>
-                        )}
+                        <h4>{product.description}</h4>
                       </div>
                     </td>
 
-                    <td className="p-2" role="cell">
-                      <div className="flex flex-wrap gap-x-16 gap-y-2"> {/* <- updated gaps */}
-                        <div className="w-[100px]">
-                          <span className="text-xs font-medium text-gray-500 uppercase tracking-wide block mb-1">
-                            Flavor
-                          </span>
-                          <span className="text-sm text-gray-700 leading-tight break-words">
-                            {product.flavorProfile || "Not specified"}
-                          </span>
-                        </div>
-                        <div className="">
-                          <span className="text-xs font-medium text-gray-500 uppercase tracking-wide block mb-1">
-                            Tobacco
-                          </span>
-                          <span className="text-sm font-semibold text-gray-900">{product.tobaccoContent}%</span>
-                        </div>
-                        <div className="min-w-[80px]">
-                          <span className="text-xs font-medium text-gray-500 uppercase tracking-wide block mb-1">
-                            Pack
-                          </span>
-                          <span className="text-sm text-gray-700">{product.packType}</span>
-                        </div>
-                      </div>
-                    </td>
 
 
                     <td className="p-2 text-center" role="cell">

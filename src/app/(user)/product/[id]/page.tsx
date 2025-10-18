@@ -7,7 +7,7 @@ import ProductMultipleImage from "../../../../components/product/ProductMultiple
 import ProductCard from "../../../../components/product/ProductCard";
 
 type ProductDetailPageProps = {
-  params: Promise<{ id: string }>; 
+  params: Promise<{ id: string }>;
 };
 
 export default async function ProductDetailPage({ params }: ProductDetailPageProps) {
@@ -19,12 +19,12 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
   let error: string | null = null;
 
   try {
-  
+
     const productResponse = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/product/${productId}`, {
       method: "GET",
       headers: { "Content-Type": "application/json" },
-   cache: 'no-store',
-      
+      cache: 'no-store',
+
     });
 
     if (!productResponse.ok) {
@@ -41,13 +41,13 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
         {
           method: "GET",
           headers: { "Content-Type": "application/json" },
-next: { revalidate: 60 } ,
+          next: { revalidate: 60 },
         }
       );
 
       if (similarResponse.ok) {
         const similarData = await similarResponse.json();
-        console.log("similar",similarData)
+        console.log("similar", similarData)
         const similarArray = Array.isArray(similarData) ? similarData : similarData.data || similarData.products || [];
         similarProducts = similarArray
           .filter((p: Product) => p._id !== productId)
@@ -56,12 +56,8 @@ next: { revalidate: 60 } ,
             _id: p._id,
             name: p.name,
             description: p.description,
-            flavorProfile: p.flavorProfile || "",
-            tobaccoContent: p.tobaccoContent || 0,
-            packType: p.packType || "",
             isFeatured: p.isFeatured || false,
             category: p.category || "",
-            brand: p.brand || "",
             images: p.images || [],
             createdAt: p.createdAt || "",
           }));
@@ -116,37 +112,6 @@ next: { revalidate: 60 } ,
               <div className="space-y-4">
                 <h3 className="text-xl font-semibold text-[#C28957]">Description</h3>
                 <p className="text-gray-300 leading-relaxed text-lg">{product.description}</p>
-              </div>
-            </div>
-
-            {/* Specifications */}
-              <div className="space-y-6">
-              <h3 className="text-xl font-semibold text-[#C28957] border-b border-[#EAB308]/30 pb-2">Specifications</h3>
-              <div className="bg-black rounded-lg p-6 border border-[#EAB308]/20 shadow-[0_0_20px_rgba(255,255,255,0.1)]">
-                <div className="space-y-4">
-                  {product.flavorProfile && (
-                    <div className="flex flex-col">
-                      <span className="text-gray-400 text-sm font-medium">Flavor Profile:</span>
-                      <p className="text-white text-base">{product.flavorProfile}</p>
-                    </div>
-                  )}
-                  <div className="flex flex-col">
-                    <span className="text-gray-400 text-sm font-medium">Tobacco Content:</span>
-                    <p className="text-white text-base">{product.tobaccoContent}%</p>
-                  </div>
-                  {product.brand && (
-                    <div className="flex flex-col">
-                      <span className="text-gray-400 text-sm font-medium">Brand:</span>
-                      <p className="text-white text-base">{product.brand}</p>
-                    </div>
-                  )}
-                  {product.packType && (
-                    <div className="flex flex-col">
-                      <span className="text-gray-400 text-sm font-medium">Pack Type:</span>
-                      <p className="text-white text-base">{product.packType}</p>
-                    </div>
-                  )}
-                </div>
               </div>
             </div>
 

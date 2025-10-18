@@ -17,13 +17,8 @@ export default function AddProduct({ categories, onSubmit, onClose, isLoading }:
     _id: "",
     name: "",
     description: "",
-    flavorProfile: "",
-    tobaccoContent: 0,
-    packType: "",
-   
     isFeatured: false,
     category: "",
-    brand: "",
     images: []
   });
   const [error, setError] = useState<string | null>(null);
@@ -127,15 +122,12 @@ export default function AddProduct({ categories, onSubmit, onClose, isLoading }:
     const errors: { [key: string]: string } = {};
     if (!formData.name) errors.name = "Product name is required.";
     if (!formData.description) errors.description = "Description is required.";
-    if (!formData.packType) errors.packType = "Pack type is required.";
     if (!formData.category) errors.category = "Category is required.";
     else if (!categories.find((cat) => cat._id === formData.category)) {
       errors.category = "Selected category is invalid.";
     }
-    if (formData.tobaccoContent < 0 || formData.tobaccoContent > 100) {
-      errors.tobaccoContent = "Tobacco content must be between 0 and 100.";
-    }
-   
+
+
     if (formData.imageFiles && formData.imageFiles.length > 5) {
       errors.images = "Maximum 5 images allowed.";
     }
@@ -158,13 +150,13 @@ export default function AddProduct({ categories, onSubmit, onClose, isLoading }:
           _id: "",
           name: "",
           description: "",
-          flavorProfile: "",
-          tobaccoContent: 0,
-          packType: "",
-       
+          // flavorProfile: "",
+          // tobaccoContent: 0,
+          // packType: "",
+
           isFeatured: false,
           category: "",
-          brand: "",
+          // brand: "",
           images: [],
           imageFiles: [],
         });
@@ -216,23 +208,24 @@ export default function AddProduct({ categories, onSubmit, onClose, isLoading }:
           </div>
         )}
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {/* Basic Information */}
-          <div className="space-y-6">
-            <h3 className="text-xl font-semibold text-gray-900 border-b border-gray-200 pb-3">
-              Basic Information
+        <div className="space-y-10">
+          {/* Product Information */}
+          <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 hover:shadow-md transition-all duration-200">
+            <h3 className="text-lg font-semibold text-gray-900 flex items-center gap-2 border-b border-gray-200 pb-3">
+              🛍️ Product Information
             </h3>
 
-            <div>
-              <label htmlFor="categoryId" className="block text-sm font-semibold text-gray-700 mb-3">
-                Category *
+            {/* Category */}
+            <div className="mt-6">
+              <label htmlFor="categoryId" className="block text-sm font-medium text-gray-700 mb-2">
+                Category <span className="text-red-500">*</span>
               </label>
               <select
                 id="categoryId"
                 name="category"
                 value={formData.category}
                 onChange={handleInputChange}
-                className="w-full p-4 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all bg-white shadow-sm text-gray-900"
+                className="w-full rounded-xl border-gray-300 bg-gray-50 focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-500 text-gray-900 shadow-sm px-4 py-3 transition-all"
                 required
                 aria-describedby={fieldErrors.category ? "category-error" : undefined}
               >
@@ -250,9 +243,10 @@ export default function AddProduct({ categories, onSubmit, onClose, isLoading }:
               )}
             </div>
 
-            <div>
-              <label htmlFor="name" className="block text-sm font-semibold text-gray-700 mb-3">
-                Product Name *
+            {/* Product Name */}
+            <div className="mt-6">
+              <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-2">
+                Product Name <span className="text-red-500">*</span>
               </label>
               <input
                 id="name"
@@ -260,7 +254,7 @@ export default function AddProduct({ categories, onSubmit, onClose, isLoading }:
                 type="text"
                 value={formData.name}
                 onChange={handleInputChange}
-                className="w-full p-4 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all bg-white shadow-sm"
+                className="w-full rounded-xl border-gray-300 bg-gray-50 focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-500 text-gray-900 shadow-sm px-4 py-3 transition-all"
                 required
                 aria-describedby={fieldErrors.name ? "name-error" : undefined}
               />
@@ -271,17 +265,18 @@ export default function AddProduct({ categories, onSubmit, onClose, isLoading }:
               )}
             </div>
 
-            <div>
-              <label htmlFor="description" className="block text-sm font-semibold text-gray-700 mb-3">
-                Description *
+            {/* Description */}
+            <div className="mt-6">
+              <label htmlFor="description" className="block text-sm font-medium text-gray-700 mb-2">
+                Description <span className="text-red-500">*</span>
               </label>
               <textarea
                 id="description"
                 name="description"
                 value={formData.description}
                 onChange={handleInputChange}
-                className="w-full p-4 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all bg-white shadow-sm resize-none"
                 rows={4}
+                className="w-full rounded-xl border-gray-300 bg-gray-50 focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-500 text-gray-900 shadow-sm px-4 py-3 resize-none transition-all"
                 required
                 aria-describedby={fieldErrors.description ? "description-error" : undefined}
               />
@@ -291,111 +286,37 @@ export default function AddProduct({ categories, onSubmit, onClose, isLoading }:
                 </p>
               )}
             </div>
-
-            <div>
-              <label htmlFor="brand" className="block text-sm font-semibold text-gray-700 mb-3">
-                Brand
-              </label>
-              <input
-                id="brand"
-                name="brand"
-                type="text"
-                value={formData.brand}
-                onChange={handleInputChange}
-                className="w-full p-4 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all bg-white shadow-sm"
-              />
-            </div>
           </div>
 
-          {/* Specifications */}
-          <div className="space-y-6">
-            <h3 className="text-xl font-semibold text-gray-900 border-b border-gray-200 pb-3">
-              Specifications
+          {/* Product Settings */}
+          <div className="bg-gradient-to-br from-blue-50 to-blue-100 border border-blue-200 p-6 rounded-2xl shadow-sm hover:shadow-md transition-all duration-200">
+            <h3 className="text-lg font-semibold text-blue-900 flex items-center gap-2 border-b border-blue-200 pb-3">
+              ⚙️ Product Settings
             </h3>
 
-            <div>
-              <label htmlFor="flavorProfile" className="block text-sm font-semibold text-gray-700 mb-3">
-                Flavor Profile
-              </label>
+            <div className="flex items-start mt-5">
               <input
-                id="flavorProfile"
-                name="flavorProfile"
-                type="text"
-                value={formData.flavorProfile}
-                onChange={handleInputChange}
-                className="w-full p-4 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all bg-white shadow-sm"
+                id="isFeatured"
+                name="isFeatured"
+                type="checkbox"
+                checked={formData.isFeatured}
+                onChange={handleCheckboxChange}
+                className="mt-1 h-5 w-5 text-blue-600 border-gray-300 rounded focus:ring-2 focus:ring-blue-500"
+                aria-describedby="isFeatured-description"
               />
-            </div>
-
-            <div className="grid grid-cols-2 gap-4">
-              <div>
-                <label htmlFor="tobaccoContent" className="block text-sm font-semibold text-gray-700 mb-3">
-                  Tobacco Content (%) *
-                </label>
-                <input
-                  id="tobaccoContent"
-                  name="tobaccoContent"
-                  type="number"
-                  value={formData.tobaccoContent}
-                  onChange={handleInputChange}
-                  className="w-full p-4 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all bg-white shadow-sm"
-                  required
-                  min="0"
-                  max="100"
-                  aria-describedby={fieldErrors.tobaccoContent ? "tobaccoContent-error" : undefined}
-                />
-                {fieldErrors.tobaccoContent && (
-                  <p id="tobaccoContent-error" className="text-red-600 text-sm mt-2">
-                    {fieldErrors.tobaccoContent}
-                  </p>
-                )}
-              </div>
-
-              
-            </div>
-
-            <div>
-              <label htmlFor="packType" className="block text-sm font-semibold text-gray-700 mb-3">
-                Pack Type *
-              </label>
-              <input
-                id="packType"
-                name="packType"
-                type="text"
-                value={formData.packType}
-                onChange={handleInputChange}
-                className="w-full p-4 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all bg-white shadow-sm"
-                required
-                aria-describedby={fieldErrors.packType ? "packType-error" : undefined}
-              />
-              {fieldErrors.packType && (
-                <p id="packType-error" className="text-red-600 text-sm mt-2">
-                  {fieldErrors.packType}
-                </p>
-              )}
-            </div>
-
-            <div className="bg-blue-50 p-4 rounded-xl border border-blue-200">
-              <div className="flex items-center">
-                <input
-                  id="isFeatured"
-                  name="isFeatured"
-                  type="checkbox"
-                  checked={formData.isFeatured}
-                  onChange={handleCheckboxChange}
-                  className="h-5 w-5 text-blue-600 border-gray-300 rounded focus:ring-2 focus:ring-blue-500"
-                  aria-describedby="isFeatured-description"
-                />
-                <label htmlFor="isFeatured" className="ml-3 text-sm font-semibold text-gray-700">
+              <div className="ml-4">
+                <label htmlFor="isFeatured" className="text-sm font-medium text-gray-800">
                   Mark as Featured Product
                 </label>
+                <p id="isFeatured-description" className="text-xs text-gray-600 mt-1">
+                  Featured products appear at the top of your store and get extra visibility.
+                </p>
               </div>
-              <p id="isFeatured-description" className="text-xs text-gray-600 mt-2 ml-8">
-                Featured products will be highlighted in the catalog
-              </p>
             </div>
           </div>
         </div>
+
+
 
         {/* Images Section */}
         <div className="space-y-4">
