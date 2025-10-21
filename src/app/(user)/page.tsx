@@ -17,6 +17,7 @@ async function fetchProducts(): Promise<Product[]> {
                 'Content-Type': 'application/json',
             },
             cache: 'no-store'
+            
 
         });
 
