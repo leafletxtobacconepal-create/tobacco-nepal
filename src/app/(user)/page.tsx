@@ -32,12 +32,8 @@ async function fetchProducts(): Promise<Product[]> {
             description: item.description || 'No description available',
             images: item.images || [],
             alt: item.name || `Image of ${item.name || 'product'}`,
-            flavorProfile: item.flavorProfile || 'Unknown',
-            tobaccoContent: item.tobaccoContent || 0,
-            packType: item.packType || 'Unknown',
             isFeatured: item.isFeatured || false,
             category: item.category || 'Unknown',
-            brand: item.brand || 'Unknown',
             createdAt: item.createdAt || undefined,
         }));
     } catch (error) {
