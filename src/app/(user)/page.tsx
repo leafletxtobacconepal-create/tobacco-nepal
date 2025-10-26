@@ -6,6 +6,7 @@ import { ImageItem, Product, HeroSection, GlobalReach, VideoItem } from '../../.
 import GetInTouch from '../../components/homepage/GetInTouch';
 
 import OurStory from '../../components/homepage/OurStory';
+import GlobalReachStats from '@/components/homepage/GlobalReach';
 
 
 // fetch featured product 
@@ -167,189 +168,205 @@ export default async function HomePage() {
     ]);
 
     return (
-        <div className="min-h-screen bg-black text-white">
-            <AgeVerification />
-            {/* Hero Section */}
-            <section className="relative  mx-auto h-[100vh] bg-stone-950 shadow-md overflow-hidden">
-                {heroData?.imageUrl && (
-                    <div
-                        className="absolute inset-0 bg-cover bg-center z-0"
-                        style={{
-                            backgroundImage: `url(${heroData.imageUrl})`,
-                            opacity: 0.2,
-                            filter: 'blur(7px)',
-                            objectFit: 'cover',
-                            objectPosition: 'center',
-                        }}
-                    />
-                )}
+			<div className="min-h-screen bg-black text-white">
+				<AgeVerification />
+				{/* Hero Section */}
+				<section className="relative  mx-auto h-[100vh] bg-stone-950 shadow-md overflow-hidden">
+					{heroData?.imageUrl && (
+						<div
+							className="absolute inset-0 bg-cover bg-center z-0"
+							style={{
+								backgroundImage: `url(${heroData.imageUrl})`,
+								opacity: 0.2,
+								filter: "blur(7px)",
+								objectFit: "cover",
+								objectPosition: "center",
+							}}
+						/>
+					)}
 
-                {/* Centered Inner Div */}
-                <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10 text-center px-4 w-[90%]">
-                    {heroData ? (
-                        <>
-                            <h1 className="text-[#DF954E] text-[2.5rem] sm:text-[4rem]  font-bold  leading-tight mb-4">
-                                {heroData.title}
-                            </h1>
-                            <p className="text-[#F7E2A2] text-[1rem] sm:text-2xl font-medium font-['Montserrat'] leading-7 mb-12 max-w-3xl mx-auto">
-                                {heroData.subtitle}
-                            </p>
-                        </>
-                    ) : (
-                        <div className="text-center py-32 text-red-500">
-                            Error: Failed to load hero section
-                        </div>
-                    )}
-                    <div className="flex justify-center space-x-4 p-4">
-                        <button className="bg-[#eab308] text-black cursor-pointer hover:bg-amber-300 text-[13px] sm:text-[18px] font-bold text-shadow-2xs font-['Poppins'] px-4 py-2 sm:px-6 sm:py-2 rounded-lg shadow-[0_4px_6px_rgba(0,0,0,0.3)]">
-                            <Link href="/product">View Products</Link>
-                        </button>
-                        <button className="bg-black hover:bg-slate-950 text-white cursor-pointer font-bold sm:text-[18px] font-['Poppins'] px-4 py-2 sm:px-6 sm:py-2 rounded-lg border shadow-[0_4px_6px_rgba(0,0,0,0.3)]  transition-colors">
-                            Learn More
-                        </button>
-                    </div>
-                </div>
-            </section>
+					{/* Centered Inner Div */}
+					<div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10 text-center px-4 w-[90%]">
+						{heroData ? (
+							<>
+								<h1 className="text-[#DF954E] text-[2.5rem] sm:text-[4rem]  font-bold  leading-tight mb-4">
+									{heroData.title}
+								</h1>
+								<p className="text-[#F7E2A2] text-[1rem] sm:text-2xl font-medium font-['Montserrat'] leading-7 mb-12 max-w-3xl mx-auto">
+									{heroData.subtitle}
+								</p>
+							</>
+						) : (
+							<div className="text-center py-32 text-red-500">
+								Error: Failed to load hero section
+							</div>
+						)}
+						<div className="flex justify-center space-x-4 p-4">
+							<button className="bg-[#eab308] text-black cursor-pointer hover:bg-amber-300 text-[13px] sm:text-[18px] font-bold text-shadow-2xs font-['Poppins'] px-4 py-2 sm:px-6 sm:py-2 rounded-lg shadow-[0_4px_6px_rgba(0,0,0,0.3)]">
+								<Link href="/product">View Products</Link>
+							</button>
+							<button className="bg-black hover:bg-slate-950 text-white cursor-pointer font-bold sm:text-[18px] font-['Poppins'] px-4 py-2 sm:px-6 sm:py-2 rounded-lg border shadow-[0_4px_6px_rgba(0,0,0,0.3)]  transition-colors">
+								Learn More
+							</button>
+						</div>
+					</div>
+				</section>
 
+				{/* Featured Products Section */}
+				<section className="w-full bg-black shadow-md py-16">
+					<div className="max-w-[1600px] mx-auto px-4 md:px-12 text-center">
+						<h2 className="text-[#EAB308] text-5xl font-bold font-['Poppins'] leading-tight mb-6">
+							Our Featured Products
+						</h2>
+						<p className="text-[#D2863C] text-lg font-medium  leading-7 max-w-4xl mx-auto mb-8">
+							Experience rich, smooth tobacco made using time-honored methods
+							and sustainable practices.
+						</p>
+						<div className="flex justify-end my-4 mr-4">
+							<Link
+								href="/product"
+								className="text-[#EAB308] text-base font-semibold font-['Poppins'] hover:text-yellow-300"
+							>
+								View All →
+							</Link>
+						</div>
+						{products.length > 0 ? (
+							<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+								{products.slice(0, 3).map((product) => (
+									<ProductCard
+										key={product._id}
+										product={product}
+									/>
+								))}
+							</div>
+						) : (
+							<div className="text-center py-16 text-red-500">
+								Error: Failed to fetch products
+							</div>
+						)}
+						<div className="mt-8">
+							<button className="bg-[#eab308] text-black cursor-pointer hover:bg-amber-300 sm:text-[18px] font-bold text-shadow-2xs font-['Poppins'] px-4 py-2 sm:px-6 sm:py-2 rounded-lg shadow-[0_4px_6px_rgba(0,0,0,0.3)]">
+								<Link href="/product"> View Products</Link>
+							</button>
+						</div>
+					</div>
+				</section>
 
-            {/* Featured Products Section */}
-            <section className="w-full bg-black shadow-md py-16">
-                <div className="max-w-[1600px] mx-auto px-4 text-center">
-                    <h2 className="text-[#EAB308] text-5xl font-bold font-['Poppins'] leading-tight mb-6">
-                        Our Featured Products
-                    </h2>
-                    <p className="text-[#D2863C] text-lg font-medium  leading-7 max-w-4xl mx-auto mb-8">
-                        Experience rich, smooth tobacco made using time-honored methods and sustainable practices.
-                    </p>
-                    <div className="flex justify-end my-4">
-                        <Link
-                            href="/product"
-                            className="text-[#EAB308] text-base font-semibold font-['Poppins'] hover:text-yellow-300"
-                        >
-                            View All →
-                        </Link>
-                    </div>
-                    {products.length > 0 ? (
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
-                            {products.slice(0, 3).map((product) => (
-                                <ProductCard key={product._id} product={product} />
-                            ))}
-                        </div>
-                    ) : (
-                        <div className="text-center py-16 text-red-500">Error: Failed to fetch products</div>
-                    )}
-                    <div className="mt-8">
-                        <button className="bg-[#eab308] text-black cursor-pointer hover:bg-amber-300 sm:text-[18px] font-bold text-shadow-2xs font-['Poppins'] px-4 py-2 sm:px-6 sm:py-2 rounded-lg shadow-[0_4px_6px_rgba(0,0,0,0.3)]">
-                            <Link href="/product"> View Products</Link>
-                        </button>
-                    </div>
-                </div>
-            </section>
+				<OurStory />
 
-            <OurStory />
+				{/* Global Reach Section */}
+				<section className="w-full bg-black shadow-md py-16">
+					<div className="max-w-[1600px] mx-auto px-4">
+						<div className="text-center mb-12">
+							<h2 className="text-[#DA8942] text-5xl font-bold leading-tight mb-6">
+								Our Global Reach
+							</h2>
+							<p className="text-[#EAB308] text-lg font-medium leading-7 max-w-4xl mx-auto">
+								We provide comprehensive tobacco export services to distributors
+								and businesses worldwide, ensuring quality products reach global
+								markets.
+							</p>
+						</div>
 
-            {/* Global Reach Section */}
-            <section className="w-full bg-black shadow-md py-16">
-                <div className="max-w-[1600px] mx-auto px-4">
-                    <div className="text-center mb-12">
-                        <h2 className="text-[#DA8942] text-5xl font-bold  leading-tight mb-6">Our Global Reach</h2>
-                        <p className="text-[#EAB308] text-lg font-medium  leading-7 max-w-4xl mx-auto">
-                            We provide comprehensive tobacco export services to distributors and businesses worldwide, ensuring quality products reach global markets.
-                        </p>
-                    </div>
-                    {stats ? (
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
-                            <div className="bg-neutral-800 rounded-xl shadow-[0px_4px_20px_0px_rgba(234,179,8,0.06)] p-6 text-center">
-                                <div className="text-[#EAB308] text-4xl font-bold font-['Montserrat'] leading-10 mb-2">{stats.countriesServed}+</div>
-                                <div className="text-[#BE6B22] text-base font-semibold font-['Montserrat'] leading-tight">Countries Served</div>
-                            </div>
-                            <div className="bg-neutral-800 rounded-xl shadow-[0px_4px_20px_0px_rgba(234,179,8,0.06)] p-6 text-center">
-                                <div className="text-[#EAB308] text-4xl font-bold font-['Montserrat'] leading-10 mb-2">{stats.continents}</div>
-                                <div className="text-[#BE6B22] text-base font-semibold font-['Montserrat'] leading-tight">Continents</div>
-                            </div>
-                            <div className="bg-neutral-800 rounded-xl shadow-[0px_4px_20px_0px_rgba(234,179,8,0.06)] p-6 text-center">
-                                <div className="text-[#EAB308] text-4xl font-bold font-['Montserrat'] leading-10 mb-2">{stats.yearsOfExport}+</div>
-                                <div className="text-[#BE6B22] text-base font-semibold font-['Montserrat'] leading-tight">Years of Export</div>
-                            </div>
-                            <div className="bg-neutral-800 rounded-xl shadow-[0px_4px_20px_0px_rgba(234,179,8,0.06)] p-6 text-center">
-                                <div className="text-[#EAB308] text-4xl font-bold font-['Montserrat'] leading-10 mb-2">{stats.globalPartnerships}+</div>
-                                <div className="text-[#BE6B22] text-base font-semibold font-['Montserrat'] leading-tight">Global Partners</div>
-                            </div>
-                        </div>
-                    ) : (
-                        <div className="text-center py-16 text-red-500" role="alert">
-                            Error: Failed to fetch stats
-                        </div>
-                    )}
-                    <div className="text-center">
-                        <button className="bg-[#eab308] text-black cursor-pointer hover:bg-amber-300 sm:text-[18px] font-bold text-shadow-2xs font-['Poppins'] px-4 py-2 sm:px-6 sm:py-2 rounded-lg shadow-[0_4px_6px_rgba(0,0,0,0.3)]">
-                            <Link href="/product"> View Products</Link>
-                        </button>
-                    </div>
-                </div>
-            </section>
+						{stats ? (
+							<GlobalReachStats stats={stats} />
+						) : (
+							<div
+								className="text-center py-16 text-red-500"
+								role="alert"
+							>
+								Error: Failed to fetch stats
+							</div>
+						)}
 
-            {/* Gallery Section */}
-            <section className="w-full bg-black py-16">
-                <div className="max-w-[1600px] mx-auto px-4 text-center">
-                    <h2 className="text-[#BE6B22] text-5xl font-bold mb-6">Gallery</h2>
-                    <p className="text-[#EAB308] text-xl font-medium mb-8 max-w-3xl mx-auto">
-                        Discover how we grow, process, and share our tobacco through short videos that highlight our story, people, and passion.
-                    </p>
-                    <div className="flex justify-between items-center my-4">
-                        <div className="text-lg font-semibold font-['Poppins'] text-[#EBCB66]">Photo Gallery</div>
-                        <Link href="/photogallery" className="text-[#EBCB66] text-base font-semibold font-['Poppins'] hover:text-yellow-300">
-                            View All →
-                        </Link>
-                    </div>
-                    {images.length > 0 ? (
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                            {images.map((item) => (
-                                <div key={item._id} className="relative w-full h-64 rounded-lg overflow-hidden">
-                                    <Image
-                                        src={item.image.secureUrl}
-                                        alt={item.caption || 'Gallery image'}
-                                        fill
-                                        className="object-cover"
-                                    />
-                                    {/* <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent flex items-end p-4 opacity-0 hover:opacity-100 transition-opacity">
+						<div className="text-center">
+							<button className="bg-[#eab308] text-black cursor-pointer hover:bg-amber-300 sm:text-[18px] font-bold text-shadow-2xs font-['Poppins'] px-4 py-2 sm:px-6 sm:py-2 rounded-lg shadow-[0_4px_6px_rgba(0,0,0,0.3)]">
+								<Link href="/product">View Products</Link>
+							</button>
+						</div>
+					</div>
+				</section>
+
+				{/* Gallery Section */}
+				<section className="w-full bg-black py-16 px-6">
+					<div className="max-w-[1600px] mx-auto px-4 text-center">
+						<h2 className="text-[#BE6B22] text-5xl font-bold mb-6">Gallery</h2>
+						<p className="text-[#EAB308] text-xl font-medium mb-8 max-w-3xl mx-auto">
+							Discover how we grow, process, and share our tobacco through short
+							videos that highlight our story, people, and passion.
+						</p>
+						<div className="flex justify-between items-center my-4">
+							<div className="text-lg font-semibold font-['Poppins'] text-[#EBCB66]">
+								Photo Gallery
+							</div>
+							<Link
+								href="/photogallery"
+								className="text-[#EBCB66] text-base font-semibold font-['Poppins'] hover:text-yellow-300"
+							>
+								View All →
+							</Link>
+						</div>
+						{images.length > 0 ? (
+							<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+								{images.map((item) => (
+									<div
+										key={item._id}
+										className="relative w-full h-64 rounded-lg overflow-hidden"
+									>
+										<Image
+											src={item.image.secureUrl}
+											alt={item.caption || "Gallery image"}
+											fill
+											className="object-cover"
+										/>
+										{/* <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent flex items-end p-4 opacity-0 hover:opacity-100 transition-opacity">
                     <p className="text-white text-sm font-medium">{item.caption}</p>
                   </div> */}
-                                </div>
-                            ))}
-                        </div>
-                    ) : (
-                        <div className="col-span-full text-[#EBCB66] text-lg">No images available.</div>
-                    )}
-                    <div className="flex justify-between items-center my-4">
-                        <div className="text-lg font-semibold font-['Poppins'] text-[#EBCB66]">Video Gallery</div>
-                        <Link href="/video-gallery" className="text-[#EBCB66] text-base font-semibold font-['Poppins'] hover:text-yellow-300">
-                            View All →
-                        </Link>
-                    </div>
-                    {videos.length > 0 ? (
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                            {videos.map((video) => (
-                                <div key={video._id} className="relative w-full h-64 rounded-lg overflow-hidden">
-                                    <video
-                                        src={video.video.secureUrl}
-                                        className="w-full h-full object-cover"
-                                        controls
-                                        muted
+									</div>
+								))}
+							</div>
+						) : (
+							<div className="col-span-full text-[#EBCB66] text-lg">
+								No images available.
+							</div>
+						)}
+						<div className="flex justify-between items-center my-4">
+							<div className="text-lg font-semibold font-['Poppins'] text-[#EBCB66]">
+								Video Gallery
+							</div>
+							<Link
+								href="/video-gallery"
+								className="text-[#EBCB66] text-base font-semibold font-['Poppins'] hover:text-yellow-300"
+							>
+								View All →
+							</Link>
+						</div>
+						{videos.length > 0 ? (
+							<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+								{videos.map((video) => (
+									<div
+										key={video._id}
+										className="relative w-full h-64 rounded-lg overflow-hidden"
+									>
+										<video
+											src={video.video.secureUrl}
+											className="w-full h-full object-cover"
+											controls
+											muted
+											title={video.title}
+										/>
+									</div>
+								))}
+							</div>
+						) : (
+							<div className="col-span-full text-[#EBCB66] text-lg">
+								No videos available.
+							</div>
+						)}
+					</div>
+				</section>
 
-                                        title={video.title}
-                                    />
-
-                                </div>
-                            ))}
-                        </div>
-                    ) : (
-                        <div className="col-span-full text-[#EBCB66] text-lg">No videos available.</div>
-                    )}
-                </div>
-            </section>
-
-            <GetInTouch />
-        </div>
-    );
+				<GetInTouch />
+			</div>
+		);
 }

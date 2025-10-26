@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export default function OurStory() {
   return (
-    <section className="w-full bg-black shadow-md py-16">
+    <section className="w-full bg-black shadow-md py-16 pl-10">
       <div className="max-w-[1600px] mx-auto px-4">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div>
