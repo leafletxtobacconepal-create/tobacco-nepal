@@ -21,7 +21,7 @@ export default function ProductCard({ product }: ProductCardProps) {
           shadow-[0_4px_6px_rgba(0,0,0,0.4)]
           hover:shadow-[0_8px_16px_rgba(234,179,8,0.15)]
           transition-all duration-400 ease-out
-          w-full max-w-sm h-96 cursor-pointer flex flex-col
+          w-full max-w-sm h-96 cursor-pointer flex flex-col mx-auto
         "
       >
         {/* Image Section */}

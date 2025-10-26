@@ -70,7 +70,7 @@ export default function CategoryFilter({ categories, selectedCategory }: Categor
       </div>
 
       {/* Desktop Buttons */}
-      <div className="hidden md:flex justify-center gap-4 max-w-7xl mx-auto p-2">
+      <div className="hidden md:flex justify-center gap-4 max-w-[1600px] mx-auto p-2">
         <button
           onClick={() => handleCategoryChange('')}
           className={`relative flex items-center justify-center h-20 w-64 px-4 py-2 rounded-lg text-base font-semibold transition-all duration-300 cursor-pointer ${selectedCategory === ''

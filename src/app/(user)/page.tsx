@@ -214,7 +214,7 @@ export default async function HomePage() {
 
             {/* Featured Products Section */}
             <section className="w-full bg-black shadow-md py-16">
-                <div className="max-w-7xl mx-auto px-4 text-center">
+                <div className="max-w-[1600px] mx-auto px-4 text-center">
                     <h2 className="text-[#EAB308] text-5xl font-bold font-['Poppins'] leading-tight mb-6">
                         Our Featured Products
                     </h2>
@@ -250,7 +250,7 @@ export default async function HomePage() {
 
             {/* Global Reach Section */}
             <section className="w-full bg-black shadow-md py-16">
-                <div className="max-w-7xl mx-auto px-4">
+                <div className="max-w-[1600px] mx-auto px-4">
                     <div className="text-center mb-12">
                         <h2 className="text-[#DA8942] text-5xl font-bold  leading-tight mb-6">Our Global Reach</h2>
                         <p className="text-[#EAB308] text-lg font-medium  leading-7 max-w-4xl mx-auto">
@@ -291,7 +291,7 @@ export default async function HomePage() {
 
             {/* Gallery Section */}
             <section className="w-full bg-black py-16">
-                <div className="max-w-7xl mx-auto px-4 text-center">
+                <div className="max-w-[1600px] mx-auto px-4 text-center">
                     <h2 className="text-[#BE6B22] text-5xl font-bold mb-6">Gallery</h2>
                     <p className="text-[#EAB308] text-xl font-medium mb-8 max-w-3xl mx-auto">
                         Discover how we grow, process, and share our tobacco through short videos that highlight our story, people, and passion.

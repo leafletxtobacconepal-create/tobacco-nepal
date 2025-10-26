@@ -77,7 +77,7 @@ export default async function BlogPage({
     <main className="min-h-screen bg-black">
       <Hero />
       {articles.length === 0 && pagination.totalItems === 0 ? (
-        <div className="max-w-7xl mx-auto py-16 px-4 text-center text-gray-400 text-lg">
+        <div className="max-w-[1600px] mx-auto py-16 px-4 text-center text-gray-400 text-lg">
           Loading or no blog posts available...
         </div>
       ) : (

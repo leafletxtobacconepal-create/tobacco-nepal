@@ -2,7 +2,7 @@ import Image from "next/image";
 
 export default function Hero() {
   return (
-		<section className="relative bg-black py-20 px-4 border-b border-[#E7E5E4] max-w-7xl mx-auto">
+		<section className="relative bg-black py-20 px-4 border-b border-[#E7E5E4] max-w-[1600px] mx-auto">
 
       {/* Background Image */}
             <div className="absolute inset-0">

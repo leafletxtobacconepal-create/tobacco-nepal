@@ -151,7 +151,7 @@ export default async function ProductPage({ searchParams }: ProductPageProps) {
       </div>
 
 
-      <div className="relative max-w-7xl mx-auto px-6 pb-20">
+      <div className="relative max-w-[1600px] mx-auto px-6 pb-20">
         {/* Search and Sort Form */}
         <SearchForm initialSearch={searchTerm} initialSort={sortOption} />
 
@@ -224,11 +224,11 @@ export default async function ProductPage({ searchParams }: ProductPageProps) {
 
         {/* Products Grid */}
         {products.length > 0 ? (
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-8 mb-16">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-12 mb-16">
             {products.map((product, index) => (
               <div
                 key={product._id}
-                className="transform transition-all duration-300  w-full h-96"
+                className="transform transition-all duration-300 w-full h-96"
                 style={{ animationDelay: `${index * 100}ms` }}
               >
                 <ProductCard product={product} />

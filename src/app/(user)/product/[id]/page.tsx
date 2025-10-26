@@ -71,7 +71,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
   if (error || !product) {
     return (
       <div className="min-h-screen bg-[#121212]">
-        <div className="max-w-7xl mx-auto px-6 py-12">
+        <div className="max-w-[1600px] mx-auto px-6 py-12">
           <div className="text-center py-20">
             <h2 className="text-2xl font-bold text-red-400 mb-4">Product Not Found</h2>
             <p className="text-gray-400 mb-6">{error || "The product you're looking for doesn't exist."}</p>
@@ -90,7 +90,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
 
   return (
     <div className="min-h-screen bg-black">
-      <div className="max-w-7xl mx-auto px-6 py-12">
+      <div className="max-w-[1600px] mx-auto px-6 py-12">
         {/* Back Button */}
         <Link
           href="/product"

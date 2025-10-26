@@ -133,7 +133,7 @@ export default async function IndividualBlogPage({ params }: { params: Promise<{
   if (!blogPost) {
     return (
       <main className="min-h-screen bg-black">
-        <div className="container mx-auto max-w-7xl text-center py-16">
+        <div className="container mx-auto max-w-[1600px] text-center py-16">
           <h1 className="text-4xl text-[#FF7700] font-bold">Blog Post Not Found</h1>
           <p className="text-[#EAB308] mt-4">The requested blog post could not be found.</p>
           <div className="mt-8">
@@ -180,7 +180,7 @@ export default async function IndividualBlogPage({ params }: { params: Promise<{
         tag={article.tag}
       />
 
-      <div className="container mx-auto max-w-7xl px-8 md:px-16">
+      <div className="container mx-auto max-w-[1600px] px-8 md:px-16">
         {article.contentSections.map((section, index) => (
           <BlogContentSection
             key={`section-${index}`}

@@ -30,7 +30,7 @@ export default function FeaturedArticles({ articles, pagination }: FeaturedArtic
 
   return (
 		<section className="bg-black pt-16 px-8 md:px-24 pb-36">
-			<div className="max-w-7xl mx-auto">
+			<div className="max-w-[1600px] mx-auto">
 				<div className="flex items-center gap-3 mb-12 text-[26px] md:text-[32px]">
 					<h2 className=" font-bold text-[#EAB308]">Featured Articles</h2>
 					<span className="text-[#EAB308]">✍️</span>

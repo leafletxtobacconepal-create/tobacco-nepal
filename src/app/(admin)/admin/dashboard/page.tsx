@@ -4,7 +4,7 @@ import { FolderOpen, Package, Globe, ImageIcon } from "lucide-react";
 export default function AdminDashboard() {
   return (
     <div className="p-6 lg:p-10 bg-gray-100 min-h-screen">
-      <div className="max-w-7xl mx-auto">
+      <div className="max-w-[1600px] mx-auto">
         {/* Header */}
         <div className="mb-8">
           <h1 className="text-3xl font-bold text-gray-900">Welcome to TobaccoWorld Admin</h1>

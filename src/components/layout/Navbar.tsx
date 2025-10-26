@@ -62,7 +62,7 @@ export default function Navbar() {
 
   return (
     <header className="bg-[#211f1b] relative z-50">
-      <div className="p-4 max-w-7xl mx-auto flex items-center justify-between">
+      <div className="p-4 max-w-[1600px] mx-auto flex items-center justify-between">
         <div className="flex items-center">
           <Link
             href="/"
@@ -111,7 +111,7 @@ export default function Navbar() {
             </button>
             <div
               id="gallery-dropdown"
-              className={`absolute top-full left-0 mt-2 w-48 bg-[#211f1b] text-white shadow-lg rounded-lg border border-[#eab308]/30 p-2 z-10 transition-all duration-300 ease-in-out ${
+              className={`absolute flex flex-col gap-1 top-full left-0 mt-2 w-48 bg-[#211f1b] text-white shadow-lg rounded-lg border border-[#eab308]/30 p-2 z-10 transition-all duration-300 ease-in-out ${
                 isGalleryOpen
                   ? "opacity-100 translate-y-0"
                   : "opacity-0 -translate-y-2 pointer-events-none"

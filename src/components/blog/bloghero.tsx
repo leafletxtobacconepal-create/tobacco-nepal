@@ -23,12 +23,12 @@ export default function BlogPostHero({ image, title, description, author, date, 
   };
 
   return (
-    <section className="relative w-full h-[450px]  overflow-hidden max-w-7xl mx-auto">
+    <section className="relative w-full h-[calc(100vh-64px)]  overflow-hidden mx-auto">
       <Image
         src={image || "/placeholder.svg"}
         alt="Hero Background"
         fill
-        className="object-cover object-center brightness-[0.4] blur-sm"
+        className="object-cover object-center brightness-[0.4] blur-[6px]"
         priority
       />
       

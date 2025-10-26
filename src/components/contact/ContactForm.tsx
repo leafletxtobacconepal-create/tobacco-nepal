@@ -5,7 +5,7 @@ const ContactForm = () => {
         <>
             <div className='bg-black p-4 sm:p-8 md:p-12 lg:p-20'>
 
-                <div className='mx-auto flex flex-col lg:flex-row text-white justify-between p-4 gap-5 max-w-7xl'>
+                <div className='mx-auto flex flex-col lg:flex-row text-white justify-between p-4 gap-5 max-w-[1600px]'>
                     <div className='flex-1 lg:flex-2 w-full lg:w-auto'>
                         <p className='text-[rgba(190,107,34,1)] font-bold text-2xl sm:text-3xl mb-4'>Send us a message</p>
                         <p className='text-[rgba(194,137,87,1)] text-sm sm:text-base '>Fill out the form below and our team will get back to you within 24 hours.</p>

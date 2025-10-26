@@ -59,7 +59,7 @@ export default function FeaturedProducts() {
 
   return (
     <section className="w-full bg-black shadow-md py-16">
-      <div className="max-w-7xl mx-auto px-4 text-center">
+      <div className="max-w-[1600px] mx-auto px-4 text-center">
         <h2 className="text-[#EAB308] text-5xl font-bold font-['Poppins'] leading-tight mb-6">
           Our Featured Products
         </h2>

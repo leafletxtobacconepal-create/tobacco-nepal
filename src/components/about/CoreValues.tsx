@@ -21,7 +21,7 @@ const values = [
 export default function CoreValuesSection() {
   return (
     <section className="py-20 bg-black">
-      <div className="max-w-7xl mx-auto px-6">
+      <div className="max-w-[1600px] mx-auto px-6">
         {/* Header */}
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold text-[#EAB308] mb-6 font-['Poppins']">Our Core Values</h2>

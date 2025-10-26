@@ -2,7 +2,7 @@ import Image from "next/image"
 
 export default function HeroSection() {
   return (
-		<section className="max-w-7xl mx-auto relative h-[60vh] md:max-h-[600px] flex items-center justify-center overflow-hidden border-b border-white">
+		<section className="w-[100vw] md:w-[98vw] mx-auto relative h-[60vh] md:h-[calc(100vh-64px)] flex items-center justify-center overflow-hidden">
 			{/* Background Image */}
 			<div className="absolute inset-0">
 				<Image

@@ -7,7 +7,7 @@ export default function Footer() {
             className="w-full py-8 text-white font-['Poppins']"
             style={{ backgroundColor: "#150D06" }}
         >
-            <div className="max-w-7xl mx-auto px-4">
+            <div className="max-w-[1600px] mx-auto px-4">
                 <div className="flex flex-col lg:flex-row justify-between gap-10 mb-8">
                     <div className="flex-1 flex flex-col max-w-md">
                         <div className="mb-5">

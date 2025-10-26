@@ -3,7 +3,7 @@ import Image from "next/image"
 export default function CompanySection() {
   return (
 		<section className="py-20 bg-black">
-			<div className="max-w-7xl mx-auto">
+			<div className="max-w-[1600px] mx-auto">
 				<div className="flex flex-col md:flex-row">
 					<div className="space-y-8 px-6 md:flex-1/2">
 						<h2 className="text-4xl md:text-5xl font-bold text-[#EAB308] font-['Poppins'] text-center">
