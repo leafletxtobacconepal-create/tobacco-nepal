@@ -44,7 +44,7 @@ export default function Footer() {
                                 }
 
                                 return (
-                                    <a
+                                    <Link
                                         key={platform}
                                         href="#"
                                         className="w-10 h-10 bg-amber-800/60 rounded-full flex items-center justify-center hover:bg-amber-700/80 transition-all duration-300 transform hover:-translate-y-1"
@@ -56,7 +56,7 @@ export default function Footer() {
                                             height={18}
                                             className="opacity-90 hover:opacity-100 transition-opacity"
                                         />
-                                    </a>
+                                    </Link>
                                 );
                             })}
                         </div>
@@ -72,20 +72,24 @@ export default function Footer() {
                             </h3>
                             <ul className="space-y-3 text-sm" style={{ color: "#C28957" }}>
                                 {[
-                                    "Home",
-                                    "Products",
-                                    "About Us",
-                                    "Gallery",
-                                    "Export",
-                                    "Contact Us",
+                                    { name: "Home", href: "/" },
+                                    { name: "Products", href: "/product" },
+                                    { name: "About Us", href: "/about" },
+                                    { name: "Gallery", href: "/photogallery" },
+                                    { name: "Export", href: "/" },
+                                    { name: "Contact Us", href: "/contact" },
                                 ].map((item) => (
-                                    <li key={item}>
-                                        <a href="#" className="hover:text-yellow-300 transition-colors duration-200">
-                                            {item}
-                                        </a>
+                                    <li key={item.name}>
+                                        <Link
+                                            href={item.href}
+                                            className="hover:text-yellow-300 transition-colors duration-200"
+                                        >
+                                            {item.name}
+                                        </Link>
                                     </li>
                                 ))}
                             </ul>
+
                         </div>
 
                         <div>
@@ -97,19 +101,19 @@ export default function Footer() {
                             </h3>
                             <ul className="space-y-3 text-sm" style={{ color: "#C28957" }}>
                                 <li>
-                                    <a href="#" className="hover:text-yellow-300 transition-colors duration-200">
+                                    <Link href="#" className="hover:text-yellow-300 transition-colors duration-200">
                                         Export Process
-                                    </a>
+                                    </Link>
                                 </li>
                                 <li>
-                                    <a href="#" className="hover:text-yellow-300 transition-colors duration-200">
+                                    <Link href="#" className="hover:text-yellow-300 transition-colors duration-200">
                                         Documentation
-                                    </a>
+                                    </Link>
                                 </li>
                                 <li>
-                                    <a href="#" className="hover:text-yellow-300 transition-colors duration-200">
+                                    <Link href="#" className="hover:text-yellow-300 transition-colors duration-200">
                                         Certifications
-                                    </a>
+                                    </Link>
                                 </li>
                             </ul>
                         </div>
@@ -123,20 +127,15 @@ export default function Footer() {
                             </h3>
                             <ul className="space-y-3 text-sm" style={{ color: "#C28957" }}>
                                 <li>
-                                    <a href="#" className="hover:text-yellow-300 transition-colors duration-200">
+                                    <Link href="/" className="hover:text-yellow-300 transition-colors duration-200">
                                         Terms & Conditions
-                                    </a>
+                                    </Link>
                                 </li>
-                                {/* <li>
-                                    <a href="#" className="hover:text-yellow-300 transition-colors duration-200">
-                                        Privacy Policy
-                                    </a>
-                                </li> */}
-                                {/* <li>
-                                    <a href="#" className="hover:text-yellow-300 transition-colors duration-200">
-                                        Age Restriction
-                                    </a>
-                                </li> */}
+                                <li>
+                                    <Link href="/legal" className="text-amber-200 hover:text-yellow-400 transition-colors duration-200">
+                                        Privacy & Compliance Policy
+                                    </Link>
+                                </li>
                             </ul>
                         </div>
                     </div>
@@ -164,15 +163,12 @@ export default function Footer() {
                             All Right Reserved @ Uchha Himal Product Pvt. Ltd.
                         </div>
                         <div className="flex flex-wrap justify-center gap-4 mb-3 md:mb-0">
-                            <a href="#" className="text-amber-200 hover:text-yellow-400 transition-colors duration-200">
+                            <Link href="#" className="text-amber-200 hover:text-yellow-400 transition-colors duration-200">
                                 Privacy Policy
-                            </a>
-                            {/* <a href="#" className="text-amber-200 hover:text-yellow-400 transition-colors duration-200">
-                                Terms of Service
-                            </a>
-                            <a href="#" className="text-amber-200 hover:text-yellow-400 transition-colors duration-200">
-                                User Agreement
-                            </a> */}
+                            </Link>
+                            <Link href="/legal" className="text-amber-200 hover:text-yellow-400 transition-colors duration-200">
+                                Privacy & Compliance Policy
+                            </Link>
                         </div>
                         <div className="text-gray-400">
                             Powered By: <span className="text-amber-200">

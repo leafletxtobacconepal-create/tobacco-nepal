@@ -1,25 +1,31 @@
-
 "use client";
 
 import Image from "next/image";
 import Link from "next/link";
 
 interface ArticleCardProps {
-  image: string;
-  title: string;
-  description: string;
-  author: string;
-  date: string;
-  id: string | number;
-  tags: string[];
+	image: string;
+	title: string;
+	description: string;
+	author: string;
+	date: string;
+	id: string | number;
+	tags?: string[];
 }
 
-export default function ArticleCard({ image, title, description, author, date, id, tags = [] }: ArticleCardProps) {
-
-  
-  return (
-		<div className="bg-black rounded-[12px] overflow-hidden shadow-[0_4px_17.3px_-1px_rgba(255,255,255,0.25)]">
-			<div className="relative h-56">
+export default function ArticleCard({
+	image,
+	title,
+	description,
+	author,
+	date,
+	id,
+	tags = [],
+}: ArticleCardProps) {
+	return (
+		<div className="bg-black rounded-xl overflow-hidden shadow-lg hover:shadow-[0_8px_25px_-2px_rgba(255,255,255,0.3)] transition-shadow duration-300 flex flex-col">
+			{/* Image */}
+			<div className="relative h-56 w-full flex-shrink-0">
 				<Image
 					src={image || "/placeholder.svg"}
 					alt={title}
@@ -27,22 +33,25 @@ export default function ArticleCard({ image, title, description, author, date, i
 					className="object-cover"
 				/>
 			</div>
-			<div className="p-6">
-				{tags.length > 0 &&
-					tags.map((tag, idx) => (
-						<div
-							className="mb-6"
-							key={idx}
-						>
+
+			{/* Content */}
+			<div className="p-6 flex flex-col flex-1">
+				{/* Tags */}
+				{tags.length > 0 && (
+					<div className="flex flex-wrap gap-2 mb-2">
+						{tags.map((tag, idx) => (
 							<span
-								className="bg-[#51400A] text-[#FFC100] px-3 py-1 text-sm font-medium"
-								style={{ borderRadius: "15px" }}
+								key={idx}
+								className="bg-[#51400A] text-[#FFC100] px-3 py-1 text-xs font-medium rounded-full"
 							>
 								{tag}
 							</span>
-						</div>
-					))}
-				<div className="flex items-center gap-2 mb-4 text-sm">
+						))}
+					</div>
+				)}
+
+				{/* Author & Date */}
+				<div className="flex items-center gap-2 text-sm text-[#DFAB0B] mb-3">
 					<svg
 						width="20"
 						height="20"
@@ -52,18 +61,23 @@ export default function ArticleCard({ image, title, description, author, date, i
 					>
 						<path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z" />
 					</svg>
-					<span className="text-[#DFAB0B]">{author}</span>
+					<span>{author}</span>
 					<span className="ml-auto text-[#91700B]">{date}</span>
 				</div>
 
-				<h3 className="text-[#FFFFFF] text-2xl font-bold mb-3">{title}</h3>
+				{/* Title */}
+				<h3 className="text-white text-xl md:text-2xl font-bold mb-2">
+					{title}
+				</h3>
 
-				<p className="text-[#C28957] text-[11px] leading-relaxed mb-6">
+				{/* Description */}
+				<p className="text-[#C28957] text-sm leading-relaxed mb-4 flex-1">
 					{description}
 				</p>
 
-				<Link href={`/blog/${id}`}>
-					<button className="border-2 border-[#EAB308] text-[#EAB308] font-semibold text-[16px] px-6 py-1 rounded-[8px] hover:bg-[#EAB308] hover:text-black transition-all duration-200 ease-out cursor-pointer">
+				{/* Learn More Button */}
+				<Link href={`/blog/${id}`} className="mt-auto">
+					<button className="border-2 border-[#EAB308] text-[#EAB308] font-semibold text-sm md:text-base px-5 py-1.5 rounded-lg hover:bg-[#EAB308] hover:text-black transition-all duration-200 ease-out w-full">
 						Learn More
 					</button>
 				</Link>

@@ -137,10 +137,6 @@ export default async function IndividualBlogPage({ params }: { params: Promise<{
           <h1 className="text-4xl text-[#FF7700] font-bold">Blog Post Not Found</h1>
           <p className="text-[#EAB308] mt-4">The requested blog post could not be found.</p>
           <div className="mt-8">
-
-
-
-
           </div>
         </div>
       </main>

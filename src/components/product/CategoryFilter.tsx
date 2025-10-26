@@ -25,13 +25,12 @@ export default function CategoryFilter({ categories, selectedCategory }: Categor
       <div className="md:hidden relative w-full">
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className="w-full flex items-center justify-between px-4 py-3 bg-[#2D2D2D] text-white rounded-lg border border-[#EAB308]/30 focus:outline-none focus:ring-2 focus:ring-[#EAB308]"
+          className="w-full flex items-center justify-between px-4 py-3 bg-[#2D2D2D] text-white rounded-lg border border-[#EAB308]/30 focus:outline-none focus:ring-2 focus:ring-[#EAB308] cursor-pointer"
         >
           <span>
             {selectedCategory
-              ? categories.find(cat => cat._id === selectedCategory)?.categoryName || "Select Category"
-              : "All Categories"
-            }
+              ? categories.find(cat => cat._id === selectedCategory)?.categoryName || 'Select Category'
+              : 'All Categories'}
           </span>
           <svg
             className={`w-5 h-5 transform transition-transform ${isOpen ? 'rotate-180' : ''}`}
@@ -46,15 +45,21 @@ export default function CategoryFilter({ categories, selectedCategory }: Categor
         {isOpen && (
           <div className="absolute z-10 w-full mt-1 bg-[#2D2D2D] border border-[#EAB308]/30 rounded-lg shadow-lg">
             <div
-              className={`px-4 py-3 cursor-pointer ${!selectedCategory ? 'bg-[#EAB308]/20 text-[#EAB308]' : 'text-white hover:bg-[#3D3D3D]'}`}
-              onClick={() => handleCategoryChange("")}
+              className={`px-4 py-3 cursor-pointer ${!selectedCategory
+                ? 'bg-[#EAB308]/20 text-[#EAB308]'
+                : 'text-white hover:bg-[#3D3D3D]'
+                }`}
+              onClick={() => handleCategoryChange('')}
             >
               All Categories
             </div>
-            {categories.slice(0, 4).map((category) => (
+            {categories.slice(0, 4).map(category => (
               <div
                 key={category._id}
-                className={`px-4 py-3 cursor-pointer ${selectedCategory === category._id ? 'bg-[#EAB308]/20 text-[#EAB308]' : 'text-white hover:bg-[#3D3D3D]'}`}
+                className={`px-4 py-3 cursor-pointer ${selectedCategory === category._id
+                  ? 'bg-[#EAB308]/20 text-[#EAB308]'
+                  : 'text-white hover:bg-[#3D3D3D]'
+                  }`}
                 onClick={() => handleCategoryChange(category._id)}
               >
                 {category.categoryName}
@@ -65,29 +70,27 @@ export default function CategoryFilter({ categories, selectedCategory }: Categor
       </div>
 
       {/* Desktop Buttons */}
-      <div className="hidden md:flex justify-center gap-4 max-w-7xl mx-auto p-2 cursor-pointer">
+      <div className="hidden md:flex justify-center gap-4 max-w-7xl mx-auto p-2">
         <button
-          onClick={() => handleCategoryChange("")}
-          className={`relative flex items-center justify-center h-20 w-64 px-4 py-2 rounded-lg text-base font-bold transition-all duration-500 ${selectedCategory === "" ? "bg-[#FEF3C7] text-[#F59E0B] shadow-md" : "bg-white text-gray-600 hover:bg-gray-100 shadow-sm hover:shadow-md"
+          onClick={() => handleCategoryChange('')}
+          className={`relative flex items-center justify-center h-20 w-64 px-4 py-2 rounded-lg text-base font-semibold transition-all duration-300 cursor-pointer ${selectedCategory === ''
+            ? 'bg-[#FEF3C7] text-[#F59E0B] shadow-md'
+            : 'bg-white text-gray-700 hover:-translate-y-1 hover:shadow-lg hover:bg-[#FFF7E6] hover:text-[#EAB308]'
             }`}
         >
-          <span className="relative z-10">Categories</span>
-          {selectedCategory === "" && (
-            <div className="absolute -bottom-1 left-1/2 transform -translate-x-1/2 w-3 h-3 bg-[#EAB308] rounded-full animate-bounce"></div>
-          )}
+          All Categories
         </button>
 
-        {categories.slice(0, 4).map((category) => (
+        {categories.slice(0, 4).map(category => (
           <button
             key={category._id}
             onClick={() => handleCategoryChange(category._id)}
-            className={`relative flex items-center justify-center h-20 w-56 px-2 py-2 rounded-lg text-base font-bold transition-all duration-500 ${selectedCategory === category._id ? "bg-[#FEF3C7] text-[#EAB308] shadow-md" : "bg-white text-gray-600 hover:bg-gray-100 shadow-sm hover:shadow-md"
+            className={`relative flex items-center justify-center h-20 w-56 px-2 py-2 rounded-lg text-base font-semibold transition-all duration-300 cursor-pointer ${selectedCategory === category._id
+              ? 'bg-[#FEF3C7] text-[#EAB308] shadow-md'
+              : 'bg-white text-gray-700 hover:-translate-y-1 hover:shadow-lg hover:bg-[#FFF7E6] hover:text-[#EAB308]'
               }`}
           >
-            <span className="relative z-10">{category.categoryName}</span>
-            {selectedCategory === category._id && (
-              <div className="absolute -bottom-1 left-1/2 transform -translate-x-1/2 w-3 h-3 bg-[#EAB308] rounded-full animate-bounce"></div>
-            )}
+            {category.categoryName}
           </button>
         ))}
       </div>
