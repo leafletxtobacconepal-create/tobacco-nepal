@@ -160,14 +160,14 @@ export default function Footer() {
 				</div>
 
 				<div className="border-t border-gray-800 pt-6">
-					<div className="flex flex-col md:flex-row justify-between items-center text-xs">
+					<div className="flex flex-col md:flex-row justify-center gap-4 items-center text-xs">
 						<div className="mb-3 md:mb-0 text-gray-300">
-							All Right Reserved @ Uchha Himal Product Pvt. Ltd.
+							All Right Reserved @<b>Uchha Himal Product Pvt. Ltd.</b>
 						</div>
-						<div className="flex flex-wrap justify-center gap-4 mb-3 md:mb-0">
-							{/* <Link href="#" className="text-amber-200 hover:text-yellow-400 transition-colors duration-200">
+						{/* <div className="flex flex-wrap justify-center gap-4 mb-3 md:mb-0">
+							<Link href="#" className="text-amber-200 hover:text-yellow-400 transition-colors duration-200">
                                 Privacy Policy
-                            </Link> */}
+                            </Link>
 							<Link
 								href="/legal"
 								className="text-amber-200 hover:text-yellow-400 transition-colors duration-200"
@@ -185,7 +185,7 @@ export default function Footer() {
 									LeafletDigitalSolutions
 								</Link>
 							</span>
-						</div>
+						</div> */}
 					</div>
 				</div>
 			</div>
