@@ -48,7 +48,7 @@ export default function BlogPostHero({ image, title, description, author, date, 
         
         <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4 pt-16">
           <h1
-            className="text-4xl md:text-6xl lg:text-7xl font-bold text-[#FF7700] mb-4 leading-tight"
+            className="text-4xl md:text-6xl font-bold text-[#FF7700] mb-4 leading-tight"
             style={{ userSelect: "none" }}
           >
             {title}

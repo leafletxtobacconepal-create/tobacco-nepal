@@ -14,17 +14,13 @@ interface BlogContentSectionProps {
 }
 
 export default function BlogContentSection({ heading, content, images, imagePosition }: BlogContentSectionProps) {
-  const isImageRight = imagePosition === "right";
 
   return (
     <section className="pt-24 pb-12">
       
       <div
-        className={`grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 items-center  ${
-          isImageRight ? "md:grid-flow-col" : "md:grid-flow-col-dense"
-        }`}
+        className='flex flex-col gap-2'
       >
-        <div className={`${isImageRight ? "order-1 md:order-1" : "order-1 md:order-2"} h-full`}>
           <h2 className="text-3xl md:text-4xl font-bold text-[#FF7700] mb-6">{heading}</h2>
           <div className="space-y-6">
             <div
@@ -78,17 +74,6 @@ export default function BlogContentSection({ heading, content, images, imagePosi
               dangerouslySetInnerHTML={{ __html: content }}
             />
           </div>
-        </div>
-        <div className={`${isImageRight ? "order-2 md:order-2" : "order-2 md:order-1"}`}>
-          <div className="relative w-full h-64 md:h-96 rounded-lg overflow-hidden shadow-xl">
-            <Image 
-              src={images[0]?.secure_url || "/images/about.png"} 
-              alt={heading} 
-              fill 
-              className="object-cover transition-transform duration-300 hover:scale-105" 
-            />
-          </div>
-        </div>
       </div>
 
       {/* Image Gallery Section */}
