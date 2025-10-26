@@ -224,7 +224,7 @@ export default async function ProductPage({ searchParams }: ProductPageProps) {
 
         {/* Products Grid */}
         {products.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-12 mb-16">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-12 mb-16 px-4">
             {products.map((product, index) => (
               <div
                 key={product._id}
