@@ -13,6 +13,9 @@ const poppins = Poppins({
 export const metadata = {
     title: "TobaccoWorld",
     description: "Tobacco product showcase website",
+    icons:{
+        icon:"/favicon.ico"
+    }
 };
 
 export default function RootLayout({
