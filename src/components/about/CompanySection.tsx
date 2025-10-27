@@ -2,15 +2,17 @@
 
 import Image from "next/image";
 import { useCountUp } from "react-countup";
-import { useEffect, useRef } from "react";
+import React, { useEffect, useRef } from "react";
 
 export default function CompanySection() {
 	const sectionRef = useRef<HTMLDivElement>(null);
 
 	// Refs for each counter
-	const count1Ref = useRef<HTMLSpanElement>(null);
-	const count2Ref = useRef<HTMLSpanElement>(null);
-	const count3Ref = useRef<HTMLSpanElement>(null);
+	const count1Ref = useRef<HTMLDivElement>(null);
+	const count2Ref = useRef<HTMLDivElement>(null);
+	const count3Ref = useRef<HTMLDivElement>(null);
+
+
 
 	// Initialize countUp with scrollSpy (mobile-safe)
 	const { start: start1 } = useCountUp({
@@ -24,7 +26,7 @@ export default function CompanySection() {
 	});
 
 	const { start: start2 } = useCountUp({
-		ref: count2Ref,
+		ref: count2Ref as React.RefObject<HTMLElement>,
 		end: 50,
 		duration: 2,
 		suffix: "+",
@@ -34,7 +36,7 @@ export default function CompanySection() {
 	});
 
 	const { start: start3 } = useCountUp({
-		ref: count3Ref,
+		ref: count3Ref as React.RefObject<HTMLElement>,
 		end: 1000,
 		duration: 4,
 		suffix: "+",
