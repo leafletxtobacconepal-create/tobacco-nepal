@@ -10,7 +10,7 @@ const ContactForm = () => {
 						<p className="text-[rgba(190,107,34,1)] font-bold text-2xl sm:text-3xl mb-1">
 							Send us a message
 						</p>
-						<p className="text-zinc-500 text-sm sm:text-base ">
+						<p className="text-zinc-500 text-sm sm:text-base">
 							Fill out the form below and our team will get back to you within
 							24 hours.
 						</p>
