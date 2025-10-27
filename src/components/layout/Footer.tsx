@@ -1,4 +1,4 @@
-import {  FaFacebook, FaSquareFacebook, FaSquareWhatsapp, FaWhatsapp } from "react-icons/fa6";
+import {  FaFacebook, FaWhatsapp } from "react-icons/fa6";
 
 
 import Link from "next/link";

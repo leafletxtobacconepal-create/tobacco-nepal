@@ -23,15 +23,15 @@ export default function SearchForm({
     );
   };
 
-  const handleSortChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    setSortOption(e.target.value);
-    router.push(
-      `/product?${new URLSearchParams({
-        ...(searchTerm && { search: searchTerm }),
-        ...(e.target.value !== "latest" && { sort: e.target.value }),
-      })}`
-    );
-  };
+//   const handleSortChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+//     setSortOption(e.target.value);
+//     router.push(
+//       `/product?${new URLSearchParams({
+//         ...(searchTerm && { search: searchTerm }),
+//         ...(e.target.value !== "latest" && { sort: e.target.value }),
+//       })}`
+//     );
+//   };
 
   const handleClearSearch = () => {
     setSearchTerm("");

@@ -13,7 +13,7 @@ interface BlogContentSectionProps {
   imagePosition: "left" | "right";
 }
 
-export default function BlogContentSection({ heading, content, images, imagePosition }: BlogContentSectionProps) {
+export default function BlogContentSection({ heading, content, images }: BlogContentSectionProps) {
 
   return (
     <section className="pt-24 pb-12">
