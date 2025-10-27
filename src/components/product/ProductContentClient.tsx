@@ -71,7 +71,6 @@ const fetcher = async (url: string) => {
   });
   if (!res.ok) {
     const error = new Error(`Failed to fetch: ${res.statusText}`);
-    (error as any).status = res.status;
     throw error;
   }
   return res.json();
