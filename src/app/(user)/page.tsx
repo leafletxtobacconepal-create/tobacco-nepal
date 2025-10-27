@@ -1,6 +1,5 @@
 import Link from "next/link";
 import Image from "next/image";
-import ProductCard from "../../components/product/ProductCard";
 import AgeVerification from "../../components/AgeVerification";
 import {
 	ImageItem,
@@ -13,6 +12,7 @@ import GetInTouch from "../../components/homepage/GetInTouch";
 
 import OurStory from "../../components/homepage/OurStory";
 import GlobalReachStats from "@/components/homepage/GlobalReach";
+import FeaturedProductsSlider from "@/components/homepage/Featured";
 
 // fetch featured product
 async function fetchProducts(): Promise<Product[]> {
@@ -233,23 +233,8 @@ export default async function HomePage() {
 						Experience rich, smooth tobacco made using time-honored methods and
 						sustainable practices.
 					</p>
-					<div className="flex justify-end my-4 mr-4">
-						<Link
-							href="/product"
-							className="text-[#EAB308] text-base font-semibold font-['Poppins'] hover:text-yellow-300"
-						>
-							View All →
-						</Link>
-					</div>
 					{products.length > 0 ? (
-						<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
-							{products.slice(0, 3).map((product) => (
-								<ProductCard
-									key={product._id}
-									product={product}
-								/>
-							))}
-						</div>
+						<FeaturedProductsSlider products={products} />
 					) : (
 						<div className="text-center py-16 text-red-500">
 							Error: Failed to fetch products
@@ -330,9 +315,6 @@ export default async function HomePage() {
 										fill
 										className="object-cover"
 									/>
-									{/* <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent flex items-end p-4 opacity-0 hover:opacity-100 transition-opacity">
-                    <p className="text-white text-sm font-medium">{item.caption}</p>
-                  </div> */}
 								</div>
 							))}
 						</div>
