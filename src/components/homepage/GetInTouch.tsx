@@ -7,7 +7,7 @@ export default function GetInTouch() {
 				<h2 className="text-[#FBBF8A] text-5xl font-bold font-['Poppins'] leading-tight mb-6">
 					Get in Touch
 				</h2>
-				<p className="text-[#F98C2C] text-xl font-medium font-['Montserrat'] leading-7 mb-8 max-w-3xl mx-auto">
+				<p className="text-[#F98C2C] text-xl font-medium font-['Poppins'] leading-7 mb-8 max-w-3xl mx-auto">
 					Discover the best assortment of high-quality tobacco products,
 					carefully chosen for enthusiasts who appreciate authenticity,
 					heritage, and workmanship.

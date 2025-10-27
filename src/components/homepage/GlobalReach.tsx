@@ -93,11 +93,11 @@ export default function GlobalReachStats({ stats }: GlobalReachStatsProps) {
 			<div className="bg-neutral-800 rounded-xl shadow-[0px_4px_20px_0px_rgba(234,179,8,0.06)] p-6 text-center">
 				<div
 					ref={count1Ref}
-					className="text-[#EAB308] text-4xl font-bold font-['Montserrat'] leading-10 mb-2"
+					className="text-[#EAB308] text-4xl font-bold font-['Poppins'] leading-10 mb-2"
 				>
 					0+
 				</div>
-				<div className="text-[#BE6B22] text-base font-semibold font-['Montserrat'] leading-tight">
+				<div className="text-[#BE6B22] text-base font-semibold font-['Poppins'] leading-tight">
 					Countries Served
 				</div>
 			</div>
@@ -106,11 +106,11 @@ export default function GlobalReachStats({ stats }: GlobalReachStatsProps) {
 			<div className="bg-neutral-800 rounded-xl shadow-[0px_4px_20px_0px_rgba(234,179,8,0.06)] p-6 text-center">
 				<div
 					ref={count2Ref}
-					className="text-[#EAB308] text-4xl font-bold font-['Montserrat'] leading-10 mb-2"
+					className="text-[#EAB308] text-4xl font-bold font-['Poppins'] leading-10 mb-2"
 				>
 					0
 				</div>
-				<div className="text-[#BE6B22] text-base font-semibold font-['Montserrat'] leading-tight">
+				<div className="text-[#BE6B22] text-base font-semibold font-['Poppins'] leading-tight">
 					Continents
 				</div>
 			</div>
@@ -119,11 +119,11 @@ export default function GlobalReachStats({ stats }: GlobalReachStatsProps) {
 			<div className="bg-neutral-800 rounded-xl shadow-[0px_4px_20px_0px_rgba(234,179,8,0.06)] p-6 text-center">
 				<div
 					ref={count3Ref}
-					className="text-[#EAB308] text-4xl font-bold font-['Montserrat'] leading-10 mb-2"
+					className="text-[#EAB308] text-4xl font-bold font-['Poppins'] leading-10 mb-2"
 				>
 					0+
 				</div>
-				<div className="text-[#BE6B22] text-base font-semibold font-['Montserrat'] leading-tight">
+				<div className="text-[#BE6B22] text-base font-semibold font-['Poppins'] leading-tight">
 					Years of Export
 				</div>
 			</div>
@@ -132,11 +132,11 @@ export default function GlobalReachStats({ stats }: GlobalReachStatsProps) {
 			<div className="bg-neutral-800 rounded-xl shadow-[0px_4px_20px_0px_rgba(234,179,8,0.06)] p-6 text-center">
 				<div
 					ref={count4Ref}
-					className="text-[#EAB308] text-4xl font-bold font-['Montserrat'] leading-10 mb-2"
+					className="text-[#EAB308] text-4xl font-bold font-['Poppins'] leading-10 mb-2"
 				>
 					0+
 				</div>
-				<div className="text-[#BE6B22] text-base font-semibold font-['Montserrat'] leading-tight">
+				<div className="text-[#BE6B22] text-base font-semibold font-['Poppins'] leading-tight">
 					Global Partners
 				</div>
 			</div>
