@@ -16,7 +16,7 @@ export default function CompanySection() {
 
 	// Initialize countUp with scrollSpy (mobile-safe)
 	const { start: start1 } = useCountUp({
-		ref: count1Ref,
+		ref: count1Ref as React.RefObject<HTMLElement>,
 		end: 10,
 		duration: 1,
 		suffix: "+",
