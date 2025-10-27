@@ -191,8 +191,12 @@ export default async function IndividualBlogPage({ params }: { params: Promise<{
           />
         ))}
       </div>
+        {
+          relatedArticles.length>0 && (
+                  <RelatedArticles currentArticleId={article.id} relatedArticles={relatedArticles} />
 
-      <RelatedArticles currentArticleId={article.id} relatedArticles={relatedArticles} />
+          )
+        }
     </main>
   );
 }

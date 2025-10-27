@@ -272,20 +272,6 @@ export default function EditBlog({ initialBlog, onSubmit, onClose, isLoading }: 
                 </p>
               )}
             </div>
-
-            <div className="mb-4">
-              <label className="block font-medium mb-1">Content *</label>
-              <RichTextEditor
-                value={formData.content}
-                onChange={(content: string) => {
-                  setFormData((prev) => ({ ...prev, content }));
-                  setFieldErrors((prev) => ({ ...prev, content: "" }));
-                }}
-              />
-              {fieldErrors.content && (
-                <p className="text-red-500 text-sm mt-1">{fieldErrors.content}</p>
-              )}
-            </div>
           </div>
 
           {/* Images Section */}
@@ -408,6 +394,26 @@ export default function EditBlog({ initialBlog, onSubmit, onClose, isLoading }: 
                 </p>
               )}
             </div>
+          </div>
+        </div>
+
+        {/* Content Section - Full Width */}
+        <div className="space-y-6">
+          <h3 className="text-xl font-semibold text-gray-900 border-b border-gray-200 pb-3">
+            Content *
+          </h3>
+          <div className="mb-4">
+            <label className="block font-medium mb-1">Content *</label>
+            <RichTextEditor
+              value={formData.content}
+              onChange={(content: string) => {
+                setFormData((prev) => ({ ...prev, content }));
+                setFieldErrors((prev) => ({ ...prev, content: "" }));
+              }}
+            />
+            {fieldErrors.content && (
+              <p className="text-red-500 text-sm mt-1">{fieldErrors.content}</p>
+            )}
           </div>
         </div>
 

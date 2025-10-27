@@ -268,24 +268,6 @@ export default function AddBlog({ onSubmit, onClose, isLoading }: AddBlogProps) 
                 </p>
               )}
             </div>
-
-            <div>
-              <label htmlFor="content" className="block text-sm font-semibold text-gray-700 mb-3">
-                Content *
-              </label>
-              <RichTextEditor
-                value={formData.content}
-                onChange={(content: string) => {
-                  setFormData((prev) => ({ ...prev, content }));
-                  setFieldErrors((prev) => ({ ...prev, content: "" }));
-                }}
-              />
-              {fieldErrors.content && (
-                <p id="content-error" className="text-red-600 text-sm mt-2">
-                  {fieldErrors.content}
-                </p>
-              )}
-            </div>
           </div>
 
           {/* Images Section */}
@@ -375,6 +357,30 @@ export default function AddBlog({ onSubmit, onClose, isLoading }: AddBlogProps) 
                 </div>
               )}
             </div>
+          </div>
+        </div>
+
+        {/* Content Section - Full Width */}
+        <div className="space-y-6">
+          <h3 className="text-xl font-semibold text-gray-900 border-b border-gray-200 pb-3">
+            Content *
+          </h3>
+          <div>
+            <label htmlFor="content" className="block text-sm font-semibold text-gray-700 mb-3">
+              Content *
+            </label>
+            <RichTextEditor
+              value={formData.content}
+              onChange={(content: string) => {
+                setFormData((prev) => ({ ...prev, content }));
+                setFieldErrors((prev) => ({ ...prev, content: "" }));
+              }}
+            />
+            {fieldErrors.content && (
+              <p id="content-error" className="text-red-600 text-sm mt-2">
+                {fieldErrors.content}
+              </p>
+            )}
           </div>
         </div>
 

@@ -33,7 +33,7 @@ export default function FeaturedArticles({ articles, pagination }: FeaturedArtic
 			<div className="max-w-[1600px] mx-auto">
 				<div className="flex items-center gap-3 mb-12 text-[26px] md:text-[32px]">
 					<h2 className=" font-bold text-[#EAB308]">Featured Articles</h2>
-					<span className="text-[#EAB308]">✍️</span>
+					{/* <span className="text-[#EAB308]">✍️</span> */}
 				</div>
 
 				<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">

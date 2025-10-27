@@ -10,7 +10,7 @@ export default function OurStory() {
             <h2 className="text-[#F8985F] text-5xl font-bold font-['Poppins'] leading-tight mb-8">
               Our Story
             </h2>
-            <p className="text-[#61511c] text-xl font-semibold  leading-7 mb-8">
+            <p className="text-[#61511c] text-xl font-semibold text-justify leading-7 mb-8">
               Founded in 1985, Himalayan Tobacco has been cultivating and
               processing premium tobacco in the pristine foothills of the
               Himalayas for over three decades. Our journey began with a simple

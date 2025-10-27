@@ -317,7 +317,7 @@ export default function BlogPage() {
         )}
 
         {/* Blogs Table */}
-        <div className="bg-white rounded-2xl shadow-xl border border-gray-200 overflow-hidden min-h-[400px]">
+        <div className="bg-white rounded-2xl shadow-xl border border-gray-200 overflow-hidden ">
           <div className="px-6 py-4 bg-gradient-to-r from-gray-50 to-blue-50 border-b border-gray-200">
             <h2 className="text-xl font-bold text-gray-900">Blog Posts</h2>
             <p className="text-gray-600 text-sm mt-1">Manage and monitor your blog content</p>

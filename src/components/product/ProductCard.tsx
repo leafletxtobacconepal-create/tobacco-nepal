@@ -53,7 +53,7 @@ export default function ProductCard({ product }: ProductCardProps) {
           <p
             className="
               text-[#D2863C]  font-medium font-['Montserrat']
-              leading-relaxed line-clamp-2
+              leading-relaxed line-clamp-2 text-justify
             "
           >
             {product.description}

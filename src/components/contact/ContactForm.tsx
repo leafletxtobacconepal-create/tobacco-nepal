@@ -107,7 +107,7 @@ const ContactForm = () => {
 							{/* Button */}
 							<button
 								type="submit"
-								className="bg-[#eab308] px-4 sm:px-6 py-2 rounded font-semibold w-full sm:w-auto text-sm sm:text-base"
+								className="bg-[#eab308] text-black px-4 sm:px-6 py-2 rounded font-semibold w-full sm:w-auto text-sm sm:text-base"
 							>
 								Inquire Now
 							</button>
