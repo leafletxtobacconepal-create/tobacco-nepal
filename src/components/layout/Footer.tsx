@@ -11,7 +11,7 @@ export default function Footer() {
 		>
 			<div className="max-w-[1600px] mx-auto px-4">
 				<div className="flex flex-col lg:flex-row justify-between gap-10 mb-8">
-					<div className="flex-1 flex flex-col max-w-md">
+					<div className="flex-1 flex flex-col lg:max-w-md">
 						<div className="mb-5">
 							<span className="text-2xl font-bold tracking-wide">
 								<span style={{ color: "#FF7700" }}>Tobacco</span>
@@ -19,12 +19,10 @@ export default function Footer() {
 							</span>
 						</div>
 						<p
-							className="text-sm font-light mb-5 leading-relaxed text-justify"
+							className="text-md font-light mb-5 leading-relaxed text-justify"
 							style={{ color: "#FFECB3" }}
 						>
-							Discover genuine Nepalese tobacco items that arent found anywhere
-							else. Experience unique flavors that capture the spirit of Nepals
-							cultural legacy.
+							Discover genuine Nepalese tobacco items that arent found anywhere else. Experience unique flavors that capture the spirit of Nepals cultural legacy.
 						</p>
 						<div className="flex space-x-5">
 							{["facebook", "whatsappFooter"].map((platform) => {
@@ -72,7 +70,7 @@ export default function Footer() {
 									{ name: "Products", href: "/product" },
 									{ name: "About Us", href: "/about" },
 									{ name: "Gallery", href: "/photogallery" },
-									{ name: "Export", href: "/" },
+									// { name: "Export", href: "/" },
 									{ name: "Contact Us", href: "/contact" },
 								].map((item) => (
 									<li key={item.name}>
@@ -87,14 +85,14 @@ export default function Footer() {
 							</ul>
 						</div>
 
-						<div>
+						{/* <div>
 							<h3
 								className="text-lg font-bold mb-4 tracking-wide"
 								style={{ color: "#FF7700" }}
 							>
 								Export
 							</h3>
-							{/* <ul className="space-y-3 text-sm" style={{ color: "#C28957" }}>
+							<ul className="space-y-3 text-sm" style={{ color: "#C28957" }}>
                                 <li>
                                     <Link href="#" className="hover:text-yellow-300 transition-colors duration-200">
                                         Export Process
@@ -110,8 +108,8 @@ export default function Footer() {
                                         Certifications
                                     </Link>
                                 </li>
-                            </ul> */}
-						</div>
+                            </ul>
+						</div> */}
 
 						<div>
 							<h3
