@@ -16,14 +16,14 @@ export default function GlobalReachStats({ stats }: GlobalReachStatsProps) {
 	const sectionRef = useRef<HTMLDivElement>(null);
 
 	// Refs for each counter
-	const count1Ref = useRef<HTMLSpanElement>(null);
-	const count2Ref = useRef<HTMLSpanElement>(null);
-	const count3Ref = useRef<HTMLSpanElement>(null);
-	const count4Ref = useRef<HTMLSpanElement>(null);
+	const count1Ref = useRef<HTMLDivElement>(null);
+	const count2Ref = useRef<HTMLDivElement>(null);
+	const count3Ref = useRef<HTMLDivElement>(null);
+	const count4Ref = useRef<HTMLDivElement>(null);
 
 	// Initialize CountUp with scrollSpy (mobile-safe)
 	const { start: start1 } = useCountUp({
-		ref: count1Ref,
+		ref: count1Ref as React.RefObject<HTMLElement>,
 		end: stats.countriesServed,
 		duration: 2,
 		suffix: "+",
@@ -33,7 +33,7 @@ export default function GlobalReachStats({ stats }: GlobalReachStatsProps) {
 	});
 
 	const { start: start2 } = useCountUp({
-		ref: count2Ref,
+		ref: count2Ref as React.RefObject<HTMLElement>,
 		end: stats.continents,
 		duration: 1,
 		enableScrollSpy: true,
@@ -42,7 +42,7 @@ export default function GlobalReachStats({ stats }: GlobalReachStatsProps) {
 	});
 
 	const { start: start3 } = useCountUp({
-		ref: count3Ref,
+		ref: count3Ref as React.RefObject<HTMLElement>,
 		end: stats.yearsOfExport,
 		duration: 1,
 		suffix: "+",
@@ -52,7 +52,7 @@ export default function GlobalReachStats({ stats }: GlobalReachStatsProps) {
 	});
 
 	const { start: start4 } = useCountUp({
-		ref: count4Ref,
+		ref: count4Ref as React.RefObject<HTMLElement>,
 		end: stats.globalPartnerships,
 		duration: 1,
 		suffix: "+",
