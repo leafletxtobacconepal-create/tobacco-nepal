@@ -51,6 +51,7 @@ export default function GlobalReachStats({ stats }: GlobalReachStatsProps) {
 		scrollSpyOnce: true,
 	});
 
+	
 	const { start: start4 } = useCountUp({
 		ref: count4Ref as React.RefObject<HTMLElement>,
 		end: stats.globalPartnerships,
