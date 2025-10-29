@@ -348,13 +348,13 @@ export default function ProductPage() {
         )}
 
         {/* Products Table */}
-        <div className="bg-white rounded-2xl shadow-xl border border-gray-200 overflow-hidden min-h-[100px]">
+        <div className="bg-white rounded-2xl shadow-xl border border-gray-200 h-[70vh]">
           <div className="px-6 py-4 bg-gradient-to-r from-gray-50 to-blue-50 border-b border-gray-200">
             <h3 className="text-xl font-bold text-gray-900">Products</h3>
 
           </div>
 
-          <div className="overflow-auto max-h-[700px]">
+          <div className=" max-h-[60vh] overflow-auto">
             <table className="w-full" role="grid" aria-label="Product inventory table">
               <thead className="bg-gray-50 sticky top-0 z-10">
                 <tr>

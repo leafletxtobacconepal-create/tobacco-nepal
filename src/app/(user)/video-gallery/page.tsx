@@ -87,8 +87,7 @@ export default async function VideoGallery({
       <section className="py-8 px-4 md:px-6 lg:px-8">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {videos.map((video) => (
-            <Link key={video._id} href={`/video/${video._id}`} passHref>
-              <div className="relative group overflow-hidden rounded-lg  cursor-pointer border border-gray-800 shadow-[0_2px_20px_rgba(110,110,110,0.5)] transition-all duration-300">
+              <div key={video._id} className="relative group overflow-hidden rounded-lg  cursor-pointer border border-gray-800 shadow-[0_2px_20px_rgba(110,110,110,0.5)] transition-all duration-300">
                 <video
                   className="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-[101%]"
                   src={video.video.secureUrl}
@@ -101,7 +100,6 @@ export default async function VideoGallery({
                   <p className="text-sm text-gray-300">{video.description}</p>
                 </div>
               </div>
-            </Link>
           ))}
         </div>
 
