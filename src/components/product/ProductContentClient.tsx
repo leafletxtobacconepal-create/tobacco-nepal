@@ -92,16 +92,22 @@ export default function ProductContentClient({
   // SWR key: serializes params for unique caching
   const params = new URLSearchParams();
   params.append("page", currentPage.toString());
-  if (sortOption !== "latest") params.append("sortOrder", sortOption);
+  params.append("sortOrder", sortOption);
   if (searchTerm.trim()) params.append("name", searchTerm.trim());
   if (selectedCategory) params.append("categoryId", selectedCategory);
   const productUrl = `${process.env.NEXT_PUBLIC_API_URL}/api/product/category/filter?${params.toString()}`;
+
+  console.log("Fetching products with URL:", productUrl);
 
   const { data: productData, error, isLoading } = useSWR(productUrl, fetcher, {
     revalidateOnFocus: false,
     revalidateIfStale: true,
     dedupingInterval: 60000,
   });
+
+  if (productData) {
+    console.log("Products fetched from backend:", productData);
+  }
 
   let products: Product[] = [];
   let totalPages = 1;
@@ -282,9 +288,8 @@ export default function ProductContentClient({
               ...(sortOption !== "latest" && { sort: sortOption }),
               page: (currentPage - 1).toString(),
             }).toString()}`}
-            className={`p-4 rounded-xl bg-gradient-to-r from-[#2D2D2D] to-[#1A1A1A] text-white hover:from-[#3D3D3D] hover:to-[#2D2D2D] transition-all duration-300 shadow-lg transform hover:scale-105 ${
-              currentPage === 1 ? "opacity-50 cursor-not-allowed" : ""
-            }`}
+            className={`p-4 rounded-xl bg-gradient-to-r from-[#2D2D2D] to-[#1A1A1A] text-white hover:from-[#3D3D3D] hover:to-[#2D2D2D] transition-all duration-300 shadow-lg transform hover:scale-105 ${currentPage === 1 ? "opacity-50 cursor-not-allowed" : ""
+              }`}
           >
             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -313,11 +318,10 @@ export default function ProductContentClient({
                   ...(sortOption !== "latest" && { sort: sortOption }),
                   page: pageNum.toString(),
                 }).toString()}`}
-                className={`w-12 h-12 flex items-center justify-center rounded-xl font-bold text-lg transition-all duration-300 transform hover:scale-110 ${
-                  currentPage === pageNum
-                    ? "bg-[#EAB308] text-black shadow-lg shadow-[#EAB308]/50 glow-effect"
-                    : "bg-[#2D2D2D] text-white hover:bg-[#3D3D3D] shadow-md"
-                }`}
+                className={`w-12 h-12 flex items-center justify-center rounded-xl font-bold text-lg transition-all duration-300 transform hover:scale-110 ${currentPage === pageNum
+                  ? "bg-[#EAB308] text-black shadow-lg shadow-[#EAB308]/50 glow-effect"
+                  : "bg-[#2D2D2D] text-white hover:bg-[#3D3D3D] shadow-md"
+                  }`}
               >
                 {pageNum}
               </Link>
@@ -331,9 +335,8 @@ export default function ProductContentClient({
               ...(sortOption !== "latest" && { sort: sortOption }),
               page: (currentPage + 1).toString(),
             }).toString()}`}
-            className={`p-4 rounded-xl bg-gradient-to-r from-[#2D2D2D] to-[#1A1A1A] text-white hover:from-[#3D3D3D] hover:to-[#2D2D2D] transition-all duration-300 shadow-lg transform hover:scale-105 ${
-              currentPage === totalPages ? "opacity-50 cursor-not-allowed" : ""
-            }`}
+            className={`p-4 rounded-xl bg-gradient-to-r from-[#2D2D2D] to-[#1A1A1A] text-white hover:from-[#3D3D3D] hover:to-[#2D2D2D] transition-all duration-300 shadow-lg transform hover:scale-105 ${currentPage === totalPages ? "opacity-50 cursor-not-allowed" : ""
+              }`}
           >
             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />

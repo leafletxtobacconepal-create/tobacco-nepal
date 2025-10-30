@@ -3,43 +3,43 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 export default function SearchForm({
-  initialSearch,
-  initialSort,
+	initialSearch,
+	initialSort,
 }: {
-  initialSearch: string;
-  initialSort: string;
+	initialSearch: string;
+	initialSort: string;
 }) {
-  const [searchTerm, setSearchTerm] = useState(initialSearch);
-  const [sortOption, setSortOption] = useState(initialSort);
-  const router = useRouter();
+	const [searchTerm, setSearchTerm] = useState(initialSearch);
+	const [sortOption, setSortOption] = useState(initialSort);
+	const router = useRouter();
 
-  const handleSearch = (e: React.FormEvent) => {
-    e.preventDefault();
-    router.push(
-      `/product?${new URLSearchParams({
-        ...(searchTerm && { search: searchTerm }),
-        ...(sortOption !== "latest" && { sort: sortOption }),
-      })}`
-    );
-  };
+	const handleSearch = (e: React.FormEvent) => {
+		e.preventDefault();
+		router.push(
+			`/product?${new URLSearchParams({
+				...(searchTerm && { search: searchTerm }),
+				...(sortOption !== "latest" && { sort: sortOption }),
+			})}`
+		);
+	};
 
-//   const handleSortChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-//     setSortOption(e.target.value);
-//     router.push(
-//       `/product?${new URLSearchParams({
-//         ...(searchTerm && { search: searchTerm }),
-//         ...(e.target.value !== "latest" && { sort: e.target.value }),
-//       })}`
-//     );
-//   };
+	const handleSortChange = (sortValue: "latest" | "oldest") => {
+		setSortOption(sortValue);
+		router.push(
+			`/product?${new URLSearchParams({
+				...(searchTerm && { search: searchTerm }),
+				sort: sortValue
+			})}`
+		);
+	};
 
-  const handleClearSearch = () => {
-    setSearchTerm("");
-    setSortOption("latest");
-    router.push("/product");
-  };
+	const handleClearSearch = () => {
+		setSearchTerm("");
+		setSortOption("latest");
+		router.push("/product");
+	};
 
-  return (
+	return (
 		<div className="w-full mb-6">
 			<form
 				onSubmit={handleSearch}
@@ -134,46 +134,28 @@ export default function SearchForm({
 
 							<ul className="absolute md:-right-4 mt-2 w-full md:min-w-[150px] bg-[#2D2D2D] border border-[#EAB308]/50 rounded-xl p-2 z-50 shadow-lg flex flex-col gap-1">
 								<li
-									className={`px-3 py-2 text-sm rounded-md cursor-pointer transition-all duration-200 ${
-										sortOption === "latest"
-											? "bg-[#eab308] text-[#211f1b]"
-											: "text-[#EDEDED] hover:text-[#211f1b] hover:bg-[#eab308]"
-									}`}
+									className={`px-3 py-2 text-sm rounded-md cursor-pointer transition-all duration-200 ${sortOption === "latest"
+										? "bg-[#eab308] text-[#211f1b]"
+										: "text-[#EDEDED] hover:text-[#211f1b] hover:bg-[#eab308]"
+										}`}
 									onClick={(e) => {
 										e.preventDefault();
-										setSortOption("latest");
-										router.push(
-											`/product?${new URLSearchParams({
-												...(searchTerm && { search: searchTerm }),
-												// omit sort for "latest"
-											})}`
-										);
-										(
-											e.currentTarget.closest("details") as HTMLDetailsElement
-										).open = false;
+										handleSortChange("latest");
+										(e.currentTarget.closest("details") as HTMLDetailsElement).open = false;
 									}}
 								>
 									Latest
 								</li>
 
 								<li
-									className={`px-3 py-2 text-sm cursor-pointer transition-all duration-200 rounded-md ${
-										sortOption === "oldest"
-											? "bg-[#eab308] text-[#211f1b]"
-											: "text-[#EDEDED] hover:text-[#211f1b] hover:bg-[#eab308]"
-									}`}
+									className={`px-3 py-2 text-sm cursor-pointer transition-all duration-200 rounded-md ${sortOption === "oldest"
+										? "bg-[#eab308] text-[#211f1b]"
+										: "text-[#EDEDED] hover:text-[#211f1b] hover:bg-[#eab308]"
+										}`}
 									onClick={(e) => {
 										e.preventDefault();
-										setSortOption("oldest");
-										router.push(
-											`/product?${new URLSearchParams({
-												...(searchTerm && { search: searchTerm }),
-												...(true && { sort: "oldest" }),
-											})}`
-										);
-										(
-											e.currentTarget.closest("details") as HTMLDetailsElement
-										).open = false;
+										handleSortChange("oldest");
+										(e.currentTarget.closest("details") as HTMLDetailsElement).open = false;
 									}}
 								>
 									Oldest
