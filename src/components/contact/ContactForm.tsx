@@ -123,7 +123,7 @@ const ContactForm = () => {
 									Our address
 								</h3>
 								<p className="text-sm sm:text-lg ">
-									123 Himalayan Way, Kathmandu, Nepal
+									Laukahi 56713, Sunsari District, Nepal
 								</p>
 							</div>
 							<div className="space-y-3 sm:space-y-4">

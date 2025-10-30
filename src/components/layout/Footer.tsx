@@ -1,4 +1,4 @@
-import {  FaFacebook, FaWhatsapp } from "react-icons/fa6";
+import { FaFacebook, FaWhatsapp } from "react-icons/fa6";
 
 
 import Link from "next/link";
@@ -85,31 +85,6 @@ export default function Footer() {
 							</ul>
 						</div>
 
-						{/* <div>
-							<h3
-								className="text-lg font-bold mb-4 tracking-wide"
-								style={{ color: "#FF7700" }}
-							>
-								Export
-							</h3>
-							<ul className="space-y-3 text-sm" style={{ color: "#C28957" }}>
-                                <li>
-                                    <Link href="#" className="hover:text-yellow-300 transition-colors duration-200">
-                                        Export Process
-                                    </Link>
-                                </li>
-                                <li>
-                                    <Link href="#" className="hover:text-yellow-300 transition-colors duration-200">
-                                        Documentation
-                                    </Link>
-                                </li>
-                                <li>
-                                    <Link href="#" className="hover:text-yellow-300 transition-colors duration-200">
-                                        Certifications
-                                    </Link>
-                                </li>
-                            </ul>
-						</div> */}
 
 						<div>
 							<h3
@@ -132,7 +107,7 @@ export default function Footer() {
 										href="/legal"
 										className="hover:text-yellow-300 transition-colors duration-200"
 									>
-										Privacy & Compliance Policy
+										legal notice, privacy & compliance policy
 									</Link>
 								</li>
 							</ul>
@@ -170,7 +145,7 @@ export default function Footer() {
 								href="/legal"
 								className="text-amber-200 hover:text-yellow-400 transition-colors duration-200"
 							>
-								Privacy & Compliance Policy
+								legal notice, privacy & compliance policy
 							</Link>
 						</div>
 						<div className="text-gray-400">

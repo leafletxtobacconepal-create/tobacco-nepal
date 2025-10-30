@@ -54,7 +54,7 @@ export default function ProductCard({ product }: ProductCardProps) {
 					<p
 						className="
               text-[#D2863C]  font-medium font-['Poppins'] text-sm
-              leading-relaxed line-clamp-2 text-justify
+               line-clamp-2 
             "
 					>
 						{product.description}
