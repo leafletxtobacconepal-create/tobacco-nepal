@@ -1,16 +1,16 @@
 import Link from "next/link";
 import Image from "next/image";
-import AgeVerification from "../../components/AgeVerification";
+import AgeVerification from "../../../components/AgeVerification";
 import {
 	ImageItem,
 	Product,
 	HeroSection,
 	GlobalReach,
 	VideoItem,
-} from "../../../types";
-import GetInTouch from "../../components/homepage/GetInTouch";
+} from "../../../../types";
+import GetInTouch from "../../../components/homepage/GetInTouch";
 
-import OurStory from "../../components/homepage/OurStory";
+import OurStory from "../../../components/homepage/OurStory";
 import GlobalReachStats from "@/components/homepage/GlobalReach";
 import FeaturedProductsSlider from "@/components/homepage/Featured";
 
