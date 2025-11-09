@@ -5,7 +5,7 @@ import {
 	ImageItem,
 	Product,
 	HeroSection,
-	GlobalReach,
+	// GlobalReach,
 	VideoItem,
 } from "../../../../types";
 import GetInTouch from "../../../components/homepage/GetInTouch";
@@ -109,32 +109,32 @@ async function fetchVideos(): Promise<VideoItem[]> {
 }
 
 // fetch global reach stats
-async function fetchStats(): Promise<GlobalReach | null> {
-	try {
-		const response = await fetch(
-			`${process.env.NEXT_PUBLIC_API_URL}/api/global/reach/stats`,
-			{
-				method: "GET",
-				headers: { "Content-Type": "application/json" },
-				cache: "no-store",
-			}
-		);
+// async function fetchStats(): Promise<GlobalReach | null> {
+// 	try {
+// 		const response = await fetch(
+// 			`${process.env.NEXT_PUBLIC_API_URL}/api/global/reach/stats`,
+// 			{
+// 				method: "GET",
+// 				headers: { "Content-Type": "application/json" },
+// 				cache: "no-store",
+// 			}
+// 		);
 
-		if (!response.ok) {
-			throw new Error(`API request failed with status ${response.status}`);
-		}
+// 		if (!response.ok) {
+// 			throw new Error(`API request failed with status ${response.status}`);
+// 		}
 
-		const data = await response.json();
-		if (!data.success || !data.data || data.data.length === 0) {
-			return null;
-		}
+// 		const data = await response.json();
+// 		if (!data.success || !data.data || data.data.length === 0) {
+// 			return null;
+// 		}
 
-		return data.data[0];
-	} catch (error) {
-		console.error("Fetch stats error:", error);
-		return null;
-	}
-}
+// 		return data.data[0];
+// 	} catch (error) {
+// 		console.error("Fetch stats error:", error);
+// 		return null;
+// 	}
+// }
 
 // fetch hero section
 async function fetchHeroSection(): Promise<HeroSection | null> {
@@ -170,10 +170,10 @@ async function fetchHeroSection(): Promise<HeroSection | null> {
 }
 
 export default async function HomePage() {
-	const [products, images, stats, heroData, videos] = await Promise.all([
+	const [products, images,  heroData, videos] = await Promise.all([
 		fetchProducts(),
 		fetchImages(),
-		fetchStats(),
+		// fetchStats(),
 		fetchHeroSection(),
 		fetchVideos(),
 	]);
@@ -260,7 +260,7 @@ export default async function HomePage() {
 						<p className="text-[#EAB308] text-lg font-medium leading-7 max-w-4xl mx-auto">
 							We provide comprehensive tobacco export services to distributors
 							and businesses worldwide, ensuring quality products reach global
-							markets.
+							markets. 
 						</p>
 					</div>
 
