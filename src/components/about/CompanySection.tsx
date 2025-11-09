@@ -131,6 +131,8 @@ export default function CompanySection() {
 					</p>
 				</div>
 
+
+
 				{/* Statistics */}
 				<div className="grid grid-cols-3 gap-4 p-6 bg-[#1F1F1F] w-full">
 					<div className="text-center">
