@@ -11,7 +11,7 @@ import {
 import GetInTouch from "../../../components/homepage/GetInTouch";
 
 import OurStory from "../../../components/homepage/OurStory";
-import GlobalReachStats from "@/components/homepage/GlobalReach";
+// import GlobalReachStats from "@/components/homepage/GlobalReach";
 import FeaturedProductsSlider from "@/components/homepage/Featured";
 
 // fetch featured product
