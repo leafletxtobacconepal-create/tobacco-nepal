@@ -251,7 +251,7 @@ export default async function HomePage() {
 			<OurStory />
 
 			{/* Global Reach Section */}
-			<section className="w-full bg-black shadow-md py-16">
+			{/* <section className="w-full bg-black shadow-md py-16">
 				<div className="max-w-[1600px] mx-auto px-4">
 					<div className="text-center mb-12">
 						<h2 className="text-[#DA8942] text-5xl font-bold leading-tight mb-6">
@@ -281,7 +281,7 @@ export default async function HomePage() {
 						</button>
 					</div>
 				</div>
-			</section>
+			</section> */}
 
 			{/* Gallery Section */}
 			<section className="w-full bg-black py-16 px-6">

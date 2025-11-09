@@ -99,7 +99,7 @@ const ContactForm = () => {
 									htmlFor="agree"
 									className="block text-sm sm:text-md text-slate-200 leading-relaxed"
 								>
-									I confirm that I am of legal age to purchase tobacco products
+									I confirm that I am an authorised person/company to purchase tobacco products
 									in my country.
 								</label>
 							</div>
@@ -137,7 +137,7 @@ const ContactForm = () => {
 								<h3 className="text-[rgba(194,137,87,1)] text-md sm:text-xl">
 									Call us
 								</h3>
-								<p className="text-sm sm:text-lg">9801800741</p>
+								<p className="text-sm sm:text-lg">+977-9801800741</p>
 								{/* <p className='text-xs sm:text-sm '>+977 9876 543210</p> */}
 							</div>
 							<div className="space-y-3 sm:space-y-4">
@@ -148,9 +148,9 @@ const ContactForm = () => {
 									Monday - Friday: 9:00 AM - 5:00 PM
 								</p>
 								<p className="text-md sm:text-lg ">
-									Saturday: 10:00 AM - 2:00 PM
+									Saturday, Sunday : Closed
 								</p>
-								<p className="text-md sm:text-lg ">Sunday: Closed</p>
+								{/* <p className="text-md sm:text-lg ">Sunday: Closed</p>L */}
 							</div>
 							<div className="space-y-3 sm:space-y-4">
 								<h3 className="text-[rgba(194,137,87,1)] text-md sm:text-xl">
