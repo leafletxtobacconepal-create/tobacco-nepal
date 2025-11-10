@@ -1,77 +1,76 @@
 "use client";
 
 import Image from "next/image";
-import { useCountUp } from "react-countup";
-import React, { useEffect, useRef } from "react";
+import React, {  useRef } from "react";
 
 export default function CompanySection() {
 	const sectionRef = useRef<HTMLDivElement>(null);
 
 	// Refs for each counter
-	const count1Ref = useRef<HTMLDivElement>(null);
-	const count2Ref = useRef<HTMLDivElement>(null);
-	const count3Ref = useRef<HTMLDivElement>(null);
+	// const count1Ref = useRef<HTMLDivElement>(null);
+	// const count2Ref = useRef<HTMLDivElement>(null);
+	// const count3Ref = useRef<HTMLDivElement>(null);
 
 
 
-	// Initialize countUp with scrollSpy (mobile-safe)
-	const { start: start1 } = useCountUp({
-		ref: count1Ref as React.RefObject<HTMLElement>,
-		end: 10,
-		duration: 1,
-		suffix: "+",
-		enableScrollSpy: true,
-		scrollSpyDelay: 200,
-		scrollSpyOnce: true,
-	});
+	// // Initialize countUp with scrollSpy (mobile-safe)
+	// const { start: start1 } = useCountUp({
+	// 	ref: count1Ref as React.RefObject<HTMLElement>,
+	// 	end: 10,
+	// 	duration: 1,
+	// 	suffix: "+",
+	// 	enableScrollSpy: true,
+	// 	scrollSpyDelay: 200,
+	// 	scrollSpyOnce: true,
+	// });
 
-	const { start: start2 } = useCountUp({
-		ref: count2Ref as React.RefObject<HTMLElement>,
-		end: 50,
-		duration: 2,
-		suffix: "+",
-		enableScrollSpy: true,
-		scrollSpyDelay: 300,
-		scrollSpyOnce: true,
-	});
+	// const { start: start2 } = useCountUp({
+	// 	ref: count2Ref as React.RefObject<HTMLElement>,
+	// 	end: 50,
+	// 	duration: 2,
+	// 	suffix: "+",
+	// 	enableScrollSpy: true,
+	// 	scrollSpyDelay: 300,
+	// 	scrollSpyOnce: true,
+	// });
 
-	const { start: start3 } = useCountUp({
-		ref: count3Ref as React.RefObject<HTMLElement>,
-		end: 1000,
-		duration: 4,
-		suffix: "+",
-		enableScrollSpy: true,
-		scrollSpyDelay: 0,
-		scrollSpyOnce: true,
-	});
+	// const { start: start3 } = useCountUp({
+	// 	ref: count3Ref as React.RefObject<HTMLElement>,
+	// 	end: 1000,
+	// 	duration: 4,
+	// 	suffix: "+",
+	// 	enableScrollSpy: true,
+	// 	scrollSpyDelay: 0,
+	// 	scrollSpyOnce: true,
+	// });
 
-	useEffect(() => {
-		const observer = new IntersectionObserver(
-			([entry]) => {
-				if (entry.isIntersecting) {
-					// Start all counters when section is 30% visible
-					start1();
-					start2();
-					start3();
-					observer.unobserve(entry.target);
-				}
-			},
-			{
-				threshold: 0.3, // Trigger earlier on mobile
-				rootMargin: "0px 0px -50px 0px",
-			}
-		);
+	// useEffect(() => {
+	// 	const observer = new IntersectionObserver(
+	// 		([entry]) => {
+	// 			if (entry.isIntersecting) {
+	// 				// Start all counters when section is 30% visible
+	// 				start1();
+	// 				// start2();
+	// 				start3();
+	// 				observer.unobserve(entry.target);
+	// 			}
+	// 		},
+	// 		{
+	// 			threshold: 0.3, // Trigger earlier on mobile
+	// 			rootMargin: "0px 0px -50px 0px",
+	// 		}
+	// 	);
 
-		if (sectionRef.current) {
-			observer.observe(sectionRef.current);
-		}
+	// 	if (sectionRef.current) {
+	// 		observer.observe(sectionRef.current);
+	// 	}
 
-		return () => {
-			if (sectionRef.current) {
-				observer.unobserve(sectionRef.current);
-			}
-		};
-	}, [start1, start2, start3]);
+	// 	return () => {
+	// 		if (sectionRef.current) {
+	// 			observer.unobserve(sectionRef.current);
+	// 		}
+	// 	};
+	// }, [start1,  start3]);
 
 	return (
 		<section
@@ -134,7 +133,7 @@ export default function CompanySection() {
 
 
 				{/* Statistics */}
-				<div className="grid grid-cols-3 gap-4 p-6 bg-[#1F1F1F] w-full">
+				{/* <div className="grid grid-cols-2 gap-4 p-6 bg-[#1F1F1F] w-full">
 					<div className="text-center">
 						<div
 							ref={count1Ref}
@@ -147,17 +146,6 @@ export default function CompanySection() {
 						</div>
 					</div>
 
-					<div className="text-center">
-						<div
-							ref={count2Ref}
-							className="text-3xl md:text-5xl font-bold text-[#EAB308] mb-2"
-						>
-							0+
-						</div>
-						<div className="text-sm text-gray-400 leading-tight">
-							Countries Served
-						</div>
-					</div>
 
 					<div className="text-center">
 						<div
@@ -168,7 +156,7 @@ export default function CompanySection() {
 						</div>
 						<div className="text-sm text-gray-400 leading-tight">Employees</div>
 					</div>
-				</div>
+				</div> */}
 			</div>
 		</section>
 	);

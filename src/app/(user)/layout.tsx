@@ -14,7 +14,7 @@ export const metadata = {
 	title: "TobaccoWorld",
 	description: "Tobacco product showcase website",
 	icons: {
-		icon: "/favicon.ico",
+		icon: "/images/ucchahimallogo1.png",
 	},
 };
 
