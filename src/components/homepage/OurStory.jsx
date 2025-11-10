@@ -11,7 +11,7 @@ export default function OurStory() {
 							Our Story
 						</h2>
 						<p className="text-[#61511c] text-xl font-semibold text-justify leading-7 mb-8">
-							Founded in 1985, Himalayan Tobacco has been cultivating and
+							Founded in 1985, Tobacco has been cultivating and
 							processing premium tobacco in the pristine foothills of the
 							Himalayas for over three decades. Our journey began with a simple
 							mission: to produce the finest quality tobacco products while
