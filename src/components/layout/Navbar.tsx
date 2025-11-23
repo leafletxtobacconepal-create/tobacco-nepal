@@ -113,11 +113,11 @@ export default function Navbar() {
 						{/* <span className="text-[#eab308] font-bold text-2xl">Tobacco</span>
 						<span className="font-bold text-2xl text-[#965720]">World</span> */}
 						<Image
-							src="/images/ucchahimallogo1.png"
+							src="/images/81ecbd1b-f847-4655-8c0b-01a87524016e.png"
 							alt="Logo"
 							width={100}
-							height={40}
-							className=""
+							height={60}
+							className="h-[3.5rem]"
 						></Image>
 					</Link>
 				</div>
