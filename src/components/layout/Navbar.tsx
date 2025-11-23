@@ -115,8 +115,8 @@ export default function Navbar() {
 						<Image
 							src="/images/ucchahimallogo1.png"
 							alt="Logo"
-							width={80}
-							height={30}
+							width={100}
+							height={40}
 							className=""
 						></Image>
 					</Link>
