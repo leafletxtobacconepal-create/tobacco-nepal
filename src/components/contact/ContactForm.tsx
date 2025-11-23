@@ -34,7 +34,7 @@ const ContactForm = () => {
 
 			console.log("Response status:", res.status);
 
-			let data: any;
+			let data;
 			try {
 				data = await res.json();
 			} catch (jsonErr) {
