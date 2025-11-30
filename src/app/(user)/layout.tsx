@@ -11,7 +11,7 @@ const poppins = Poppins({
 });
 
 export const metadata = {
-	title: "TobaccoWorld",
+	title: "Tobacco Nepal",
 	description: "Tobacco product showcase website",
 	icons: {
 		icon: "/images/ucchahimallogo1.png",

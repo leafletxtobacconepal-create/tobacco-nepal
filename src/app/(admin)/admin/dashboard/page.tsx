@@ -7,7 +7,7 @@ export default function AdminDashboard() {
       <div className="max-w-[1600px] mx-auto">
         {/* Header */}
         <div className="mb-8">
-          <h1 className="text-3xl font-bold text-gray-900">Welcome to TobaccoWorld Admin</h1>
+          <h1 className="text-3xl font-bold text-gray-900">Welcome to Tobacco Nepal Admin</h1>
           <p className="text-gray-600 mt-2">Manage your products, categories, hero sections, and global reach from here.</p>
         </div>
 

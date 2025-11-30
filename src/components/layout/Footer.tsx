@@ -15,7 +15,7 @@ export default function Footer() {
 						<div className="mb-5">
 							<span className="text-2xl font-bold tracking-wide">
 								<span style={{ color: "#FF7700" }}>Tobacco</span>
-								<span style={{ color: "#FFC100" }}>World</span>
+								<span style={{ color: "#FFC100" }}>Nepal</span>
 							</span>
 						</div>
 						<p

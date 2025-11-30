@@ -10,8 +10,8 @@ const saira = Saira({
 });
 
 export const metadata = {
-  title: "TobaccoWorld Admin",
-  description: "Admin panel for TobaccoWorld",
+  title: "Tobacco Nepal Admin",
+  description: "Admin panel for TobaccoNepal",
 };
 
 export default function AdminLayout({

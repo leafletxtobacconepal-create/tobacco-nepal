@@ -85,7 +85,7 @@ export default function Sidebar() {
         <div className="flex flex-col h-screen gap-4">
           <div className="p-6 border-b border-gray-200">
             <h2 className="text-xl font-bold bg-gradient-to-r from-gray-900 via-blue-800 to-indigo-900 bg-clip-text text-transparent">
-              TobaccoWorld Admin
+              Tobacco Nepal Admin
             </h2>
             <p className="text-gray-600 text-sm mt-1">Manage your platform</p>
           </div>

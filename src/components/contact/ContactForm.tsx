@@ -199,7 +199,7 @@ const ContactForm = () => {
 
 							<div className="space-y-3 sm:space-y-4">
 								<h3 className="text-[rgba(194,137,87,1)] text-md sm:text-xl">Email us</h3>
-								<p className="text-sm sm:text-lg">tobacc@gmail.com</p>
+								<p className="text-sm sm:text-lg">info@tobacconepal.com</p>
 							</div>
 
 							<div className="space-y-3 sm:space-y-4">
