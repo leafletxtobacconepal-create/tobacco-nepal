@@ -1,31 +1,19 @@
-
-
 "use client";
 
 import React, { useState, useEffect } from "react";
 
 const AgeVerification = () => {
-  const [showPopup, setShowPopup] = useState(false); 
-  const [isClient, setIsClient] = useState(false); 
-  useEffect(() => {
-   
-    setIsClient(true);
+  const [showPopup, setShowPopup] = useState(true);
+  const [isClient, setIsClient] = useState(false);
 
-    
-    const hasVerified = localStorage.getItem("ageVerified");
-    if (!hasVerified) {
-      setShowPopup(true); 
-    }
+  useEffect(() => {
+    setIsClient(true);
   }, []);
 
-  
   if (!isClient) return null;
-
-  
   if (!showPopup) return null;
 
   const handleYes = () => {
-    localStorage.setItem("ageVerified", "true");
     setShowPopup(false);
   };
 
@@ -38,7 +26,9 @@ const AgeVerification = () => {
       <div className="bg-gray-800 p-6 rounded-lg text-white text-center w-80">
         <div className="text-yellow-400 text-2xl mb-4">⚠️</div>
         <h2 className="text-xl mb-4">Age Verification</h2>
-        <p className="mb-4">You must be 21 years or older to enter Tobacco Nepal . Are you of legal age?</p>
+        <p className="mb-4">
+          You must be 21 years or older to enter Tobacco Nepal. Are you of legal age?
+        </p>
         <div className="flex justify-center space-x-4">
           <button
             onClick={handleYes}
