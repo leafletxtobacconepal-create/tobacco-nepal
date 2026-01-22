@@ -24,12 +24,10 @@ export default function RootLayout({
 	children: React.ReactNode;
 }) {
 	return (
-		<html lang="en">
-			<body className={`${poppins.className} antialiased bg-[#121212]`}>
-				<NavBar />
-				<main>{children}</main>
-				<Footer />
-			</body>
-		</html>
+		<div className={`${poppins.className} antialiased bg-[#121212]`}>
+			<NavBar />
+			<main>{children}</main>
+			<Footer />
+		</div>
 	);
 }

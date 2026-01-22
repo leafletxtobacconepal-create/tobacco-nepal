@@ -20,13 +20,9 @@ export default function AdminLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
-      <body className={`${saira.className} antialiased bg-[#121212]`}>
-        <div className="flex">
-          <Sidebar />
-          <main className="flex-1">{children}</main>
-        </div>
-      </body>
-    </html>
+    <div className={`${saira.className} antialiased bg-[#121212] flex`}>
+      <Sidebar />
+      <main className="flex-1">{children}</main>
+    </div>
   );
 }
