@@ -147,7 +147,7 @@ export default async function IndividualBlogPage({ params }: { params: Promise<{
     id: blogPost._id,
     heroImage: blogPost.coverImage.secure_url || "/placeholder.svg",
     title: blogPost.title,
-    description: blogPost.subtitle,
+    description: blogPost.subtitle ?? "",
     author: "Admin",
     date: new Date(blogPost.createdAt).toLocaleDateString("en-US", {
       year: "numeric",
