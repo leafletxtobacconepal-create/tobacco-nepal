@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Product } from "../../../types";
+import { createProductSlug } from "@/lib/slugify";
 
 type ProductCardProps = {
 	product: Product;
@@ -14,7 +15,7 @@ export default function ProductCard({ product }: ProductCardProps) {
 			: "/images/image.png";
 
 	return (
-		<Link href={`/product/${product._id}`}>
+		<Link href={`/product/${createProductSlug(product.name, product._id)}`}>
 			<div
 				className="
           bg-[#1A1A1A] rounded-2xl overflow-hidden 

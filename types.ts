@@ -90,7 +90,7 @@ export interface GalleryImage {
 export interface Blog {
   _id: string;
   title: string;
-  subtitle: string;
+  subtitle?: string;
   content: string;
   coverImage: {
     publicId: string;

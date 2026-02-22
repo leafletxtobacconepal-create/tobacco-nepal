@@ -1,18 +1,18 @@
-
-
 import Link from "next/link";
 import { ArrowLeft, MessageCircle, ExternalLink } from "lucide-react";
 import { Product } from "@/app/types";
 import ProductMultipleImage from "../../../../components/product/ProductMultipleImage";
 import ProductCard from "../../../../components/product/ProductCard";
+import { extractIdFromSlug } from "@/lib/slugify";
 
 type ProductDetailPageProps = {
-  params: Promise<{ id: string }>;
+  params: Promise<{ slug: string }>;
 };
 
 export default async function ProductDetailPage({ params }: ProductDetailPageProps) {
 
-  const { id: productId } = await params;
+  const { slug } = await params;
+  const productId = extractIdFromSlug(slug);
 
   let product: Product | null = null;
   let similarProducts: Product[] = [];

@@ -53,8 +53,8 @@ export default function BlogPage() {
       const adjustedBlogs = Array.isArray(blogData.data)
         ? blogData.data
         : Array.isArray(blogData)
-        ? blogData
-        : [];
+          ? blogData
+          : [];
       setBlogs(
         adjustedBlogs
           .filter((b: Blog) => b._id)
@@ -119,7 +119,9 @@ export default function BlogPage() {
 
         const formData = new FormData();
         formData.append("title", blog.title);
-        formData.append("subtitle", blog.subtitle);
+        if (blog.subtitle?.trim()) {
+          formData.append("subtitle", blog.subtitle);
+        }
         formData.append("content", blog.content);
         if (blog.coverImageFile) {
           formData.append("coverImage", blog.coverImageFile);
@@ -382,7 +384,7 @@ export default function BlogPage() {
                     </td>
                     <td className="p-2" role="cell">
                       <p className="text-gray-600 text-sm leading-relaxed line-clamp-2 max-w-[200px]">
-                        {blog.subtitle}
+                        {blog.subtitle || "—"}
                       </p>
                     </td>
                     <td className="p-2 text-center" role="cell">
