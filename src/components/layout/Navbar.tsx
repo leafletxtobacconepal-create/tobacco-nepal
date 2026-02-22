@@ -7,7 +7,7 @@ import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 
 const WHATSAPP_URL =
-	"https://wa.me/9779810298283?text=Hi%2C%20I%20would%20like%20to%20inquire.";
+	"https://wa.me/9851134083?text=Hi%2C%20I%20would%20like%20to%20inquire.";
 
 export default function Navbar() {
 	const [isGalleryOpen, setIsGalleryOpen] = useState(false);

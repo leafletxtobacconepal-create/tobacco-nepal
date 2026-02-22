@@ -204,8 +204,9 @@ const ContactForm = () => {
 
 							<div className="space-y-3 sm:space-y-4">
 								<h3 className="text-[rgba(194,137,87,1)] text-md sm:text-xl">Call us</h3>
-								<p className="text-sm sm:text-lg">+977-9801800741</p>
+								<p className="text-sm sm:text-lg">+977 985-1134083</p>
 							</div>
+
 
 							<div className="space-y-3 sm:space-y-4">
 								<h3 className="text-[rgba(194,137,87,1)] text-md sm:text-xl">Business Hours</h3>
@@ -219,7 +220,7 @@ const ContactForm = () => {
 									<a href="https://facebook.com/" target="_blank" rel="noopener noreferrer">
 										<FaFacebook className="size-10 text-amber-700/90" />
 									</a>
-									<a href={`https://wa.me/9779810298283`} target="_blank" rel="noopener noreferrer">
+									<a href={`https://wa.me/9851134083`} target="_blank" rel="noopener noreferrer">
 										<FaWhatsapp className="size-10 text-amber-700/90" />
 									</a>
 								</div>

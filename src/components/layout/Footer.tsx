@@ -30,7 +30,7 @@ export default function Footer() {
 									return (
 										<a
 											key={platform}
-											href="https://wa.me/9779810298283"
+											href="https://wa.me/9851134083"
 											target="_blank"
 											rel="noopener noreferrer"
 											className=""
