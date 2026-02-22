@@ -151,7 +151,6 @@ export default function EditBlog({ initialBlog, onSubmit, onClose, isLoading }: 
   const validateForm = useCallback(() => {
     const errors: { [key: string]: string } = {};
     if (!formData.title) errors.title = "Blog title is required.";
-    if (!formData.subtitle) errors.subtitle = "Subtitle is required.";
     if (!formData.content || formData.content === "<p></p>") errors.content = "Content is required.";
     const totalImages = (formData.images?.length || 0) + newImagePreviews.length;
     if (totalImages > 5) {
@@ -254,16 +253,15 @@ export default function EditBlog({ initialBlog, onSubmit, onClose, isLoading }: 
 
             <div>
               <label htmlFor="subtitle" className="block text-sm font-semibold text-gray-700 mb-3">
-                Subtitle *
+                Subtitle 
               </label>
               <input
                 id="subtitle"
                 name="subtitle"
                 type="text"
-                value={formData.subtitle}
+                value={formData.subtitle || ""}
                 onChange={handleInputChange}
                 className="w-full p-4 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all bg-white shadow-sm"
-                required
                 aria-describedby={fieldErrors.subtitle ? "subtitle-error" : undefined}
               />
               {fieldErrors.subtitle && (

@@ -119,8 +119,12 @@ export default function BlogPage() {
 
         const formData = new FormData();
         formData.append("title", blog.title);
-        if (blog.subtitle?.trim()) {
-          formData.append("subtitle", blog.subtitle);
+        if (editingBlog) {
+          formData.append("subtitle", blog.subtitle || "");
+        } else {
+          if (blog.subtitle?.trim()) {
+            formData.append("subtitle", blog.subtitle);
+          }
         }
         formData.append("content", blog.content);
         if (blog.coverImageFile) {
