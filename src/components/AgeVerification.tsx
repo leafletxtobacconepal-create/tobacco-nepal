@@ -32,13 +32,13 @@ const AgeVerification = () => {
         <div className="flex justify-center space-x-4">
           <button
             onClick={handleYes}
-            className="bg-yellow-400 text-black px-4 py-2 rounded hover:bg-yellow-500"
+            className="bg-yellow-400 text-black px-4 py-2 rounded hover:bg-yellow-500 cursor-pointer"
           >
             Yes, I am 21+
           </button>
           <button
             onClick={handleNo}
-            className="bg-gray-600 px-4 py-2 rounded hover:bg-gray-700"
+            className="bg-gray-600 px-4 py-2 rounded hover:bg-gray-700 cursor-pointer"
           >
             No
           </button>

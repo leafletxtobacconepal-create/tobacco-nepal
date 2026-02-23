@@ -84,7 +84,7 @@ export default function BlogRichTextEditor({ value, onChange }: BlogRichTextEdit
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className={`p-2 rounded text-sm transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed ${
+      className={`p-2 rounded text-sm transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer ${
         isActive
           ? 'bg-blue-500 text-white shadow-md'
           : 'hover:bg-gray-200 text-gray-700'

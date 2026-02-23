@@ -19,7 +19,7 @@ export default function ProductPage() {
   const [isLoading, setIsLoading] = useState(true);
   const [deleteConfirmId, setDeleteConfirmId] = useState<string | null>(null);
   const [page, setPage] = useState(1);
-  const [limit, setLimit] = useState(5);
+  const limit = 5; 
   const [totalProducts, setTotalProducts] = useState(0);
   const [totalPages, setTotalPages] = useState(1);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -276,11 +276,6 @@ export default function ProductPage() {
     }
   };
 
-  const handleLimitChange = (newLimit: number) => {
-    setLimit(newLimit);
-    setPage(1);
-  };
-
   if (!isAuthenticated) {
     return null;
   }
@@ -303,7 +298,7 @@ export default function ProductPage() {
                   setEditingProduct(undefined);
                   setIsPopupOpen(true);
                 }}
-                className="flex items-center gap-3 px-6 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-xl hover:from-blue-700 hover:to-indigo-700 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105 font-semibold"
+                className="flex items-center gap-3 px-6 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-xl hover:from-blue-700 hover:to-indigo-700 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105 font-semibold cursor-pointer"
                 disabled={isLoading}
                 aria-label="Add new product"
               >
@@ -448,7 +443,7 @@ export default function ProductPage() {
                       <div className="flex gap-1 justify-center items-center">
                         <button
                           onClick={() => handleEdit(product)}
-                          className="p-1 text-blue-600 hover:text-blue-800 rounded-xl bg-blue-50 hover:bg-blue-100 transition-all duration-200 shadow-sm hover:shadow-md transform hover:scale-105"
+                          className="p-1 text-blue-600 hover:text-blue-800 rounded-xl bg-blue-50 hover:bg-blue-100 transition-all duration-200 shadow-sm hover:shadow-md transform hover:scale-105 cursor-pointer"
                           disabled={isLoading}
                           title="Edit product"
                           aria-label={`Edit ${product.name}`}
@@ -457,7 +452,7 @@ export default function ProductPage() {
                         </button>
                         <button
                           onClick={() => setDeleteConfirmId(product._id)}
-                          className="p-1 text-red-600 hover:text-red-800 rounded-xl bg-red-50 hover:bg-red-100 transition-all duration-200 shadow-sm hover:shadow-md transform hover:scale-105"
+                          className="p-1 text-red-600 hover:text-red-800 rounded-xl bg-red-50 hover:bg-red-100 transition-all duration-200 shadow-sm hover:shadow-md transform hover:scale-105 cursor-pointer"
                           disabled={isLoading}
                           title="Delete product"
                           aria-label={`Delete ${product.name}`}
@@ -483,7 +478,7 @@ export default function ProductPage() {
                     setEditingProduct(undefined);
                     setIsPopupOpen(true);
                   }}
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-blue-600 text-white rounded-xl hover:bg-blue-700 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105 font-semibold"
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-blue-600 text-white rounded-xl hover:bg-blue-700 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105 font-semibold cursor-pointer"
                 >
                   <Plus className="h-5 w-5" />
                   Add Your First Product
@@ -499,8 +494,8 @@ export default function ProductPage() {
                   Showing {(page - 1) * limit + 1} to {Math.min(page * limit, totalProducts)} of {totalProducts} products
                 </span>
                 <div className="flex items-center gap-2">
-                  <span className="text-sm text-gray-700">Products per page:</span>
-                  <select
+                  {/* <span className="text-sm text-gray-700">Products per page:</span> */}
+                  {/* <select
                     value={limit}
                     onChange={(e) => handleLimitChange(Number(e.target.value))}
                     className="border border-gray-300 rounded-md px-2 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
@@ -511,14 +506,14 @@ export default function ProductPage() {
                     <option value={10}>10</option>
                     <option value={20}>20</option>
                     <option value={50}>50</option>
-                  </select>
+                  </select> */}
                 </div>
               </div>
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => handlePageChange(page - 1)}
                   disabled={page === 1 || isLoading}
-                  className="flex items-center gap-1 px-3 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 disabled:bg-gray-300 disabled:cursor-not-allowed transition-all duration-200"
+                  className="flex items-center gap-1 px-3 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 disabled:bg-gray-300 disabled:cursor-not-allowed transition-all duration-200 cursor-pointer"
                   aria-label="Previous page"
                 >
                   <ChevronLeft className="h-4 w-4" />
@@ -528,7 +523,7 @@ export default function ProductPage() {
                 <button
                   onClick={() => handlePageChange(page + 1)}
                   disabled={page === totalPages || isLoading}
-                  className="flex items-center gap-1 px-3 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 disabled:bg-gray-300 disabled:cursor-not-allowed transition-all duration-200"
+                  className="flex items-center gap-1 px-3 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 disabled:bg-gray-300 disabled:cursor-not-allowed transition-all duration-200 cursor-pointer"
                   aria-label="Next page"
                 >
                   Next

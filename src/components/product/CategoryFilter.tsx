@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { Category } from "../../../types";
 
 type CategoryFilterProps = {
@@ -15,11 +15,25 @@ export default function CategoryFilter({
 }: CategoryFilterProps) {
 	const router = useRouter();
 	const [isOpen, setIsOpen] = useState(false);
+	const scrollContainerRef = useRef<HTMLDivElement>(null);
 
 	const handleCategoryChange = (categoryId: string) => {
 		const query = categoryId ? `?category=${categoryId}` : "";
 		router.push(`/product${query}`, { scroll: false });
 		setIsOpen(false);
+	};
+
+	const scroll = (direction: "left" | "right") => {
+		if (scrollContainerRef.current) {
+			const scrollAmount = 300;
+			const newScrollLeft =
+				scrollContainerRef.current.scrollLeft +
+				(direction === "left" ? -scrollAmount : scrollAmount);
+			scrollContainerRef.current.scrollTo({
+				left: newScrollLeft,
+				behavior: "smooth",
+			});
+		}
 	};
 
 	return (
@@ -65,7 +79,7 @@ export default function CategoryFilter({
 						>
 							All Categories
 						</div>
-						{categories.slice(0, 4).map((category) => (
+						{categories.map((category) => (
 							<div
 								key={category._id}
 								className={`px-4 py-3 cursor-pointer ${
@@ -82,32 +96,88 @@ export default function CategoryFilter({
 				)}
 			</div>
 
-			{/* Desktop Buttons */}
-			<div className=" hidden md:flex justify-between gap-4 max-w-[1600px] mx-auto p-2">
-				<button
-					onClick={() => handleCategoryChange("")}
-					className={`relative flex flex-1 items-center justify-center h-20 w-64 px-4 py-2 rounded-lg text-sm lg:text-lg font-semibold transition-all duration-300 cursor-pointer ${
-						selectedCategory === ""
-							? "bg-[#FEF3C7] text-[#F59E0B] shadow-md"
-							: "bg-white text-gray-700 hover:-translate-y-1 hover:shadow-lg hover:bg-[#FFF7E6] hover:text-[#EAB308]"
-					}`}
-				>
-					All Categories
-				</button>
-
-				{categories.slice(0, 4).map((category) => (
+			{/* Desktop Buttons with Slider */}
+			<div className="hidden md:block relative max-w-[1600px] mx-auto p-2">
+				{/* Left Arrow */}
+				{categories.length > 0 && (
 					<button
-						key={category._id}
-						onClick={() => handleCategoryChange(category._id)}
-						className={`relative flex flex-1 items-center justify-center h-20 w-56 px-2 py-2 rounded-lg text-sm lg:text-lg font-semibold transition-all duration-300 cursor-pointer ${
-							selectedCategory === category._id
-								? "bg-[#FEF3C7] text-[#EAB308] shadow-md"
+						onClick={() => scroll("left")}
+						className="absolute left-0 top-1/2 -translate-y-1/2 z-10 bg-white/90 hover:bg-white text-gray-700 rounded-full p-2 shadow-lg hover:shadow-xl transition-all duration-200 cursor-pointer"
+						aria-label="Scroll left"
+					>
+						<svg
+							className="w-6 h-6"
+							fill="none"
+							stroke="currentColor"
+							viewBox="0 0 24 24"
+						>
+							<path
+								strokeLinecap="round"
+								strokeLinejoin="round"
+								strokeWidth={2}
+								d="M15 19l-7-7 7-7"
+							/>
+						</svg>
+					</button>
+				)}
+
+				{/* Scrollable Container */}
+				<div
+					ref={scrollContainerRef}
+					className="flex gap-4 overflow-x-auto scrollbar-hide scroll-smooth px-12"
+					style={{
+						scrollbarWidth: "none",
+						msOverflowStyle: "none",
+					}}
+				>
+					<button
+						onClick={() => handleCategoryChange("")}
+						className={`relative flex-shrink-0 flex items-center justify-center h-20 min-w-[200px] px-4 py-2 rounded-lg text-sm lg:text-lg font-semibold transition-all duration-300 cursor-pointer ${
+							selectedCategory === ""
+								? "bg-[#FEF3C7] text-[#F59E0B] shadow-md"
 								: "bg-white text-gray-700 hover:-translate-y-1 hover:shadow-lg hover:bg-[#FFF7E6] hover:text-[#EAB308]"
 						}`}
 					>
-						{category.categoryName}
+						All Categories
 					</button>
-				))}
+
+					{categories.map((category) => (
+						<button
+							key={category._id}
+							onClick={() => handleCategoryChange(category._id)}
+							className={`relative flex-shrink-0 flex items-center justify-center h-20 min-w-[200px] px-4 py-2 rounded-lg text-sm lg:text-lg font-semibold transition-all duration-300 cursor-pointer ${
+								selectedCategory === category._id
+									? "bg-[#FEF3C7] text-[#EAB308] shadow-md"
+									: "bg-white text-gray-700 hover:-translate-y-1 hover:shadow-lg hover:bg-[#FFF7E6] hover:text-[#EAB308]"
+							}`}
+						>
+							{category.categoryName}
+						</button>
+					))}
+				</div>
+
+				{/* Right Arrow */}
+				{categories.length > 0 && (
+					<button
+						onClick={() => scroll("right")}
+						className="absolute right-0 top-1/2 -translate-y-1/2 z-10 bg-white/90 hover:bg-white text-gray-700 rounded-full p-2 shadow-lg hover:shadow-xl transition-all duration-200 cursor-pointer"
+						aria-label="Scroll right"
+					>
+						<svg
+							className="w-6 h-6"
+							fill="none"
+							stroke="currentColor"
+							viewBox="0 0 24 24"
+						>
+							<path
+								strokeLinecap="round"
+								strokeLinejoin="round"
+								strokeWidth={2}
+								d="M9 5l7 7-7 7"
+							/>
+						</svg>
+					</button>
+				)}
 			</div>
 		</div>
 	);

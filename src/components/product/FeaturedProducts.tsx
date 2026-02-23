@@ -87,7 +87,7 @@ export default function FeaturedProducts() {
 					))}
 				</div>
 				<div className="mt-8">
-					<button className="bg-[#DE8855] text-white text-base font-semibold font-['Poppins'] px-6 py-3 rounded-md shadow-lg hover:bg-yellow-700 transition-colors">
+					<button className="bg-[#DE8855] text-white text-base font-semibold font-['Poppins'] px-6 py-3 rounded-md shadow-lg hover:bg-yellow-700 transition-colors cursor-pointer">
 						View Products
 					</button>
 				</div>

@@ -76,7 +76,7 @@ export default function Footer() {
 									<li key={item.name}>
 										<Link
 											href={item.href}
-											className="hover:text-yellow-300 transition-colors duration-200"
+										className="hover:text-yellow-300 transition-colors duration-200 cursor-pointer"
 										>
 											{item.name}
 										</Link>
@@ -105,7 +105,7 @@ export default function Footer() {
 								<li>
 									<Link
 										href="/legal"
-										className="hover:text-yellow-300 transition-colors duration-200"
+										className="hover:text-yellow-300 transition-colors duration-200 cursor-pointer"
 									>
 										legal notice, privacy & compliance policy
 									</Link>

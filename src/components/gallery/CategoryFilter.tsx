@@ -50,8 +50,8 @@ export default function CategoryFilter({ categories, images, pagination }: Categ
               onClick={() => setActiveCategory(category._id)}
               className={
                 activeCategory === category._id
-                  ? "px-4 py-2 rounded-md text-sm font-medium transition-colors bg-yellow-500 text-black hover:bg-yellow-600"
-                  : "px-4 py-2 rounded-md text-sm font-medium transition-colors bg-transparent text-gray-300 hover:bg-gray-700 hover:text-white"
+                  ? "px-4 py-2 rounded-md text-sm font-medium transition-colors bg-yellow-500 text-black hover:bg-yellow-600 cursor-pointer"
+                  : "px-4 py-2 rounded-md text-sm font-medium transition-colors bg-transparent text-gray-300 hover:bg-gray-700 hover:text-white cursor-pointer"
               }
             >
               {category.categoryName}
@@ -95,7 +95,7 @@ export default function CategoryFilter({ categories, images, pagination }: Categ
           <div className="flex justify-center items-center gap-3 mt-12">
             <Link
               href={`?page=${currentPage - 1}`}
-              className={`p-4 rounded-xl bg-gradient-to-r from-[#2D2D2D] to-[#1A1A1A] text-white hover:from-[#3D3D3D] hover:to-[#2D2D2D] transition-all duration-300 shadow-lg transform hover:scale-105 ${currentPage === 1 ? "opacity-50 cursor-not-allowed" : ""}`}
+              className={`p-4 rounded-xl bg-gradient-to-r from-[#2D2D2D] to-[#1A1A1A] text-white hover:from-[#3D3D3D] hover:to-[#2D2D2D] transition-all duration-300 shadow-lg transform hover:scale-105 cursor-pointer ${currentPage === 1 ? "opacity-50 cursor-not-allowed" : ""}`}
               aria-disabled={currentPage === 1}
             >
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -107,7 +107,7 @@ export default function CategoryFilter({ categories, images, pagination }: Categ
               <Link
                 key={page}
                 href={`?page=${page}`}
-                className={`w-12 h-12 flex items-center justify-center rounded-xl font-bold text-lg transition-all duration-300 transform hover:scale-110 ${currentPage === page
+                className={`w-12 h-12 flex items-center justify-center rounded-xl font-bold text-lg transition-all duration-300 transform hover:scale-110 cursor-pointer ${currentPage === page
                   ? "bg-[#EAB308] text-black shadow-lg shadow-[#EAB308]/50"
                   : "bg-[#2D2D2D] text-white hover:bg-[#3D3D3D] shadow-md"}`}
                 aria-label={`Page ${page}`}
@@ -118,7 +118,7 @@ export default function CategoryFilter({ categories, images, pagination }: Categ
 
             <Link
               href={`?page=${currentPage + 1}`}
-              className={`p-4 rounded-xl bg-gradient-to-r from-[#2D2D2D] to-[#1A1A1A] text-white hover:from-[#3D3D3D] hover:to-[#2D2D2D] transition-all duration-300 shadow-lg transform hover:scale-105 ${currentPage === totalPages ? "opacity-50 cursor-not-allowed" : ""}`}
+              className={`p-4 rounded-xl bg-gradient-to-r from-[#2D2D2D] to-[#1A1A1A] text-white hover:from-[#3D3D3D] hover:to-[#2D2D2D] transition-all duration-300 shadow-lg transform hover:scale-105 cursor-pointer ${currentPage === totalPages ? "opacity-50 cursor-not-allowed" : ""}`}
               aria-disabled={currentPage === totalPages}
             >
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">

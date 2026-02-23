@@ -106,7 +106,7 @@ export default function Navbar() {
 				<div className="flex items-center">
 					<Link
 						href="/"
-						className="flex items-center transition-transform duration-200 hover:scale-105"
+						className="flex items-center transition-transform duration-200 hover:scale-105 cursor-pointer"
 						onClick={handleNavigation}
 					>
 						{/* <span className="text-[#eab308] font-bold text-2xl">Tobacco</span>
@@ -127,7 +127,7 @@ export default function Navbar() {
 						<Link
 							key={item.href}
 							href={item.href}
-							className={`text-sm hover:text-[#eab308] transition-all duration-200 relative nav-link ${pathname === item.href
+							className={`text-sm hover:text-[#eab308] transition-all duration-200 relative nav-link cursor-pointer ${pathname === item.href
 								? "after:absolute after:bottom-[-4px] after:left-0 after:w-full after:h-[2px] after:bg-[#eab308] after:transition-all after:duration-300"
 								: ""
 								}`}
@@ -143,7 +143,7 @@ export default function Navbar() {
 					>
 						<button
 							onClick={toggleGallery}
-							className={`flex items-center gap-1 text-sm hover:text-[#eab308] transition-all duration-200 px-2 py-1 relative nav-link ${galleryItems.some((item) => pathname === item.href)
+							className={`flex items-center gap-1 text-sm hover:text-[#eab308] transition-all duration-200 px-2 py-1 relative nav-link cursor-pointer ${galleryItems.some((item) => pathname === item.href)
 								? "after:absolute after:bottom-[-4px] after:left-0 after:w-full after:h-[2px] after:bg-[#eab308] after:transition-all after:duration-300"
 								: ""
 								}`}
@@ -168,7 +168,7 @@ export default function Navbar() {
 								<Link
 									key={item.href}
 									href={item.href}
-									className={`block px-4 py-2 text-sm rounded-md hover:bg-[#eab308] hover:text-[#211f1b] transition-colors duration-200 ${pathname === item.href
+									className={`block px-4 py-2 text-sm rounded-md hover:bg-[#eab308] hover:text-[#211f1b] transition-colors duration-200 cursor-pointer ${pathname === item.href
 										? "bg-[#eab308]/90 text-[#211f1b]"
 										: ""
 										}`}
@@ -185,7 +185,7 @@ export default function Navbar() {
 
 					<Link
 						href="/contact"
-						className={`text-sm hover:text-[#eab308] transition-all duration-200 relative nav-link ${pathname === "/contact"
+						className={`text-sm hover:text-[#eab308] transition-all duration-200 relative nav-link cursor-pointer ${pathname === "/contact"
 							? "after:absolute after:bottom-[-4px] after:left-0 after:w-full after:h-[2px] after:bg-[#eab308] after:transition-all after:duration-300"
 							: ""
 							}`}
@@ -200,7 +200,7 @@ export default function Navbar() {
 						href={WHATSAPP_URL}
 						target="_blank"
 						rel="noopener noreferrer"
-						className="bg-[#eab308] px-6 py-2 rounded text-[#211f1b] font-bold hover:bg-[#d4a007] transition-all duration-200"
+						className="bg-[#eab308] px-6 py-2 rounded text-[#211f1b] font-bold hover:bg-[#d4a007] transition-all duration-200 cursor-pointer"
 					>
 						Inquire Now
 					</Link>
@@ -208,7 +208,7 @@ export default function Navbar() {
 
 				{/* Hamburger */}
 				<button
-					className="lg:hidden text-white p-1 transition-all duration-200"
+					className="lg:hidden text-white p-1 transition-all duration-200 cursor-pointer"
 					onClick={toggleMobileMenu}
 					aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
 				>
@@ -236,7 +236,7 @@ export default function Navbar() {
 						<Link
 							key={item.href}
 							href={item.href}
-							className={`text-white text-lg hover:text-[#eab308] transition-colors duration-200 relative px-2 py-1 ${pathname === item.href
+							className={`text-white text-lg hover:text-[#eab308] transition-colors duration-200 relative px-2 py-1 cursor-pointer ${pathname === item.href
 								? "after:absolute after:bottom-[-2px] after:left-0 after:w-full after:h-[2px] after:bg-[#eab308] after:transition-all after:duration-300"
 								: ""
 								}`}
@@ -252,7 +252,7 @@ export default function Navbar() {
 					<div className="relative">
 						<button
 							onClick={toggleMobileGallery}
-							className={`flex items-center gap-1 text-white text-lg hover:text-[#eab308] transition-colors duration-200 px-2 py-1 relative w-full text-left ${galleryItems.some((item) => pathname === item.href)
+							className={`flex items-center gap-1 text-white text-lg hover:text-[#eab308] transition-colors duration-200 px-2 py-1 relative w-full text-left cursor-pointer ${galleryItems.some((item) => pathname === item.href)
 								? "after:absolute after:bottom-[-2px] after:left-0 after:w-full after:h-[2px] after:bg-[#eab308] after:transition-all after:duration-300"
 								: ""
 								}`}
@@ -278,7 +278,7 @@ export default function Navbar() {
 									<Link
 										key={item.href}
 										href={item.href}
-										className={`text-white text-base hover:text-[#eab308] transition-colors duration-200 px-2 ${pathname === item.href ? "text-[#eab308] font-medium" : ""
+											className={`text-white text-base hover:text-[#eab308] transition-colors duration-200 px-2 cursor-pointer ${pathname === item.href ? "text-[#eab308] font-medium" : ""
 											}`}
 										onClick={() => {
 											setIsMobileGalleryOpen(false);
@@ -297,7 +297,7 @@ export default function Navbar() {
 						href={WHATSAPP_URL}
 						target="_blank"
 						rel="noopener noreferrer"
-						className="bg-[#eab308] px-6 py-3 rounded text-[#211f1b] font-bold hover:bg-[#d4a007] transition-all duration-200 text-center mt-2"
+						className="bg-[#eab308] px-6 py-3 rounded text-[#211f1b] font-bold hover:bg-[#d4a007] transition-all duration-200 text-center mt-2 cursor-pointer"
 						onClick={() => setIsMobileMenuOpen(false)}
 					>
 						Inquire Now

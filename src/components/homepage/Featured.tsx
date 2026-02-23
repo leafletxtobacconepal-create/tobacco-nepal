@@ -284,7 +284,7 @@ export default function FeaturedProductsSlider({ products }: FeaturedProductsSli
       <div className="flex justify-end my-4 mr-4">
         <Link
           href="/product"
-          className="text-[#EAB308] text-base font-semibold font-['Poppins'] hover:text-yellow-300"
+          className="text-[#EAB308] text-base font-semibold font-['Poppins'] hover:text-yellow-300 cursor-pointer"
         >
           View All →
         </Link>

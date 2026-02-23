@@ -83,12 +83,16 @@ async function ProductContent({
 				method: "GET",
 				headers: { "Content-Type": "application/json" },
 				cache: "force-cache", // Static data – cache forever
+				
 			}
+				
 		);
-
+		
+console.log("Fetched categories:", categoryResponse)
 		if (!categoryResponse.ok)
 			throw new Error(
 				`Failed to fetch categories: ${categoryResponse.statusText}`
+				
 			);
 
 		const categoryData = await categoryResponse.json();
@@ -190,6 +194,7 @@ export default async function ProductPage({ searchParams }: ProductPageProps) {
 
 			<ProductContent
 				selectedCategory={selectedCategory}
+				
 				searchTerm={searchTerm}
 				sortOption={sortOption}
 				currentPage={currentPage}

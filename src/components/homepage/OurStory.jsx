@@ -17,7 +17,7 @@ export default function OurStory() {
 							mission: to produce the finest quality tobacco products while
 							preserving traditional farming methods.
 						</p>
-						<button className="bg-[#EAB308] text-black font-semibold font-['Poppins'] px-6 py-3 rounded-md shadow-lg hover:bg-yellow-600 transition-colors">
+					<button className="bg-[#EAB308] text-black font-semibold font-['Poppins'] px-6 py-3 rounded-md shadow-lg hover:bg-yellow-600 transition-colors cursor-pointer">
 							<Link href="/about"> Learn Our Story</Link>
 						</button>
 					</div>

@@ -76,7 +76,7 @@ export default function SearchForm({
 						<button
 							type="button"
 							onClick={handleClearSearch}
-							className="absolute right-20 flex items-center text-gray-400 hover:text-[#EAB308] transition-colors duration-200"
+							className="absolute right-20 flex items-center text-gray-400 hover:text-[#EAB308] transition-colors duration-200 cursor-pointer"
 							aria-label="Clear search"
 						>
 							<svg

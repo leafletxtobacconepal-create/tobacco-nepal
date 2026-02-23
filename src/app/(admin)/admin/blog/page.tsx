@@ -278,7 +278,7 @@ export default function BlogPage() {
                   setEditingBlog(undefined);
                   setIsPopupOpen(true);
                 }}
-                className="flex items-center gap-3 px-6 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-xl hover:from-blue-700 hover:to-indigo-700 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105 font-semibold"
+                className="flex items-center gap-3 px-6 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-xl hover:from-blue-700 hover:to-indigo-700 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105 font-semibold cursor-pointer"
                 disabled={isLoading}
                 aria-label="Add new blog"
               >
@@ -395,7 +395,7 @@ export default function BlogPage() {
                       <div className="flex gap-1 justify-center items-center">
                         <button
                           onClick={() => handleEdit(blog)}
-                          className="p-1 text-blue-600 hover:text-blue-800 rounded-xl bg-blue-50 hover:bg-blue-100 transition-all duration-200 shadow-sm hover:shadow-md transform hover:scale-105"
+                          className="p-1 text-blue-600 hover:text-blue-800 rounded-xl bg-blue-50 hover:bg-blue-100 transition-all duration-200 shadow-sm hover:shadow-md transform hover:scale-105 cursor-pointer"
                           disabled={isLoading}
                           title="Edit blog"
                           aria-label={`Edit ${blog.title}`}
@@ -404,7 +404,7 @@ export default function BlogPage() {
                         </button>
                         <button
                           onClick={() => setDeleteConfirmId(blog._id)}
-                          className="p-1 text-red-600 hover:text-red-800 rounded-xl bg-red-50 hover:bg-red-100 transition-all duration-200 shadow-sm hover:shadow-md transform hover:scale-105"
+                          className="p-1 text-red-600 hover:text-red-800 rounded-xl bg-red-50 hover:bg-red-100 transition-all duration-200 shadow-sm hover:shadow-md transform hover:scale-105 cursor-pointer"
                           disabled={isLoading}
                           title="Delete blog"
                           aria-label={`Delete ${blog.title}`}

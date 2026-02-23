@@ -156,7 +156,7 @@ export default function LoginForm() {
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute inset-y-0 right-0 pr-4 flex items-center text-gray-400 hover:text-gray-300 transition-colors"
+                  className="absolute inset-y-0 right-0 pr-4 flex items-center text-gray-400 hover:text-gray-300 cursor-pointer"
                 >
                   {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
                 </button>
@@ -166,7 +166,7 @@ export default function LoginForm() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-gradient-to-r from-[#EAB308] to-[#F59E0B] text-black font-semibold py-3 px-4 rounded-lg hover:from-[#F59E0B] hover:to-[#EAB308] focus:outline-none focus:ring-2 focus:ring-[#EAB308]/50 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 flex items-center justify-center gap-2"
+              className="w-full bg-gradient-to-r from-[#EAB308] to-[#F59E0B] text-black font-semibold py-3 px-4 rounded-lg hover:from-[#F59E0B] hover:to-[#EAB308] focus:outline-none focus:ring-2 focus:ring-[#EAB308]/50 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer"
             >
               {loading ? (
                 <>

@@ -15,7 +15,7 @@ export default function ProductCard({ product }: ProductCardProps) {
 			: "/images/image.png";
 
 	return (
-		<Link href={`/product/${createProductSlug(product.name, product._id)}`}>
+		<Link href={`/product/${createProductSlug(product.name, product._id)}`} className="cursor-pointer">
 			<div
 				className="
           bg-[#1A1A1A] rounded-2xl overflow-hidden 

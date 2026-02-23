@@ -71,7 +71,7 @@ export default function Sidebar() {
     <div className="relative">
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="lg:hidden  top-4 left-4 z-50 p-2 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-xl hover:from-blue-700 hover:to-indigo-700 transition-all duration-300 shadow-lg"
+        className="lg:hidden  top-4 left-4 z-50 p-2 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-xl hover:from-blue-700 hover:to-indigo-700 transition-all duration-300 shadow-lg cursor-pointer"
         aria-label={isOpen ? "Close menu" : "Open menu"}
       >
         {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
@@ -96,7 +96,7 @@ export default function Sidebar() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className={`flex items-center gap-3 p-3 rounded-xl text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-all duration-200 ${pathname === item.href ? "bg-blue-100 text-blue-600 font-semibold" : ""
+                    className={`flex items-center gap-3 p-3 rounded-xl text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-all duration-200 cursor-pointer ${pathname === item.href ? "bg-blue-100 text-blue-600 font-semibold" : ""
                       }`}
                     onClick={() => setIsOpen(false)}
                   >
@@ -111,7 +111,7 @@ export default function Sidebar() {
           <div className="p-4 border-t border-gray-200">
             <button
               onClick={handleLogout}
-              className="flex items-center gap-3 w-full p-3 text-red-600 hover:bg-red-50 hover:text-red-700 rounded-xl transition-all duration-200"
+              className="flex items-center gap-3 w-full p-3 text-red-600 hover:bg-red-50 hover:text-red-700 rounded-xl transition-all duration-200 cursor-pointer"
             >
               <LogOut className="h-5 w-5" />
               <span>Logout</span>

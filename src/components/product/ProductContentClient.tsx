@@ -147,7 +147,7 @@ export default function ProductContentClient({
           <p className="text-red-300 mb-4">{clientError}</p>
           <Link
             href="/product"
-            className="px-4 py-2 bg-[#EAB308] text-black rounded-lg hover:bg-[#F59E0B] transition-colors"
+            className="px-4 py-2 bg-[#EAB308] text-black rounded-lg hover:bg-[#F59E0B] transition-colors cursor-pointer"
           >
             Retry
           </Link>
@@ -179,7 +179,7 @@ export default function ProductContentClient({
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
               </svg>
               <span className="text-sm font-medium">Search: {searchTerm}</span>
-              <Link scroll={false} href={getHrefWithout("search")} className="hover:text-[#F59E0B] transition-colors">
+              <Link scroll={false} href={getHrefWithout("search")} className="hover:text-[#F59E0B] transition-colors cursor-pointer">
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                 </svg>
@@ -194,7 +194,7 @@ export default function ProductContentClient({
               <span className="text-sm font-medium">
                 Category: {categories.find((cat) => cat._id === selectedCategory)?.categoryName || "Unknown"}
               </span>
-              <Link scroll={false} href={getHrefWithout("category")} className="hover:text-[#F59E0B] transition-colors">
+              <Link scroll={false} href={getHrefWithout("category")} className="hover:text-[#F59E0B] transition-colors cursor-pointer">
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                 </svg>
@@ -209,7 +209,7 @@ export default function ProductContentClient({
               <span className="text-sm font-medium">
                 Sort: {sortOption === "oldest" ? "Oldest First" : "Latest First"}
               </span>
-              <Link href={getHrefWithout("sort")} className="hover:text-[#F59E0B] transition-colors">
+              <Link href={getHrefWithout("sort")} className="hover:text-[#F59E0B] transition-colors cursor-pointer">
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                 </svg>
@@ -270,7 +270,7 @@ export default function ProductContentClient({
           {(searchTerm || selectedCategory) && (
             <Link
               href="/product"
-              className="px-6 py-3 bg-[#EAB308] text-black rounded-lg hover:bg-[#F59E0B] transition-colors font-medium"
+              className="px-6 py-3 bg-[#EAB308] text-black rounded-lg hover:bg-[#F59E0B] transition-colors font-medium cursor-pointer"
             >
               Clear Search & Browse All
             </Link>
@@ -288,7 +288,7 @@ export default function ProductContentClient({
               ...(sortOption !== "latest" && { sort: sortOption }),
               page: (currentPage - 1).toString(),
             }).toString()}`}
-            className={`p-4 rounded-xl bg-gradient-to-r from-[#2D2D2D] to-[#1A1A1A] text-white hover:from-[#3D3D3D] hover:to-[#2D2D2D] transition-all duration-300 shadow-lg transform hover:scale-105 ${currentPage === 1 ? "opacity-50 cursor-not-allowed" : ""
+            className={`p-4 rounded-xl bg-gradient-to-r from-[#2D2D2D] to-[#1A1A1A] text-white hover:from-[#3D3D3D] hover:to-[#2D2D2D] transition-all duration-300 shadow-lg transform hover:scale-105 cursor-pointer ${currentPage === 1 ? "opacity-50 cursor-not-allowed" : ""
               }`}
           >
             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -318,7 +318,7 @@ export default function ProductContentClient({
                   ...(sortOption !== "latest" && { sort: sortOption }),
                   page: pageNum.toString(),
                 }).toString()}`}
-                className={`w-12 h-12 flex items-center justify-center rounded-xl font-bold text-lg transition-all duration-300 transform hover:scale-110 ${currentPage === pageNum
+                className={`w-12 h-12 flex items-center justify-center rounded-xl font-bold text-lg transition-all duration-300 transform hover:scale-110 cursor-pointer ${currentPage === pageNum
                   ? "bg-[#EAB308] text-black shadow-lg shadow-[#EAB308]/50 glow-effect"
                   : "bg-[#2D2D2D] text-white hover:bg-[#3D3D3D] shadow-md"
                   }`}
@@ -335,7 +335,7 @@ export default function ProductContentClient({
               ...(sortOption !== "latest" && { sort: sortOption }),
               page: (currentPage + 1).toString(),
             }).toString()}`}
-            className={`p-4 rounded-xl bg-gradient-to-r from-[#2D2D2D] to-[#1A1A1A] text-white hover:from-[#3D3D3D] hover:to-[#2D2D2D] transition-all duration-300 shadow-lg transform hover:scale-105 ${currentPage === totalPages ? "opacity-50 cursor-not-allowed" : ""
+            className={`p-4 rounded-xl bg-gradient-to-r from-[#2D2D2D] to-[#1A1A1A] text-white hover:from-[#3D3D3D] hover:to-[#2D2D2D] transition-all duration-300 shadow-lg transform hover:scale-105 cursor-pointer ${currentPage === totalPages ? "opacity-50 cursor-not-allowed" : ""
               }`}
           >
             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">

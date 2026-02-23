@@ -37,7 +37,7 @@ export default function BlogPostHero({ image, title, description, author, date, 
         <div className="absolute top-4 left-4 z-20">
           <Link
             href="/blog"
-            className="inline-flex items-center gap-2 text-[#EAB308] hover:text-[#F59E0B] transition-colors font-medium  px-3 py-2 rounded-lg backdrop-blur-sm"
+            className="inline-flex items-center gap-2 text-[#EAB308] hover:text-[#F59E0B] transition-colors font-medium  px-3 py-2 rounded-lg backdrop-blur-sm cursor-pointer"
             onClick={handleBackClick}
           >
             <ArrowLeft className="w-5 h-5" />
