@@ -1,6 +1,5 @@
 import Link from "next/link";
 import Image from "next/image";
-import AgeVerification from "../../../components/AgeVerification";
 import {
 	ImageItem,
 	Product,
@@ -180,7 +179,6 @@ export default async function HomePage() {
 
 	return (
 		<div className="min-h-screen bg-black text-white">
-			<AgeVerification />
 			{/* Hero Section */}
 			<section className="relative  mx-auto h-[100vh] bg-stone-950 shadow-md overflow-hidden">
 				{heroData?.imageUrl && (

@@ -1,5 +1,8 @@
+"use client";
+
 import NavBar from "../../components/layout/Navbar";
 import Footer from "../../components/layout/Footer";
+import AgeVerification from "../../components/AgeVerification";
 import { Poppins } from "next/font/google";
 import "@/app/(user)/globals.css";
 
@@ -10,14 +13,6 @@ const poppins = Poppins({
 	display: "swap",
 });
 
-export const metadata = {
-	title: "Tobacco Nepal",
-	description: "Tobacco product showcase website",
-	icons: {
-		icon: "/images/ucchahimallogo1.png",
-	},
-};
-
 export default function RootLayout({
 	children,
 }: {
@@ -25,6 +20,7 @@ export default function RootLayout({
 }) {
 	return (
 		<div className={`${poppins.className} antialiased bg-[#121212]`}>
+			<AgeVerification />
 			<NavBar />
 			<main>{children}</main>
 			<Footer />
