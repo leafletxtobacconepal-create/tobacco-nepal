@@ -82,25 +82,23 @@ async function ProductContent({
 			{
 				method: "GET",
 				headers: { "Content-Type": "application/json" },
-				cache: "force-cache", // Static data – cache forever
-				
+				cache: "force-cache",
 			}
-				
+
 		);
-		
-console.log("Fetched categories:", categoryResponse)
+
 		if (!categoryResponse.ok)
 			throw new Error(
 				`Failed to fetch categories: ${categoryResponse.statusText}`
-				
+
 			);
 
 		const categoryData = await categoryResponse.json();
 		categories = Array.isArray(categoryData)
 			? categoryData
 			: Array.isArray(categoryData.data)
-			? categoryData.data
-			: [];
+				? categoryData.data
+				: [];
 		categories = categories.filter(
 			(cat: unknown): cat is Category =>
 				typeof cat === "object" &&
@@ -194,7 +192,6 @@ export default async function ProductPage({ searchParams }: ProductPageProps) {
 
 			<ProductContent
 				selectedCategory={selectedCategory}
-				
 				searchTerm={searchTerm}
 				sortOption={sortOption}
 				currentPage={currentPage}

@@ -47,13 +47,12 @@ export default function CategoryFilter({
 					<span>
 						{selectedCategory
 							? categories.find((cat) => cat._id === selectedCategory)
-									?.categoryName || "Select Category"
+								?.categoryName || "Select Category"
 							: "All Categories"}
 					</span>
 					<svg
-						className={`w-5 h-5 transform transition-transform ${
-							isOpen ? "rotate-180" : ""
-						}`}
+						className={`w-5 h-5 transform transition-transform ${isOpen ? "rotate-180" : ""
+							}`}
 						fill="none"
 						stroke="currentColor"
 						viewBox="0 0 24 24"
@@ -70,11 +69,10 @@ export default function CategoryFilter({
 				{isOpen && (
 					<div className="absolute z-10 w-full mt-1 bg-[#2D2D2D] border border-[#EAB308]/30 rounded-lg shadow-lg">
 						<div
-							className={`px-4 py-3 cursor-pointer ${
-								!selectedCategory
+							className={`px-4 py-3 cursor-pointer ${!selectedCategory
 									? "bg-[#EAB308]/20 text-[#EAB308]"
 									: "text-white hover:bg-[#3D3D3D]"
-							}`}
+								}`}
 							onClick={() => handleCategoryChange("")}
 						>
 							All Categories
@@ -82,11 +80,10 @@ export default function CategoryFilter({
 						{categories.map((category) => (
 							<div
 								key={category._id}
-								className={`px-4 py-3 cursor-pointer ${
-									selectedCategory === category._id
+								className={`px-4 py-3 cursor-pointer ${selectedCategory === category._id
 										? "bg-[#EAB308]/20 text-[#EAB308]"
 										: "text-white hover:bg-[#3D3D3D]"
-								}`}
+									}`}
 								onClick={() => handleCategoryChange(category._id)}
 							>
 								{category.categoryName}
@@ -132,11 +129,10 @@ export default function CategoryFilter({
 				>
 					<button
 						onClick={() => handleCategoryChange("")}
-						className={`relative flex-shrink-0 flex items-center justify-center h-20 min-w-[200px] px-4 py-2 rounded-lg text-sm lg:text-lg font-semibold transition-all duration-300 cursor-pointer ${
-							selectedCategory === ""
+						className={`relative flex-shrink-0 flex items-center justify-center h-20 min-w-[200px] px-4 py-2 rounded-lg text-sm lg:text-lg font-semibold transition-all duration-300 cursor-pointer ${selectedCategory === ""
 								? "bg-[#FEF3C7] text-[#F59E0B] shadow-md"
-								: "bg-white text-gray-700 hover:-translate-y-1 hover:shadow-lg hover:bg-[#FFF7E6] hover:text-[#EAB308]"
-						}`}
+								: "bg-white text-gray-700 hover:shadow-lg hover:bg-[#FFF7E6] hover:text-[#EAB308]"
+							}`}
 					>
 						All Categories
 					</button>
@@ -145,11 +141,10 @@ export default function CategoryFilter({
 						<button
 							key={category._id}
 							onClick={() => handleCategoryChange(category._id)}
-							className={`relative flex-shrink-0 flex items-center justify-center h-20 min-w-[200px] px-4 py-2 rounded-lg text-sm lg:text-lg font-semibold transition-all duration-300 cursor-pointer ${
-								selectedCategory === category._id
+							className={`relative flex-shrink-0 flex items-center justify-center h-20 min-w-[200px] px-4 py-2 rounded-lg text-sm lg:text-lg font-semibold transition-all duration-300 cursor-pointer ${selectedCategory === category._id
 									? "bg-[#FEF3C7] text-[#EAB308] shadow-md"
-									: "bg-white text-gray-700 hover:-translate-y-1 hover:shadow-lg hover:bg-[#FFF7E6] hover:text-[#EAB308]"
-							}`}
+									: "bg-white text-gray-700  hover:shadow-lg hover:bg-[#FFF7E6] hover:text-[#EAB308]"
+								}`}
 						>
 							{category.categoryName}
 						</button>
