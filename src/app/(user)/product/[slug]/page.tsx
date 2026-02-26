@@ -23,7 +23,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
     const productResponse = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/product/${productId}`, {
       method: "GET",
       headers: { "Content-Type": "application/json" },
-      cache: 'no-store',
+      next: { revalidate: 300 },
 
     });
 

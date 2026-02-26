@@ -3,6 +3,7 @@
 
 
 import { useState, useEffect, useCallback } from "react";
+import { toast } from "react-toastify";
 import { useRouter } from "next/navigation";
 import { Plus, Loader2, Pencil, Trash2, FileText, ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
@@ -166,6 +167,7 @@ export default function BlogPage() {
         }
 
         await fetchData();
+        toast.success(editingBlog ? "Blog updated successfully!" : "Blog created successfully!");
       } catch (err: unknown) {
         console.error("Submit Error:", err);
         setBlogs((prev) =>
@@ -221,7 +223,7 @@ export default function BlogPage() {
         }
 
         setDeleteConfirmId(null);
-
+        toast.success("Blog deleted successfully!");
         await fetchData();
       } catch (err: unknown) {
         console.error("Delete error:", err);
@@ -364,6 +366,16 @@ export default function BlogPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100" role="rowgroup">
+                {isLoading && blogs.length === 0 &&
+                  Array.from({ length: 5 }).map((_, i) => (
+                    <tr key={`skeleton-${i}`} className="animate-pulse">
+                      <td className="p-2"><div className="h-[60px] w-[80px] bg-gray-200 rounded-xl" /></td>
+                      <td className="p-2"><div className="h-4 bg-gray-200 rounded w-3/4" /></td>
+                      <td className="p-2"><div className="h-4 bg-gray-200 rounded w-full" /></td>
+                      <td className="p-2"><div className="h-8 bg-gray-200 rounded w-16 mx-auto" /></td>
+                    </tr>
+                  ))
+                }
                 {blogs.map((blog, index) => (
                   <tr
                     key={blog._id || `temp-${Date.now()}`}

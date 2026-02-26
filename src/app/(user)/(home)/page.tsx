@@ -23,7 +23,7 @@ async function fetchProducts(): Promise<Product[]> {
 				headers: {
 					"Content-Type": "application/json",
 				},
-				cache: "no-store",
+				next: { revalidate: 60 },
 			}
 		);
 
@@ -58,7 +58,7 @@ async function fetchImages(): Promise<ImageItem[]> {
 				headers: {
 					accept: "application/json",
 				},
-				cache: "no-store",
+				next: { revalidate: 60 },
 			}
 		);
 
@@ -88,7 +88,7 @@ async function fetchVideos(): Promise<VideoItem[]> {
 					"Content-Type": "application/json",
 					accept: "application/json",
 				},
-				cache: "no-store",
+				next: { revalidate: 60 },
 			}
 		);
 
@@ -117,7 +117,7 @@ async function fetchHeroSection(): Promise<HeroSection | null> {
 			{
 				method: "GET",
 				headers: { "Content-Type": "application/json" },
-				cache: "no-store",
+				next: { revalidate: 60 },
 			}
 		);
 

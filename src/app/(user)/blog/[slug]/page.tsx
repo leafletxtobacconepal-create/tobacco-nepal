@@ -10,7 +10,7 @@ async function fetchBlogPost(id: string): Promise<Blog | null> {
       headers: {
         Accept: "application/json",
       },
-      cache: "no-store",
+      next: { revalidate: 3600 },
     });
 
     if (directResponse.ok) {
@@ -35,7 +35,7 @@ async function fetchBlogPostFromAll(id: string): Promise<Blog | null> {
         headers: {
           Accept: "application/json",
         },
-        cache: "no-store",
+        next: { revalidate: 300 },
       });
 
       if (!response.ok) {
@@ -72,7 +72,7 @@ async function fetchRelatedArticles(currentArticleId: string): Promise<Article[]
       headers: {
         Accept: "application/json",
       },
-      cache: "no-store",
+      next: { revalidate: 300 },
     });
 
     if (!response.ok) {
@@ -109,10 +109,10 @@ async function fetchRelatedArticles(currentArticleId: string): Promise<Article[]
 export default async function IndividualBlogPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const id = extractIdFromSlug(slug);
-  const blogPost = await fetchBlogPost(id);
-  console.log(blogPost);
-
-  const relatedArticles = await fetchRelatedArticles(id);
+  const [blogPost, relatedArticles] = await Promise.all([
+    fetchBlogPost(id),
+    fetchRelatedArticles(id),
+  ]);
 
   if (!blogPost) {
     return (

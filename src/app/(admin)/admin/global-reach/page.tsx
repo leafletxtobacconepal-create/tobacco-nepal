@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect, useCallback } from "react";
+import { toast } from "react-toastify";
 import { useRouter } from "next/navigation";
 import { Plus, Loader2, Pencil, Globe, Users, Calendar, TrendingUp } from "lucide-react";
 import { GlobalReach } from "@/app/types";
@@ -62,10 +63,8 @@ export default function GlobalReachPage() {
   }, [isAuthenticated, router]);
 
   useEffect(() => {
-    // Assume authentication is handled by cookies
     setIsAuthenticated(true);
-    fetchData();
-  }, [router, fetchData]);
+  }, []);
 
   useEffect(() => {
     if (isAuthenticated) {
@@ -131,6 +130,7 @@ export default function GlobalReachPage() {
         }
 
         await fetchData();
+        toast.success(editingGlobalReach ? "Statistics updated successfully!" : "Statistics created successfully!");
       } catch (err: unknown) {
         setGlobalReachStats((prev) =>
           editingGlobalReach
@@ -235,6 +235,17 @@ export default function GlobalReachPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100">
+                {isLoading && globalReachStats.length === 0 &&
+                  Array.from({ length: 3 }).map((_, i) => (
+                    <tr key={`skeleton-${i}`} className="animate-pulse">
+                      <td className="p-4"><div className="h-10 bg-gray-200 rounded w-24" /></td>
+                      <td className="p-4"><div className="h-10 bg-gray-200 rounded w-24" /></td>
+                      <td className="p-4"><div className="h-10 bg-gray-200 rounded w-24" /></td>
+                      <td className="p-4"><div className="h-10 bg-gray-200 rounded w-24" /></td>
+                      <td className="p-4"><div className="h-8 bg-gray-200 rounded w-10 mx-auto" /></td>
+                    </tr>
+                  ))
+                }
                 {globalReachStats.map((stat, index) => (
                   <tr
                     key={stat._id}

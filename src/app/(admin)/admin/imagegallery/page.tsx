@@ -1,11 +1,13 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
+import { toast } from "react-toastify";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { Plus, Loader2, Pencil, ImageIcon, CheckSquare, Trash2, ChevronLeft, ChevronRight } from "lucide-react";
 import type { ImageItem, Category } from "@/app/types";
 import ImageGalleryForm from "../../../../components/admin/photogallery/imagegallery";
+import DeleteConfirmModal from "../../../../components/admin/photogallery/deleteconfrimmodal";
 
 export default function ImageGalleryPage() {
   const router = useRouter();
@@ -16,6 +18,7 @@ export default function ImageGalleryPage() {
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [deleteConfirmId, setDeleteConfirmId] = useState<string | null>(null);
   const [page, setPage] = useState(1);
   const [limit, setLimit] = useState(5);
   const [totalImages, setTotalImages] = useState(0);
@@ -114,6 +117,7 @@ export default function ImageGalleryPage() {
       if (e.key === "Escape") {
         setIsPopupOpen(false);
         setEditingImage(undefined);
+        setDeleteConfirmId(null);
         setError(null);
       }
     };
@@ -165,6 +169,7 @@ export default function ImageGalleryPage() {
         }
 
         await fetchData();
+        toast.success(editingImage ? "Image updated successfully!" : "Image uploaded successfully!");
         setIsPopupOpen(false);
         setEditingImage(undefined);
       } catch (err: unknown) {
@@ -192,9 +197,6 @@ export default function ImageGalleryPage() {
     async (id: string) => {
       if (!isAuthenticated) {
         router.push("/login");
-        return;
-      }
-      if (!confirm("Are you sure you want to delete this image? This action cannot be undone.")) {
         return;
       }
       setIsLoading(true);
@@ -227,6 +229,7 @@ export default function ImageGalleryPage() {
         }
 
         await fetchData();
+        toast.success("Image deleted successfully!");
       } catch (err: unknown) {
         setError(err instanceof Error ? err.message : "Failed to delete image.");
       } finally {
@@ -363,6 +366,16 @@ export default function ImageGalleryPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100" role="rowgroup">
+                {isLoading && images.length === 0 &&
+                  Array.from({ length: 5 }).map((_, i) => (
+                    <tr key={`skeleton-${i}`} className="animate-pulse">
+                      <td className="p-2"><div className="h-[60px] w-[80px] bg-gray-200 rounded-xl" /></td>
+                      <td className="p-2"><div className="h-4 bg-gray-200 rounded w-3/4" /></td>
+                      <td className="p-2"><div className="h-6 bg-gray-200 rounded w-20 mx-auto" /></td>
+                      <td className="p-2"><div className="h-8 bg-gray-200 rounded w-16 mx-auto" /></td>
+                    </tr>
+                  ))
+                }
                 {images.map((image, index) => (
                   <tr
                     key={image._id}
@@ -427,7 +440,7 @@ export default function ImageGalleryPage() {
                           <Pencil className="h-4 w-4" />
                         </button>
                         <button
-                          onClick={() => handleDelete(image._id)}
+                          onClick={() => setDeleteConfirmId(image._id)}
                           className="p-1 text-red-600 hover:text-red-800 rounded-xl bg-red-50 hover:bg-red-100 transition-all duration-200 shadow-sm hover:shadow-md transform hover:scale-105 cursor-pointer"
                           disabled={isLoading}
                           title="Delete image"
@@ -528,6 +541,18 @@ export default function ImageGalleryPage() {
           />
         </div>
       </div>
+
+      <DeleteConfirmModal
+        isOpen={deleteConfirmId !== null}
+        onClose={() => setDeleteConfirmId(null)}
+        onConfirm={() => {
+          if (deleteConfirmId) {
+            handleDelete(deleteConfirmId);
+            setDeleteConfirmId(null);
+          }
+        }}
+        isLoading={isLoading}
+      />
     </div>
   );
 }

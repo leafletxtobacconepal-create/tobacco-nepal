@@ -22,7 +22,7 @@ export default async function VideoGallery({
     url.searchParams.append('limit', '6');
 
     const videosResponse = await fetch(url.toString(), {
-      cache: "no-store",
+      next: { revalidate: 300 },
       headers: {
         accept: "application/json",
       },

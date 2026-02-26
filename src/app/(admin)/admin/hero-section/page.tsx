@@ -4,6 +4,7 @@
 
 "use client";
 import { useState, useEffect, useCallback } from "react";
+import { toast } from "react-toastify";
 import { useRouter } from "next/navigation";
 import { Plus, Loader2, Pencil, ImageIcon } from "lucide-react";
 import Image from "next/image";
@@ -86,8 +87,7 @@ export default function HeroSectionPage() {
 
   useEffect(() => {
     setIsAuthenticated(true);
-    fetchData();
-  }, [router, fetchData]);
+  }, []);
 
   useEffect(() => {
     if (isAuthenticated) {
@@ -163,6 +163,7 @@ export default function HeroSectionPage() {
         }
 
         await fetchData();
+        toast.success(editingHeroSection ? "Hero section updated successfully!" : "Hero section created successfully!");
       } catch (err: unknown) {
         setHeroSections((prev) =>
           editingHeroSection
@@ -273,6 +274,18 @@ export default function HeroSectionPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100">
+                {isLoading && heroSections.length === 0 &&
+                  Array.from({ length: 3 }).map((_, i) => (
+                    <tr key={`skeleton-${i}`} className="animate-pulse">
+                      <td className="p-4"><div className="h-[60px] w-[100px] bg-gray-200 rounded-xl" /></td>
+                      <td className="p-4">
+                        <div className="h-5 bg-gray-200 rounded w-1/2 mb-2" />
+                        <div className="h-4 bg-gray-200 rounded w-3/4" />
+                      </td>
+                      <td className="p-4"><div className="h-8 bg-gray-200 rounded w-10 mx-auto" /></td>
+                    </tr>
+                  ))
+                }
                 {heroSections.map((section, index) => (
                   <tr
                     key={section._id || `temp-${Date.now()}-${index}`}

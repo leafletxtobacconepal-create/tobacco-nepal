@@ -1,5 +1,6 @@
 import { Saira } from "next/font/google";
 import Sidebar from "../../../components/admin/Sidebar";
+import AdminToastProvider from "../../../components/admin/AdminToastProvider";
 import "@/app/(user)/globals.css"
 
 const saira = Saira({
@@ -23,6 +24,7 @@ export default function AdminLayout({
     <div className={`${saira.className} antialiased bg-[#121212] flex`}>
       <Sidebar />
       <main className="flex-1">{children}</main>
+      <AdminToastProvider />
     </div>
   );
 }

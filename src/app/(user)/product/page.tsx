@@ -82,7 +82,7 @@ async function ProductContent({
 			{
 				method: "GET",
 				headers: { "Content-Type": "application/json" },
-				cache: "force-cache",
+				next: { revalidate: 3600 },
 			}
 
 		);

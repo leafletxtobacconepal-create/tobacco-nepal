@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect, useCallback } from "react";
+import { toast } from "react-toastify";
 import { useRouter } from "next/navigation";
 import { Plus, Loader2, Pencil, Trash2, FolderOpen } from "lucide-react";
 import { Category, CategoryWithProducts } from "@/app/types";
@@ -74,10 +75,8 @@ export default function CategoryPage() {
   }, [isAuthenticated, router]);
 
   useEffect(() => {
-    
     setIsAuthenticated(true);
-    fetchData();
-  }, [router, fetchData]);
+  }, []);
 
   useEffect(() => {
     if (isAuthenticated) {
@@ -147,6 +146,7 @@ export default function CategoryPage() {
         }
 
         await fetchData();
+        toast.success(editingCategory ? "Category updated successfully!" : "Category created successfully!");
       } catch (err: unknown) {
         setCategories((prev) =>
           editingCategory
@@ -198,6 +198,7 @@ export default function CategoryPage() {
         }
 
         setDeleteConfirmId(null);
+        toast.success("Category deleted successfully!");
         await fetchData();
       } catch (err: unknown) {
         setCategories((prev) => (deletedCategory ? [...prev, deletedCategory] : prev));
@@ -302,6 +303,15 @@ export default function CategoryPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100">
+                {isLoading && categories.length === 0 &&
+                  Array.from({ length: 5 }).map((_, i) => (
+                    <tr key={`skeleton-${i}`} className="animate-pulse">
+                      <td className="p-4"><div className="h-5 bg-gray-200 rounded w-2/3" /></td>
+                      <td className="p-3 text-center"><div className="h-4 bg-gray-200 rounded w-full mx-auto" /></td>
+                      <td className="p-4"><div className="h-8 bg-gray-200 rounded w-16 mx-auto" /></td>
+                    </tr>
+                  ))
+                }
                 {categories.map((category, index) => (
                   <tr
                     key={category._id || `temp-${Date.now()}-${index}`}

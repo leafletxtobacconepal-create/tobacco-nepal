@@ -20,51 +20,44 @@ export default async function PhotoGallery({
   let endIndex: number = 0;
 
   try {
-    const url = new URL(`${process.env.NEXT_PUBLIC_API_URL}/api/image-gallery`);
     currentPage = parseInt(resolvedSearchParams.page || "1", 10);
     if (currentPage < 1) currentPage = 1;
-    url.searchParams.append("page", currentPage.toString());
-    url.searchParams.append("limit", "6");
 
-    const imagesResponse = await fetch(url.toString(), { cache: "no-store" });
-    if (!imagesResponse.ok) {
-      throw new Error(`HTTP error! status: ${imagesResponse.status}`);
-    }
-    const imagesData: {
-      success: boolean;
-      data: ImageItem[];
-      pagination: { totalPages: number; totalItems: number };
-    } = await imagesResponse.json();
+    const imagesUrl = new URL(`${process.env.NEXT_PUBLIC_API_URL}/api/image-gallery`);
+    imagesUrl.searchParams.append("page", currentPage.toString());
+    imagesUrl.searchParams.append("limit", "6");
+
+    const [imagesResponse, categoriesResponse] = await Promise.all([
+      fetch(imagesUrl.toString(), { next: { revalidate: 300 } }),
+      fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/category`, { next: { revalidate: 3600 } }),
+    ]);
+
+    if (!imagesResponse.ok) throw new Error(`HTTP error! status: ${imagesResponse.status}`);
+    if (!categoriesResponse.ok) throw new Error(`HTTP error! status: ${categoriesResponse.status}`);
+
+    const [imagesData, categoriesData]: [
+      { success: boolean; data: ImageItem[]; pagination: { totalPages: number; totalItems: number } },
+      { success: boolean; data: Category[] }
+    ] = await Promise.all([imagesResponse.json(), categoriesResponse.json()]);
+
     if (imagesData.success) {
       images = imagesData.data;
       totalPages = imagesData.pagination.totalPages;
       totalItems = imagesData.pagination.totalItems;
-      const itemsPerPage = 6; 
+      const itemsPerPage = 6;
       startIndex = (currentPage - 1) * itemsPerPage;
       endIndex = Math.min(startIndex + images.length, totalItems);
     } else {
       error = "Failed to fetch images.";
     }
-  } catch (u: unknown) {
-    error = u instanceof Error ? u.message : "An unknown error occurred while fetching images.";
-  }
 
- 
-  try {
-    const categoriesResponse = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/category`, {
-      cache: "no-store",
-    });
-    if (!categoriesResponse.ok) {
-      throw new Error(`HTTP error! status: ${categoriesResponse.status}`);
-    }
-    const categoriesData: { success: boolean; data: Category[] } = await categoriesResponse.json();
     if (categoriesData.success) {
       categories = [{ _id: "all", categoryName: "All Products" }, ...categoriesData.data];
     } else {
       error = error || "Failed to fetch categories.";
     }
-  } catch (e: unknown) {
-    error = error || (e instanceof Error ? e.message : "An unknown error occurred while fetching categories.");
+  } catch (u: unknown) {
+    error = u instanceof Error ? u.message : "An unknown error occurred.";
   }
 
   if (error) {

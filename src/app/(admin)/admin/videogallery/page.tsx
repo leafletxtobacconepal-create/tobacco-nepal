@@ -4,6 +4,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
+import { toast } from "react-toastify";
 import { useRouter } from "next/navigation";
 import { Plus, Loader2, Pencil, CheckSquare, Trash2, Film, ChevronLeft, ChevronRight } from "lucide-react";
 import type { VideoItem } from "../../../../../types";
@@ -146,6 +147,7 @@ export default function VideoGalleryPage() {
         setIsPopupOpen(false);
         setEditingVideo(undefined);
         await fetchData();
+        toast.success(editingVideo ? "Video updated successfully!" : "Video uploaded successfully!");
       } catch (err: unknown) {
         setError(err instanceof Error ? err.message : `Failed to ${editingVideo ? "update" : "save"} video.`);
       } finally {
@@ -204,6 +206,7 @@ export default function VideoGalleryPage() {
 
         await fetchData();
         setDeleteConfirmId(null);
+        toast.success("Video deleted successfully!");
       } catch (err: unknown) {
         setError(err instanceof Error ? err.message : "Failed to delete video.");
       } finally {
@@ -336,6 +339,19 @@ export default function VideoGalleryPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100" role="rowgroup">
+                {isLoading && videos.length === 0 &&
+                  Array.from({ length: 5 }).map((_, i) => (
+                    <tr key={`skeleton-${i}`} className="animate-pulse">
+                      <td className="p-2"><div className="h-[60px] w-[80px] bg-gray-200 rounded-xl" /></td>
+                      <td className="p-2">
+                        <div className="h-4 bg-gray-200 rounded w-3/4 mb-2" />
+                        <div className="h-3 bg-gray-200 rounded w-full" />
+                      </td>
+                      <td className="p-2"><div className="h-6 bg-gray-200 rounded w-20 mx-auto" /></td>
+                      <td className="p-2"><div className="h-8 bg-gray-200 rounded w-16 mx-auto" /></td>
+                    </tr>
+                  ))
+                }
                 {paginatedVideos.map((video, index) => (
                   <tr
                     key={video._id}

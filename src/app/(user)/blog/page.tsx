@@ -13,7 +13,7 @@ async function fetchArticles(page: number): Promise<{ articles: Article[]; pagin
       headers: {
         Accept: "application/json",
       },
-      cache: "no-store",
+      next: { revalidate: 300 },
     });
 
     if (!response.ok) {
