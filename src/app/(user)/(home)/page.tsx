@@ -107,33 +107,7 @@ async function fetchVideos(): Promise<VideoItem[]> {
 	}
 }
 
-// fetch global reach stats
-// async function fetchStats(): Promise<GlobalReach | null> {
-// 	try {
-// 		const response = await fetch(
-// 			`${process.env.NEXT_PUBLIC_API_URL}/api/global/reach/stats`,
-// 			{
-// 				method: "GET",
-// 				headers: { "Content-Type": "application/json" },
-// 				cache: "no-store",
-// 			}
-// 		);
 
-// 		if (!response.ok) {
-// 			throw new Error(`API request failed with status ${response.status}`);
-// 		}
-
-// 		const data = await response.json();
-// 		if (!data.success || !data.data || data.data.length === 0) {
-// 			return null;
-// 		}
-
-// 		return data.data[0];
-// 	} catch (error) {
-// 		console.error("Fetch stats error:", error);
-// 		return null;
-// 	}
-// }
 
 // fetch hero section
 async function fetchHeroSection(): Promise<HeroSection | null> {

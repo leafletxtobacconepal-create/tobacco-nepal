@@ -1,10 +1,14 @@
 "use client";
 
+import { useRouter, usePathname } from "next/navigation";
 import React, { useState, useEffect } from "react";
 
 const AgeVerification = () => {
   const [showPopup, setShowPopup] = useState(true);
   const [isClient, setIsClient] = useState(false);
+
+  const router = useRouter();
+  const pathname = usePathname();
 
   useEffect(() => {
     setIsClient(true);
@@ -12,13 +16,14 @@ const AgeVerification = () => {
 
   if (!isClient) return null;
   if (!showPopup) return null;
+  if (pathname === "/age-restricted") return null;
 
   const handleYes = () => {
     setShowPopup(false);
   };
 
   const handleNo = () => {
-    alert("You must be 21 or older to access this site.");
+    router.push("/age-restricted");
   };
 
   return (

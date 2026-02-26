@@ -8,7 +8,7 @@ import "@/app/(user)/globals.css";
 
 const poppins = Poppins({
 	subsets: ["latin"],
-	weight: ["400", "500", "600", "700"], // customize weights as needed
+	weight: ["400", "500", "600", "700"],
 	style: ["normal"],
 	display: "swap",
 });
