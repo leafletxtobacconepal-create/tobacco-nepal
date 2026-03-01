@@ -16,7 +16,12 @@ const AgeVerification = () => {
 
   if (!isClient) return null;
   if (!showPopup) return null;
-  if (pathname === "/age-restricted") return null;
+  if (
+  pathname === "/age-restricted" ||
+  pathname === "/login" ||
+  pathname === "/admin/login"
+)
+  return null;
 
   const handleYes = () => {
     setShowPopup(false);
