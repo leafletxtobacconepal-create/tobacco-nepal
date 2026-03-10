@@ -9,12 +9,12 @@ export default function Hero() {
           src="/images/bloghero.png"
           alt="Tobacco fields background"
           fill
-          className="object-cover brightness-[0.18]"
+          className="object-cover brightness-[0.55]"
           priority
         />
         {/* Layered gradient overlays for depth */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-transparent to-black" />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-transparent to-black/40" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/70" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/30 via-transparent to-black/20" />
       </div>
 
       {/* Subtle grid texture */}
