@@ -91,7 +91,7 @@ async function fetchRelatedArticles(currentArticleId: string): Promise<Article[]
         image: post.coverImage?.secure_url || "/placeholder.svg",
         title: post.title,
         description: post.subtitle,
-        author: "Mr. Shah",
+        author: "Admin",
         date: new Date(post.createdAt).toLocaleDateString("en-US", {
           year: "numeric",
           month: "long",
