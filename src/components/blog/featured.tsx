@@ -24,123 +24,121 @@ interface FeaturedArticlesProps {
 }
 
 export default function FeaturedArticles({ articles, pagination }: FeaturedArticlesProps) {
-  const { totalPages, currentPage } = pagination;
-  console.log('😂😂', articles);
-  
+  const { totalPages, currentPage, totalItems } = pagination;
 
   return (
-		<section className="bg-black pt-16 px-8 md:px-24 pb-36">
-			<div className="max-w-[1600px] mx-auto">
-				<div className="flex items-center gap-3 mb-12 text-[26px] md:text-[32px]">
-					<h2 className=" font-bold text-[#EAB308]">Featured Articles</h2>
-					{/* <span className="text-[#EAB308]">✍️</span> */}
-				</div>
+    <section className="bg-black py-20 px-6 md:px-16 pb-36">
+      <div className="max-w-[1600px] mx-auto">
 
-				<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
-					{articles.length > 0 ? (
-						articles.map((article) => (
-							<ArticleCard
-								key={article.id}
-								id={article.id}
-								image={article.image}
-								title={article.title}
-								description={article.description}
-								author={article.author}
-								date={article.date}
-								tags={[]}
-							/>
-						))
-					) : (
-						<div className="col-span-full text-center text-gray-400 text-lg">
-							No articles found.
-						</div>
-					)}
-				</div>
+        {/* Section Header */}
+        <div className="flex items-end justify-between mb-14">
+          <div>
+            <div className="flex items-center gap-3 mb-3">
+              <div className="w-8 h-[2px] bg-[#EAB308]" />
+              <span className="text-[#EAB308] text-[11px] font-black tracking-[0.3em] uppercase">
+                All Articles
+              </span>
+            </div>
+            <h2 className="text-4xl md:text-5xl font-black text-white">
+              Featured{" "}
+              <span className="text-[#EAB308]">Stories</span>
+            </h2>
+          </div>
+          {totalItems > 0 && (
+            <div className="hidden md:flex items-baseline gap-2">
+              <span className="text-[#EAB308] font-black text-3xl leading-none">{totalItems}</span>
+              <span className="text-white/30 text-sm">Articles</span>
+            </div>
+          )}
+        </div>
 
-				{/* Pagination */}
-				{totalPages > 1 && (
-					<div className="flex justify-center items-center gap-3 mt-12">
-						<Link
-							href={`/blog?${new URLSearchParams({
-								page: (currentPage - 1).toString(),
-							})}`}
-							className={`p-4 rounded-xl bg-gradient-to-r from-[#2D2D2D] to-[#1A1A1A] text-white hover:from-[#3D3D3D] hover:to-[#2D2D2D] transition-all duration-300 shadow-lg transform hover:scale-105 ${
-								currentPage === 1 ? "opacity-50 cursor-not-allowed" : ""
-							}`}
-							aria-disabled={currentPage === 1}
-						>
-							<svg
-								className="w-6 h-6"
-								fill="none"
-								stroke="currentColor"
-								viewBox="0 0 24 24"
-							>
-								<path
-									strokeLinecap="round"
-									strokeLinejoin="round"
-									strokeWidth={2}
-									d="M15 19l-7-7 7-7"
-								/>
-							</svg>
-						</Link>
+        {/* Articles Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {articles.length > 0 ? (
+            articles.map((article) => (
+              <ArticleCard
+                key={article.id}
+                id={article.id}
+                image={article.image}
+                title={article.title}
+                description={article.description}
+                author={article.author}
+                date={article.date}
+                tags={[]}
+              />
+            ))
+          ) : (
+            <div className="col-span-full text-center text-white/30 text-lg py-24">
+              No articles found.
+            </div>
+          )}
+        </div>
 
-						{Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
-							let pageNum;
-							if (totalPages <= 5) {
-								pageNum = i + 1;
-							} else if (currentPage <= 3) {
-								pageNum = i + 1;
-							} else if (currentPage >= totalPages - 2) {
-								pageNum = totalPages - 4 + i;
-							} else {
-								pageNum = currentPage - 2 + i;
-							}
+        {/* Pagination */}
+        {totalPages > 1 && (
+          <div className="flex justify-center items-center gap-2 mt-16">
+            {/* Prev */}
+            <Link
+              href={`/blog?${new URLSearchParams({ page: (currentPage - 1).toString() })}`}
+              className={`flex items-center gap-2 px-5 py-2.5 rounded-xl border border-white/8 text-white/50 hover:border-[#EAB308]/40 hover:text-[#EAB308] transition-all duration-300 text-sm font-semibold ${
+                currentPage === 1 ? "opacity-25 pointer-events-none" : ""
+              }`}
+              aria-disabled={currentPage === 1}
+            >
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+              </svg>
+              Prev
+            </Link>
 
-							return (
-								<Link
-									key={pageNum}
-									href={`/blog?${new URLSearchParams({
-										page: pageNum.toString(),
-									})}`}
-									className={`w-12 h-12 flex items-center justify-center rounded-xl font-bold text-lg transition-all duration-300 transform hover:scale-110 ${
-										currentPage === pageNum
-											? "bg-[#EAB308] text-black shadow-lg shadow-[#EAB308]/50"
-											: "bg-[#2D2D2D] text-white hover:bg-[#3D3D3D] shadow-md"
-									}`}
-								>
-									{pageNum}
-								</Link>
-							);
-						})}
+            {/* Page numbers */}
+            <div className="flex items-center gap-1 mx-1">
+              {Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
+                let pageNum: number;
+                if (totalPages <= 5) {
+                  pageNum = i + 1;
+                } else if (currentPage <= 3) {
+                  pageNum = i + 1;
+                } else if (currentPage >= totalPages - 2) {
+                  pageNum = totalPages - 4 + i;
+                } else {
+                  pageNum = currentPage - 2 + i;
+                }
 
-						<Link
-							href={`/blog?${new URLSearchParams({
-								page: (currentPage + 1).toString(),
-							})}`}
-							className={`p-4 rounded-xl bg-gradient-to-r from-[#2D2D2D] to-[#1A1A1A] text-white hover:from-[#3D3D3D] hover:to-[#2D2D2D] transition-all duration-300 shadow-lg transform hover:scale-105 ${
-								currentPage === totalPages
-									? "opacity-50 cursor-not-allowed"
-									: ""
-							}`}
-							aria-disabled={currentPage === totalPages}
-						>
-							<svg
-								className="w-6 h-6"
-								fill="none"
-								stroke="currentColor"
-								viewBox="0 0 24 24"
-							>
-								<path
-									strokeLinecap="round"
-									strokeLinejoin="round"
-									strokeWidth={2}
-									d="M9 5l7 7-7 7"
-								/>
-							</svg>
-						</Link>
-					</div>
-				)}
-			</div>
-		</section>
-	);
+                return (
+                  <Link
+                    key={pageNum}
+                    href={`/blog?${new URLSearchParams({ page: pageNum.toString() })}`}
+                    className={`w-10 h-10 flex items-center justify-center rounded-xl font-bold text-sm transition-all duration-300 ${
+                      currentPage === pageNum
+                        ? "bg-[#EAB308] text-black shadow-lg shadow-[#EAB308]/25"
+                        : "text-white/35 hover:text-white hover:bg-white/5"
+                    }`}
+                  >
+                    {pageNum}
+                  </Link>
+                );
+              })}
+            </div>
+
+            {/* Next */}
+            <Link
+              href={`/blog?${new URLSearchParams({ page: (currentPage + 1).toString() })}`}
+              className={`flex items-center gap-2 px-5 py-2.5 rounded-xl border border-white/8 text-white/50 hover:border-[#EAB308]/40 hover:text-[#EAB308] transition-all duration-300 text-sm font-semibold ${
+                currentPage === totalPages ? "opacity-25 pointer-events-none" : ""
+              }`}
+              aria-disabled={currentPage === totalPages}
+            >
+              Next
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+              </svg>
+            </Link>
+          </div>
+        )}
+
+      </div>
+    </section>
+  );
 }
+

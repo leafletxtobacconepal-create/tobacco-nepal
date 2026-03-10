@@ -3,6 +3,7 @@ import BlogContentSection from "../../../../components/blog/blogcontent";
 import RelatedArticles from "../../../../components/blog/relatedarticle";
 import { Article, Blog } from "../../../../../types";
 import { extractIdFromSlug } from "@/lib/slugify";
+import Link from "next/link";
 
 async function fetchBlogPost(id: string): Promise<Blog | null> {
   try {
@@ -116,12 +117,21 @@ export default async function IndividualBlogPage({ params }: { params: Promise<{
 
   if (!blogPost) {
     return (
-      <main className="min-h-screen bg-black">
-        <div className="container mx-auto max-w-[1600px] text-center py-16">
-          <h1 className="text-4xl text-[#FF7700] font-bold">Blog Post Not Found</h1>
-          <p className="text-[#EAB308] mt-4">The requested blog post could not be found.</p>
-          <div className="mt-8">
+      <main className="min-h-screen bg-black flex items-center justify-center">
+        <div className="text-center px-6">
+          <div className="flex items-center justify-center gap-3 mb-6">
+            <div className="w-8 h-[2px] bg-[#EAB308]" />
+            <span className="text-[#EAB308] text-[11px] font-black tracking-[0.35em] uppercase">404</span>
+            <div className="w-8 h-[2px] bg-[#EAB308]" />
           </div>
+          <h1 className="text-5xl md:text-7xl font-black text-white mb-4">Post Not Found</h1>
+          <p className="text-white/40 text-lg mb-10">The requested blog post could not be found.</p>
+          <Link
+            href="/blog"
+            className="inline-flex items-center gap-2 border border-[#EAB308]/40 text-[#EAB308] hover:bg-[#EAB308] hover:text-black px-6 py-3 rounded-xl font-bold text-sm transition-all duration-300"
+          >
+            ← Back to Blog
+          </Link>
         </div>
       </main>
     );
@@ -164,16 +174,16 @@ export default async function IndividualBlogPage({ params }: { params: Promise<{
         tag={article.tag}
       />
 
-      <div className="container mx-auto max-w-[1600px] px-8 md:px-16">
-        {article.contentSections.map((section, index) => (
-          <BlogContentSection
-            key={`section-${index}`}
-            heading={section.heading}
-            content={section.content}
-            images={section.images}
-            imagePosition={section.imagePosition}
-          />
-        ))}
+      <div className="bg-black px-6 md:px-16">
+        <div className="max-w-[1600px] mx-auto">
+          {article.contentSections.map((section, index) => (
+            <BlogContentSection
+              key={`section-${index}`}
+              content={section.content}
+              images={section.images}
+            />
+          ))}
+        </div>
       </div>
         {
           relatedArticles.length>0 && (

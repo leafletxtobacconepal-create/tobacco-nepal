@@ -21,7 +21,7 @@ async function fetchArticles(page: number): Promise<{ articles: Article[]; pagin
     }
 
     const { data, pagination } = await response.json();
-
+console.log("Fetched articles:", data);
     const itemsPerPage = 6;
     const startIndex = (pagination.currentPage - 1) * itemsPerPage;
     const endIndex = Math.min(startIndex + data.length, pagination.totalItems);

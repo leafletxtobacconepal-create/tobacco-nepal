@@ -3,25 +3,19 @@
 import Image from "next/image";
 
 interface BlogContentSectionProps {
-  heading: string;
   content: string;
   images: Array<{
     secure_url: string;
     publicId: string;
     _id: string;
   }>;
-  imagePosition: "left" | "right";
 }
 
-export default function BlogContentSection({ heading, content, images }: BlogContentSectionProps) {
+export default function BlogContentSection({ content, images }: BlogContentSectionProps) {
 
   return (
-    <section className="pt-24 pb-12">
-      
-      <div
-        className='flex flex-col gap-2'
-      >
-          <h2 className="text-3xl md:text-4xl font-bold text-[#FF7700] mb-6">{heading}</h2>
+    <section className="pt-16 pb-16">
+      <div className="max-w-4xl mx-auto">
           <div className="space-y-6">
             <div
               className="text-[#ffff] text-base md:text-lg leading-relaxed text-justify 
@@ -76,22 +70,27 @@ export default function BlogContentSection({ heading, content, images }: BlogCon
           </div>
       </div>
 
-      {/* Image Gallery Section */}
+      {/* Image Gallery */}
       {images.length > 0 && (
-        <div className="mt-12">
-          <h3 className="text-2xl md:text-3xl font-bold text-[#FF7700] mb-8">Blog Gallery</h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+        <div className="mt-16 max-w-5xl mx-auto">
+          {/* Gallery header */}
+          <div className="flex items-center gap-3 mb-8">
+            <div className="w-6 h-[2px] bg-[#EAB308]" />
+            <span className="text-[#EAB308] text-[11px] font-black tracking-[0.3em] uppercase">Gallery</span>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
             {images.map((img, index) => (
               <div
                 key={img._id}
-                className="relative w-full h-48 md:h-64 rounded-lg overflow-hidden shadow-lg"
+                className="group relative w-full h-52 md:h-64 rounded-2xl overflow-hidden border border-white/5 hover:border-[#EAB308]/25 transition-all duration-500"
               >
                 <Image
                   src={img.secure_url || "/placeholder.svg"}
                   alt={`Gallery image ${index + 1}`}
                   fill
-                  className="object-cover transition-transform duration-300 hover:scale-105"
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />
+                <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               </div>
             ))}
           </div>
