@@ -280,6 +280,7 @@ export default function FeaturedProductsSlider({ products }: FeaturedProductsSli
             <ProductCard product={product} />
           </div>
         ))}
+        
       </div>
       <div className="flex justify-end my-4 mr-4">
         <Link
