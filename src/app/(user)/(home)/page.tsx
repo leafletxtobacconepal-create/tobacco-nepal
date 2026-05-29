@@ -460,7 +460,7 @@ export default function HomePage() {
 								</div>
 								<div className="mt-4 text-[14px] text-[#666]">Auckland</div>
 								<div className="mt-1 text-[22px] font-light text-[#2b6cb0]">
-									Cloudflare
+									VPS Nest Nepal
 								</div>
 								<div className="mt-1 text-[24px] font-light text-[#8cc63e]">
 									Working
