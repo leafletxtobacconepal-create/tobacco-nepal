@@ -1,8 +1,5 @@
 "use client";
 
-import NavBar from "../../components/layout/Navbar";
-import Footer from "../../components/layout/Footer";
-import AgeVerification from "../../components/AgeVerification";
 import { Poppins } from "next/font/google";
 import "@/app/(user)/globals.css";
 
@@ -19,11 +16,25 @@ export default function RootLayout({
 	children: React.ReactNode;
 }) {
 	return (
-		<div className={`${poppins.className} antialiased bg-[#121212]`}>
-			<AgeVerification />
-			<NavBar />
-			<main>{children}</main>
-			<Footer />
-		</div>
+		<div className={`${poppins.className} antialiased`}>{children}</div>
 	);
 }
+
+// Temporary full UI (Nav + AgeVerification + Footer) for later use
+// import NavBar from "../../components/layout/Navbar";
+// import Footer from "../../components/layout/Footer";
+// import AgeVerification from "../../components/AgeVerification";
+// export default function RootLayout({
+// 	children,
+// }: {
+// 	children: React.ReactNode;
+// }) {
+// 	return (
+// 		<div className={`${poppins.className} antialiased bg-[#121212]`}>
+// 			<AgeVerification />
+// 			<NavBar />
+// 			<main>{children}</main>
+// 			<Footer />
+// 		</div>
+// 	);
+// }

@@ -1,31 +1,33 @@
+import { NextResponse } from "next/server";
+import type { NextRequest } from "next/server";
 
+const PUBLIC_FILE = /\.(.*)$/;
 
+export function middleware(request: NextRequest) {
+	const { pathname } = request.nextUrl;
 
-import { NextResponse } from 'next/server';
-import type { NextRequest } from 'next/server';
+	// Allow Next internals, API routes, and public/static files through
+	if (
+		pathname.startsWith("/_next") ||
+		pathname.startsWith("/api") ||
+		pathname === "/favicon.ico" ||
+		PUBLIC_FILE.test(pathname)
+	) {
+		return NextResponse.next();
+	}
 
-export async function middleware(request: NextRequest) {
-  const token = request.cookies.get('adminToken')?.value;
-  console.log('Cookie auth_token:', token); 
-  console.log('All cookies:', request.cookies.getAll()); 
+	// Always show the home page for any route
+	if (pathname !== "/") {
+		const url = request.nextUrl.clone();
+		url.pathname = "/";
+		url.search = "";
+		return NextResponse.redirect(url);
+	}
 
-  if (!token) {
-    console.log('No token found, redirecting to /login');
-    return NextResponse.redirect(new URL('/login', request.url));
-  }
-
-  return NextResponse.next();
+	return NextResponse.next();
 }
 
 export const config = {
-  matcher: ['/admin/:path*'],
+	matcher: ["/:path*"],
 };
 
-
-
-
-// const middleware = () => {
-  
-// }
-
-// export default middleware
