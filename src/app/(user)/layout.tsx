@@ -2,6 +2,7 @@
 
 import { Poppins } from "next/font/google";
 import "@/app/(user)/globals.css";
+import Navbar from "@/components/layout/Navbar";
 
 const poppins = Poppins({
 	subsets: ["latin"],
@@ -16,7 +17,10 @@ export default function RootLayout({
 	children: React.ReactNode;
 }) {
 	return (
-		<div className={`${poppins.className} antialiased`}>{children}</div>
+		<div className={`${poppins.className} antialiased`}>
+			<Navbar />
+			{children}
+		</div>
 	);
 }
 
