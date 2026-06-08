@@ -3,6 +3,8 @@
 import { Poppins } from "next/font/google";
 import "@/app/(user)/globals.css";
 import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
+
 
 const poppins = Poppins({
 	subsets: ["latin"],
@@ -20,13 +22,14 @@ export default function RootLayout({
 		<div className={`${poppins.className} antialiased`}>
 			<Navbar />
 			{children}
+			<Footer />
 		</div>
 	);
 }
 
 // Temporary full UI (Nav + AgeVerification + Footer) for later use
 // import NavBar from "../../components/layout/Navbar";
-// import Footer from "../../components/layout/Footer";
+// import Footer from '../../components/layout/Footer';
 // import AgeVerification from "../../components/AgeVerification";
 // export default function RootLayout({
 // 	children,
